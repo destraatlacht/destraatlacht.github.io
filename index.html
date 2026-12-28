@@ -395,6 +395,7 @@ section[id],#jukebox-blok,#crew-blok{scroll-margin-top:84px}
       <a class="tab-link" data-tab="home" href="#home">Home</a>
       <a class="tab-link" data-tab="filmpjes" href="#filmpjes">Filmpjes</a>
       <a class="tab-link" data-tab="jukebox" href="#jukebox">Jukebox</a>
+      <a class="tab-link" data-tab="ontwerp" href="#ontwerp">Ontwerp</a>
       <a class="tab-link" data-tab="podcast" href="#podcast">Podcast</a>
       <a class="tab-link" data-tab="influencers" href="#influencers">Influencers</a>
       <a class="tab-link" data-tab="crew" href="#crew">Crew</a>
@@ -1693,12 +1694,446 @@ var JUKEBOX_TRACKS = [
 document.getElementById('crew-form').addEventListener('submit',async function(e){e.preventDefault();var m=document.getElementById('crew-melding');var email=document.getElementById('crew-email').value.trim();var name=document.getElementById('crew-naam').value.trim();m.textContent='Bezig...';try{var r=await fetch('https://destraatlacht-crew.holy-leaf-a1b9.workers.dev/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:email,name:name})});var d=await r.json();if(d.ok){m.textContent='Top, je bent aangemeld voor de Crew. Welkom bij de familie!';document.getElementById('crew-form').reset();}else{m.textContent='Dat ging niet goed, controleer je e-mailadres.';}}catch(err){m.textContent='Dat ging niet goed, probeer het nog een keer.';}});
 </script>
 
+<style id="ontwerp-stijl">
+#ontwerp-blok{scroll-margin-top:84px}
+#ontwerp-blok .od-wrap{max-width:760px;margin:0 auto}
+#ontwerp-blok .od-kaart{background:#161616;border:2px solid #333;border-radius:16px;padding:18px;margin-top:20px;text-align:left}
+#ontwerp-blok .od-label{font-size:13px;letter-spacing:2px;color:#f5c518;font-weight:800;margin:16px 0 8px}
+#ontwerp-blok .od-label:first-child{margin-top:0}
+#ontwerp-blok .od-rij{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#ontwerp-blok button{font-family:inherit;cursor:pointer}
+#ontwerp-blok .od-knop{min-height:44px;padding:10px 14px;border-radius:999px;border:2px solid #444;background:#222;color:#fff;font-size:15px;font-weight:700}
+#ontwerp-blok .od-knop.actief{border-color:#f5c518;background:#f5c518;color:#000}
+#ontwerp-blok .od-kleur{width:46px;height:46px;border-radius:50%;border:3px solid #444;padding:0}
+#ontwerp-blok .od-kleur.actief{border-color:#f5c518;box-shadow:0 0 0 3px #000,0 0 0 5px #f5c518}
+#ontwerp-blok input[type=text],#ontwerp-blok input[type=email],#ontwerp-blok select{width:100%;box-sizing:border-box;padding:14px;border-radius:12px;border:2px solid #333;background:#0f0f0f;color:#fff;font-size:16px;outline:none}
+#ontwerp-blok input[type=range]{width:100%;accent-color:#f5c518;min-height:44px}
+#ontwerp-blok input[type=color]{width:56px;height:46px;border:2px solid #444;border-radius:12px;background:#222;padding:4px}
+#ontwerp-blok .od-check{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.45;color:#eee;margin-top:12px;cursor:pointer}
+#ontwerp-blok .od-check input{width:22px;height:22px;flex:none;accent-color:#f5c518;margin-top:1px}
+#ontwerp-canvas{width:100%;height:auto;display:block;border-radius:16px;border:2px solid #333;background:#111;touch-action:none}
+#ontwerp-blok .od-groot{width:100%;padding:16px;border:none;border-radius:12px;background:#f5c518;color:#000;font-size:17px;font-weight:900;margin-top:18px}
+#ontwerp-blok .od-galerij{display:grid;grid-template-columns:1fr;gap:16px;margin-top:16px}
+@media(min-width:620px){#ontwerp-blok .od-galerij{grid-template-columns:1fr 1fr}}
+#ontwerp-blok .od-ontwerp{background:#0f0f0f;border:2px solid #333;border-radius:16px;padding:12px;text-align:center}
+#ontwerp-blok .od-ontwerp.eerste{border-color:#f5c518}
+#ontwerp-blok .od-ontwerp img{width:100%;height:auto;border-radius:12px;display:block}
+#ontwerp-blok .od-stem{width:100%;min-height:48px;margin-top:10px;border:none;border-radius:12px;background:#f5c518;color:#000;font-size:16px;font-weight:900}
+#ontwerp-blok .od-stem:disabled{background:#444;color:#ccc}
+@media(max-width:760px){#ontwerp-blok{scroll-margin-top:124px}}
+</style>
+<div id="ontwerp-blok" style="background:#0a0a0a;color:#fff;padding:56px 20px;text-align:center;font-family:system-ui,-apple-system,sans-serif;border-top:4px solid #f5c518">
+<div class="od-wrap">
+<div style="font-size:13px;letter-spacing:3px;color:#f5c518;font-weight:700">ONTWERP JE TRUI</div>
+<h2 style="font-size:34px;line-height:1.1;margin:14px 0 12px;font-weight:900">De dikste trui<br>wint elke maand.</h2>
+<p style="font-size:16px;line-height:1.55;color:#ddd;margin:0">Het De Straat Lacht logo staat vast op de borst. De achterkant is van jou: zet er puff-letters, tekst en stickers op, stuur je ontwerp in en laat iedereen stemmen. De maandwinnaar wordt echt gemaakt via print on demand en de Crew kan hem als eerste bestellen.</p>
+
+<div class="od-kaart">
+<canvas id="ontwerp-canvas" width="720" height="820" aria-label="Ontwerp de achterkant van de hoodie"></canvas>
+<p style="font-size:14px;color:#bbb;line-height:1.5;margin:12px 0 0">Links boven zie je de voorkant met het vaste logo op de borst. Ontwerp de grote achterkant. Sleep elementen met je vinger of muis. Met twee vingers kun je groter en kleiner knijpen.</p>
+
+<div class="od-label">KLEUR HOODIE</div>
+<div class="od-rij" id="od-hoodie-kleuren">
+<button type="button" class="od-kleur actief" data-hoodie="#171717" style="background:#171717" aria-label="Zwart"></button>
+<button type="button" class="od-kleur" data-hoodie="#3a3a3d" style="background:#3a3a3d" aria-label="Donkergrijs"></button>
+<button type="button" class="od-kleur" data-hoodie="#d8c3a5" style="background:#d8c3a5" aria-label="Beige"></button>
+<button type="button" class="od-kleur" data-hoodie="#f2f2f2" style="background:#f2f2f2" aria-label="Wit"></button>
+</div>
+
+<div class="od-label">TEKST OP DE RUG</div>
+<input id="od-tekst" type="text" maxlength="28" placeholder="Bijvoorbeeld: STRAAT KONING">
+<div class="od-rij" style="margin-top:10px">
+<select id="od-font" style="flex:1 1 180px;width:auto" aria-label="Lettertype">
+<option value="Impact, 'Arial Black', sans-serif">Dik en stoer</option>
+<option value="'Arial Black', Arial, sans-serif">Blokletters</option>
+<option value="'Segoe Print', 'Comic Sans MS', cursive">Brush</option>
+<option value="Georgia, serif">Klassiek</option>
+<option value="Verdana, sans-serif">Strak</option>
+</select>
+<input id="od-tekstkleur" type="color" value="#e11d2e" aria-label="Tekstkleur">
+</div>
+<div class="od-rij" id="od-tekst-kleuren" style="margin-top:10px">
+<button type="button" class="od-kleur" data-kleur="#e11d2e" style="background:#e11d2e" aria-label="Rood"></button>
+<button type="button" class="od-kleur" data-kleur="#39ff6a" style="background:#39ff6a" aria-label="Neon groen"></button>
+<button type="button" class="od-kleur" data-kleur="#f5c518" style="background:#f5c518" aria-label="Geel"></button>
+<button type="button" class="od-kleur" data-kleur="#ffffff" style="background:#ffffff" aria-label="Wit"></button>
+<button type="button" class="od-kleur" data-kleur="#111111" style="background:#111111" aria-label="Zwart"></button>
+<button type="button" class="od-kleur" data-kleur="#ff7a00" style="background:#ff7a00" aria-label="Oranje"></button>
+</div>
+<label class="od-check"><input id="od-puff" type="checkbox" checked><span>Puff-effect: dikke fluffy 3D-letters zoals puff print</span></label>
+<label style="display:block;font-size:14px;color:#ccc;margin-top:8px">Grootte tekst<input id="od-tekstgrootte" type="range" min="28" max="110" value="64"></label>
+<button type="button" class="od-knop" id="od-tekst-toevoegen" style="width:100%;background:#f5c518;color:#000;border-color:#f5c518">ZET TEKST OP DE RUG</button>
+
+<div class="od-label">STICKERS PLAKKEN</div>
+<div class="od-rij" id="od-stickers">
+<button type="button" class="od-knop" data-sticker="kroon">Kroon</button>
+<button type="button" class="od-knop" data-sticker="ster">Ster</button>
+<button type="button" class="od-knop" data-sticker="bliksem">Bliksem</button>
+<button type="button" class="od-knop" data-sticker="vuur">Vuur</button>
+<button type="button" class="od-knop" data-sticker="smiley">Smiley</button>
+<button type="button" class="od-knop" data-sticker="hart">Hart</button>
+</div>
+<p style="font-size:14px;color:#bbb;margin:10px 0 0">Sticker krijgt de gekozen tekstkleur. Tik een element aan om het te selecteren.</p>
+
+<div class="od-label">GESELECTEERD ELEMENT</div>
+<div class="od-rij">
+<button type="button" class="od-knop" id="od-kleiner">Kleiner</button>
+<button type="button" class="od-knop" id="od-groter">Groter</button>
+<button type="button" class="od-knop" id="od-verwijder">Verwijder</button>
+<button type="button" class="od-knop" id="od-ongedaan">Ongedaan maken</button>
+</div>
+<p id="od-editor-melding" style="font-size:15px;color:#f5c518;min-height:20px;margin:12px 0 0"></p>
+</div>
+
+<form id="od-form" class="od-kaart">
+<div class="od-label">STUUR JE ONTWERP IN</div>
+<input id="od-naam" type="text" required placeholder="Je naam of artiestennaam" autocomplete="name" style="margin-bottom:10px">
+<input id="od-email" type="email" required placeholder="Je e-mailadres" autocomplete="email">
+<label class="od-check"><input id="od-eigen" type="checkbox" required><span>Dit is mijn eigen ontwerp. Ik gebruik geen merken, logo's of teksten van anderen, behalve het vaste De Straat Lacht logo op de borst.</span></label>
+<label class="od-check"><input id="od-akkoord" type="checkbox" required><span>Ik ga akkoord met de voorwaarden hieronder.</span></label>
+<details style="margin-top:14px;background:#0f0f0f;border:2px solid #333;border-radius:12px;padding:14px">
+<summary style="cursor:pointer;font-size:15px;font-weight:700;color:#f5c518">Voorwaarden Ontwerp je trui (lees dit even)</summary>
+<ol style="font-size:14px;line-height:1.55;color:#ddd;padding-left:20px;margin:12px 0 0">
+<li>Je ontwerp blijft altijd van jou. Je geeft De Straat Lacht alleen toestemming om je ontwerp te tonen in de galerij en op social media, en om het winnende ontwerp te laten maken en verkopen via print on demand.</li>
+<li>De maandwinnaar krijgt de trui gratis en erkenning als ontwerper. De Crew kan het winnende ontwerp als eerste bestellen.</li>
+<li>Je verklaart dat het ontwerp van jou is en dat je geen merken, logo's, foto's of teksten van anderen gebruikt. Als dat toch zo is, ben jij verantwoordelijk voor claims van derden en vrijwaar je De Straat Lacht.</li>
+<li>Je bent 16 jaar of ouder, of je hebt toestemming van je ouders of verzorger.</li>
+<li>Verwijderen kan altijd: mail naar info@destraatlacht.nl en we halen je ontwerp zo snel mogelijk offline. Stemmen erop vervallen dan.</li>
+<li>De Straat Lacht mag een ontwerp weigeren of verwijderen, bijvoorbeeld bij twijfel over rechten of ongepaste inhoud, zonder opgaaf van reden.</li>
+<li>Stemmen: een stem per e-mailadres per ontwerp. Fraude of bots leidt tot verwijdering van stemmen of het ontwerp. De maandwinnaar wordt bepaald op geldige stemmen; De Straat Lacht beslist bij geschillen.</li>
+<li>Je e-mailadres gebruiken we alleen voor Ontwerp je trui en de Crew zoals beloofd: geen spam, nooit verkoop aan derden, uitschrijven kan altijd.</li>
+</ol>
+</details>
+<button type="submit" class="od-groot" id="od-verstuur">STUUR MIJN ONTWERP IN</button>
+<p id="od-melding" style="font-size:15px;color:#f5c518;min-height:20px;margin:12px 0 0"></p>
+</form>
+
+<div class="od-kaart">
+<div class="od-label">STEM OP DE DIKSTE TRUI</div>
+<p style="font-size:15px;line-height:1.55;color:#ddd;margin:0">Meeste stemmen staat bovenaan. Elke maand wint een ontwerp, dat wordt via print on demand gemaakt en de Crew kan hem als eerste bestellen.</p>
+<input id="od-stem-email" type="email" placeholder="Je e-mailadres om te stemmen" autocomplete="email" style="margin-top:14px">
+<label class="od-check"><input id="od-stem-crew" type="checkbox" checked><span>Ik word ook Crew: geen spam, alleen als er echt iets gebeurt.</span></label>
+<p id="od-stem-melding" style="font-size:15px;color:#f5c518;min-height:20px;margin:12px 0 0"></p>
+<div id="od-galerij" class="od-galerij"><p style="color:#bbb">Ontwerpen laden...</p></div>
+</div>
+</div>
+</div>
+<script id="ontwerp-editor">
+(function(){
+  var API='https://destraatlacht-crew.holy-leaf-a1b9.workers.dev';
+  var canvas=document.getElementById('ontwerp-canvas');
+  if(!canvas) return;
+  var ctx=canvas.getContext('2d');
+  var hoodieKleur='#171717';
+  var elementen=[];
+  var geselecteerd=-1;
+  var geschiedenis=[];
+  var melding=document.getElementById('od-editor-melding');
+
+  function zeg(t){ melding.textContent=t||''; }
+  function bewaar(){ geschiedenis.push(JSON.stringify(elementen)); if(geschiedenis.length>40) geschiedenis.shift(); }
+  function donker(hex,f){
+    var n=parseInt(hex.slice(1),16),r=(n>>16)&255,g=(n>>8)&255,b=n&255;
+    r=Math.max(0,Math.min(255,Math.round(r*f))); g=Math.max(0,Math.min(255,Math.round(g*f))); b=Math.max(0,Math.min(255,Math.round(b*f)));
+    return 'rgb('+r+','+g+','+b+')';
+  }
+  function hoodie(x,y,s,achterkant){
+    ctx.save(); ctx.translate(x,y); ctx.scale(s,s);
+    ctx.fillStyle=hoodieKleur; ctx.strokeStyle='rgba(0,0,0,.55)'; ctx.lineWidth=4;
+    /* mouwen */
+    ctx.beginPath(); ctx.moveTo(-118,-150); ctx.lineTo(-205,-55); ctx.lineTo(-165,150); ctx.lineTo(-112,135); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(118,-150); ctx.lineTo(205,-55); ctx.lineTo(165,150); ctx.lineTo(112,135); ctx.closePath(); ctx.fill(); ctx.stroke();
+    /* lijf */
+    ctx.beginPath();
+    ctx.moveTo(-125,-165); ctx.quadraticCurveTo(0,-195,125,-165);
+    ctx.lineTo(138,205); ctx.quadraticCurveTo(0,225,-138,205); ctx.closePath();
+    ctx.fill(); ctx.stroke();
+    /* capuchon */
+    ctx.fillStyle=donker(hoodieKleur,.78);
+    ctx.beginPath(); ctx.ellipse(0,-172,82,48,0,Math.PI,0); ctx.quadraticCurveTo(55,-128,0,-122); ctx.quadraticCurveTo(-55,-128,-82,-172); ctx.closePath(); ctx.fill(); ctx.stroke();
+    /* boord en naden */
+    ctx.strokeStyle='rgba(0,0,0,.35)'; ctx.lineWidth=3;
+    ctx.beginPath(); ctx.moveTo(-136,178); ctx.quadraticCurveTo(0,196,136,178); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(-112,-140); ctx.lineTo(-126,190); ctx.moveTo(112,-140); ctx.lineTo(126,190); ctx.stroke();
+    if(!achterkant){
+      /* vast logo op de borst */
+      ctx.textAlign='center'; ctx.textBaseline='middle';
+      ctx.fillStyle='#f5c518'; ctx.font='34px Georgia, serif'; ctx.fillText('♛',0,-92);
+      ctx.fillStyle=(hoodieKleur==='#f2f2f2'||hoodieKleur==='#d8c3a5')?'#111':'#fff';
+      ctx.font='900 27px Impact, "Arial Black", sans-serif';
+      ctx.fillText('DE STRAAT',0,-58);
+      ctx.fillText('LACHT',0,-28);
+      /* buidelzak */
+      ctx.strokeStyle='rgba(0,0,0,.4)'; ctx.lineWidth=3;
+      ctx.beginPath(); ctx.moveTo(-72,92); ctx.lineTo(72,92); ctx.lineTo(58,168); ctx.lineTo(-58,168); ctx.closePath(); ctx.stroke();
+    }
+    ctx.restore();
+  }
+  function stickerPad(soort,s){
+    ctx.beginPath();
+    if(soort==='kroon'){
+      ctx.moveTo(-s,s*.65); ctx.lineTo(-s,-s*.35); ctx.lineTo(-s*.38,s*.05); ctx.lineTo(0,-s*.8); ctx.lineTo(s*.38,s*.05); ctx.lineTo(s,-s*.35); ctx.lineTo(s,s*.65); ctx.closePath();
+    }else if(soort==='ster'){
+      for(var i=0;i<10;i++){ var a=-Math.PI/2+i*Math.PI/5, r=i%2?s*.45:s; var px=Math.cos(a)*r, py=Math.sin(a)*r; if(i===0)ctx.moveTo(px,py); else ctx.lineTo(px,py); }
+      ctx.closePath();
+    }else if(soort==='bliksem'){
+      ctx.moveTo(s*.25,-s); ctx.lineTo(-s*.55,s*.15); ctx.lineTo(-s*.05,s*.15); ctx.lineTo(-s*.3,s); ctx.lineTo(s*.65,-s*.2); ctx.lineTo(s*.1,-s*.2); ctx.closePath();
+    }else if(soort==='hart'){
+      ctx.moveTo(0,s*.85); ctx.bezierCurveTo(-s*1.25,s*.05,-s*.75,-s*.95,0,-s*.35); ctx.bezierCurveTo(s*.75,-s*.95,s*1.25,s*.05,0,s*.85); ctx.closePath();
+    }else if(soort==='vuur'){
+      ctx.moveTo(0,-s); ctx.bezierCurveTo(s*.25,-s*.35,s*.85,-s*.15,s*.8,s*.35); ctx.bezierCurveTo(s*.75,s*.9,s*.35,s,0,s); ctx.bezierCurveTo(-s*.55,s,-s*.85,s*.55,-s*.65,s*.05); ctx.bezierCurveTo(-s*.5,-s*.3,-s*.15,-s*.45,0,-s); ctx.closePath();
+    }else{ /* smiley */
+      ctx.arc(0,0,s,0,Math.PI*2);
+    }
+  }
+  function tekenElement(el){
+    ctx.save(); ctx.translate(el.x,el.y);
+    if(el.type==='tekst'){
+      ctx.font='900 '+el.size+'px '+el.font;
+      ctx.textAlign='center'; ctx.textBaseline='middle';
+      if(el.puff){
+        ctx.lineJoin='round';
+        ctx.shadowColor='rgba(0,0,0,.55)'; ctx.shadowBlur=0; ctx.shadowOffsetX=5; ctx.shadowOffsetY=7;
+        ctx.strokeStyle=donker(el.color,.55); ctx.lineWidth=Math.max(8,el.size*.28);
+        ctx.strokeText(el.text,0,0);
+        ctx.shadowColor='transparent'; ctx.shadowOffsetX=0; ctx.shadowOffsetY=0;
+        ctx.strokeStyle=el.color; ctx.lineWidth=Math.max(5,el.size*.17);
+        ctx.strokeText(el.text,0,0);
+        ctx.fillStyle=el.color; ctx.fillText(el.text,0,0);
+        ctx.globalAlpha=.38; ctx.fillStyle='#fff';
+        ctx.fillText(el.text,0,-el.size*.09);
+        ctx.globalAlpha=1;
+      }else{
+        ctx.lineJoin='round'; ctx.strokeStyle='rgba(0,0,0,.65)'; ctx.lineWidth=Math.max(3,el.size*.09);
+        ctx.strokeText(el.text,0,0);
+        ctx.fillStyle=el.color; ctx.fillText(el.text,0,0);
+      }
+    }else{
+      ctx.shadowColor='rgba(0,0,0,.5)'; ctx.shadowOffsetX=4; ctx.shadowOffsetY=6;
+      stickerPad(el.soort,el.size);
+      ctx.fillStyle=el.color; ctx.fill();
+      ctx.shadowColor='transparent'; ctx.shadowOffsetX=0; ctx.shadowOffsetY=0;
+      ctx.lineWidth=Math.max(3,el.size*.08); ctx.strokeStyle='rgba(0,0,0,.55)'; ctx.stroke();
+      if(el.soort==='smiley'){
+        ctx.fillStyle='#111';
+        ctx.beginPath(); ctx.arc(-el.size*.35,-el.size*.2,el.size*.11,0,Math.PI*2); ctx.fill();
+        ctx.beginPath(); ctx.arc(el.size*.35,-el.size*.2,el.size*.11,0,Math.PI*2); ctx.fill();
+        ctx.lineWidth=Math.max(3,el.size*.09); ctx.strokeStyle='#111';
+        ctx.beginPath(); ctx.arc(0,el.size*.08,el.size*.52,Math.PI*.15,Math.PI*.85); ctx.stroke();
+      }
+      if(el.soort==='vuur'){
+        ctx.globalAlpha=.75; stickerPad('vuur',el.size*.55); ctx.fillStyle='#f5c518'; ctx.fill(); ctx.globalAlpha=1;
+      }
+    }
+    ctx.restore();
+  }
+  function teken(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    var g=ctx.createLinearGradient(0,0,0,canvas.height);
+    g.addColorStop(0,'#1b1b1b'); g.addColorStop(1,'#080808');
+    ctx.fillStyle=g; ctx.fillRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle='#f5c518'; ctx.font='800 22px system-ui, sans-serif'; ctx.textAlign='left'; ctx.textBaseline='middle';
+    ctx.fillText('VOORKANT',28,34);
+    ctx.textAlign='right'; ctx.fillText('ACHTERKANT: JOUW ONTWERP',canvas.width-28,34);
+    hoodie(118,205,.52,false);
+    hoodie(430,455,1.28,true);
+    elementen.forEach(tekenElement);
+    if(geselecteerd>=0 && elementen[geselecteerd]){
+      var el=elementen[geselecteerd];
+      ctx.save(); ctx.strokeStyle='#f5c518'; ctx.lineWidth=3; ctx.setLineDash([8,6]);
+      var r=el.type==='tekst'?Math.max(55,el.size*1.15):el.size*1.25;
+      ctx.strokeRect(el.x-r,el.y-r*.72,r*2,r*1.44);
+      ctx.restore();
+    }
+  }
+  function voegToe(el){
+    bewaar(); elementen.push(el); geselecteerd=elementen.length-1; teken();
+    zeg('Staat erop. Sleep het naar de goede plek.');
+  }
+  document.getElementById('od-hoodie-kleuren').addEventListener('click',function(e){
+    var b=e.target.closest('[data-hoodie]'); if(!b) return;
+    hoodieKleur=b.getAttribute('data-hoodie');
+    this.querySelectorAll('.od-kleur').forEach(function(x){x.classList.toggle('actief',x===b);});
+    teken();
+  });
+  document.getElementById('od-tekst-kleuren').addEventListener('click',function(e){
+    var b=e.target.closest('[data-kleur]'); if(!b) return;
+    document.getElementById('od-tekstkleur').value=b.getAttribute('data-kleur');
+    this.querySelectorAll('.od-kleur').forEach(function(x){x.classList.toggle('actief',x===b);});
+    if(geselecteerd>=0 && elementen[geselecteerd]){ bewaar(); elementen[geselecteerd].color=b.getAttribute('data-kleur'); teken(); }
+  });
+  document.getElementById('od-tekst-toevoegen').addEventListener('click',function(){
+    var tekst=document.getElementById('od-tekst').value.trim().toUpperCase();
+    if(!tekst){ zeg('Typ eerst je tekst.'); return; }
+    voegToe({type:'tekst',text:tekst,x:430,y:390,size:parseInt(document.getElementById('od-tekstgrootte').value,10),
+      color:document.getElementById('od-tekstkleur').value,font:document.getElementById('od-font').value,
+      puff:document.getElementById('od-puff').checked});
+  });
+  document.getElementById('od-stickers').addEventListener('click',function(e){
+    var b=e.target.closest('[data-sticker]'); if(!b) return;
+    voegToe({type:'sticker',soort:b.getAttribute('data-sticker'),x:430,y:520,size:58,
+      color:document.getElementById('od-tekstkleur').value});
+  });
+  function schaal(f){
+    if(geselecteerd<0||!elementen[geselecteerd]){ zeg('Tik eerst een element aan.'); return; }
+    bewaar();
+    var el=elementen[geselecteerd];
+    el.size=Math.max(18,Math.min(170,Math.round(el.size*f)));
+    teken();
+  }
+  document.getElementById('od-groter').addEventListener('click',function(){schaal(1.18);});
+  document.getElementById('od-kleiner').addEventListener('click',function(){schaal(.85);});
+  document.getElementById('od-verwijder').addEventListener('click',function(){
+    if(geselecteerd<0){ zeg('Tik eerst een element aan.'); return; }
+    bewaar(); elementen.splice(geselecteerd,1); geselecteerd=-1; teken(); zeg('Verwijderd.');
+  });
+  document.getElementById('od-ongedaan').addEventListener('click',function(){
+    if(!geschiedenis.length){ zeg('Niks om ongedaan te maken.'); return; }
+    elementen=JSON.parse(geschiedenis.pop()); geselecteerd=-1; teken(); zeg('Ongedaan gemaakt.');
+  });
+
+  var pointers={}, sleep=null, knijp=null;
+  function positie(e){
+    var r=canvas.getBoundingClientRect();
+    return {x:(e.clientX-r.left)*canvas.width/r.width,y:(e.clientY-r.top)*canvas.height/r.height};
+  }
+  function raak(p){
+    for(var i=elementen.length-1;i>=0;i--){
+      var el=elementen[i], r=el.type==='tekst'?Math.max(70,el.size*1.5):el.size*1.35;
+      if(Math.abs(p.x-el.x)<=r && Math.abs(p.y-el.y)<=r*.8) return i;
+    }
+    return -1;
+  }
+  canvas.addEventListener('pointerdown',function(e){
+    e.preventDefault(); canvas.setPointerCapture(e.pointerId);
+    var p=positie(e); pointers[e.pointerId]=p;
+    var ids=Object.keys(pointers);
+    if(ids.length===2 && geselecteerd>=0 && elementen[geselecteerd]){
+      var a=pointers[ids[0]],b=pointers[ids[1]];
+      knijp={afstand:Math.hypot(a.x-b.x,a.y-b.y),size:elementen[geselecteerd].size}; bewaar(); sleep=null; return;
+    }
+    var i=raak(p); geselecteerd=i;
+    if(i>=0){ bewaar(); sleep={dx:elementen[i].x-p.x,dy:elementen[i].y-p.y}; }
+    teken();
+  });
+  canvas.addEventListener('pointermove',function(e){
+    if(!pointers[e.pointerId]) return;
+    pointers[e.pointerId]=positie(e);
+    var ids=Object.keys(pointers);
+    if(knijp && ids.length===2 && elementen[geselecteerd]){
+      var a=pointers[ids[0]],b=pointers[ids[1]];
+      var d=Math.hypot(a.x-b.x,a.y-b.y);
+      if(knijp.afstand>0) elementen[geselecteerd].size=Math.max(18,Math.min(170,Math.round(knijp.size*d/knijp.afstand)));
+      teken(); return;
+    }
+    if(sleep && elementen[geselecteerd]){
+      var p=positie(e), el=elementen[geselecteerd];
+      el.x=Math.max(190,Math.min(670,p.x+sleep.dx));
+      el.y=Math.max(190,Math.min(735,p.y+sleep.dy));
+      teken();
+    }
+  });
+  function los(e){ delete pointers[e.pointerId]; if(Object.keys(pointers).length<2) knijp=null; sleep=null; }
+  canvas.addEventListener('pointerup',los);
+  canvas.addEventListener('pointercancel',los);
+
+  function exporteer(){
+    var oud=geselecteerd; geselecteerd=-1; teken();
+    var breedtes=[540,460,380], uit=null;
+    for(var i=0;i<breedtes.length;i++){
+      var c=document.createElement('canvas');
+      c.width=breedtes[i]; c.height=Math.round(canvas.height*breedtes[i]/canvas.width);
+      c.getContext('2d').drawImage(canvas,0,0,c.width,c.height);
+      uit=c.toDataURL('image/png');
+      if(uit.length*3/4<700000) break;
+    }
+    geselecteerd=oud; teken();
+    return uit;
+  }
+  document.getElementById('od-form').addEventListener('submit',function(e){
+    e.preventDefault();
+    var m=document.getElementById('od-melding');
+    if(!elementen.length){ m.textContent='Maak eerst je ontwerp op de achterkant.'; return; }
+    var naam=document.getElementById('od-naam').value.trim();
+    var email=document.getElementById('od-email').value.trim();
+    var knop=document.getElementById('od-verstuur');
+    knop.disabled=true; m.textContent='Bezig met insturen...';
+    fetch(API+'/design',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({naam:naam,email:email,afbeelding:exporteer()})})
+    .then(function(r){return r.json();})
+    .then(function(d){
+      knop.disabled=false;
+      if(d.ok){ m.textContent='Top, je ontwerp staat in de galerij. Deel hem en laat iedereen stemmen!'; laadGalerij(); }
+      else m.textContent='Dat ging niet goed, controleer je gegevens en probeer opnieuw.';
+    })
+    .catch(function(){ knop.disabled=false; m.textContent='Dat ging niet goed, probeer het nog een keer.'; });
+  });
+
+  var stemEmail=document.getElementById('od-stem-email');
+  try{ stemEmail.value=localStorage.getItem('dsl-stem-email')||''; }catch(e){}
+  function gestemd(){
+    try{ return JSON.parse(localStorage.getItem('dsl-ontwerp-gestemd')||'[]'); }catch(e){ return []; }
+  }
+  function laadGalerij(){
+    var bak=document.getElementById('od-galerij');
+    fetch(API+'/designs').then(function(r){return r.json();}).then(function(d){
+      var lijst=(d&&d.designs)||[];
+      lijst.sort(function(a,b){return (b.stemmen||0)-(a.stemmen||0);});
+      if(!lijst.length){ bak.innerHTML='<p style="color:#bbb">Nog geen ontwerpen. Wees de eerste die dropt!</p>'; return; }
+      bak.innerHTML='';
+      var al=gestemd();
+      lijst.forEach(function(o,i){
+        var kaart=document.createElement('div');
+        kaart.className='od-ontwerp'+(i===0?' eerste':'');
+        var kop=document.createElement('div');
+        kop.style.cssText='font-weight:900;font-size:17px;margin-bottom:10px;color:'+(i===0?'#f5c518':'#fff');
+        kop.textContent=(i===0?'👑 ':'')+(i+1)+'. '+(o.naam||'Onbekend');
+        var img=document.createElement('img');
+        img.src=o.afbeelding; img.alt='Trui-ontwerp van '+(o.naam||'een deelnemer'); img.loading='lazy';
+        var knop=document.createElement('button');
+        knop.type='button'; knop.className='od-stem';
+        var heeft=al.indexOf(o.id)!==-1;
+        knop.textContent=heeft?('GESTEMD · '+(o.stemmen||0)):('STEM · '+(o.stemmen||0));
+        knop.disabled=heeft;
+        knop.addEventListener('click',function(){ stem(o,knop); });
+        kaart.appendChild(kop); kaart.appendChild(img); kaart.appendChild(knop);
+        bak.appendChild(kaart);
+      });
+    }).catch(function(){
+      bak.innerHTML='<p style="color:#bbb">Galerij laden lukt even niet. Probeer het zo opnieuw.</p>';
+    });
+  }
+  function stem(o,knop){
+    var m=document.getElementById('od-stem-melding');
+    var email=stemEmail.value.trim();
+    if(!email||email.indexOf('@')===-1){ m.textContent='Vul eerst je e-mailadres in om te stemmen.'; stemEmail.focus(); return; }
+    knop.disabled=true; m.textContent='Stem wordt geteld...';
+    fetch(API+'/design-vote',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({design_id:o.id,email:email,crew:document.getElementById('od-stem-crew').checked})})
+    .then(function(r){return r.json();})
+    .then(function(d){
+      try{ localStorage.setItem('dsl-stem-email',email); }catch(e){}
+      if(d.ok||d.reden==='al-gestemd'){
+        var al=gestemd(); if(al.indexOf(o.id)===-1) al.push(o.id);
+        try{ localStorage.setItem('dsl-ontwerp-gestemd',JSON.stringify(al)); }catch(e){}
+        m.textContent=d.ok?'Stem geteld. Top!':'Je hebt al op dit ontwerp gestemd.';
+        laadGalerij();
+      }else{ knop.disabled=false; m.textContent='Stemmen ging niet goed, probeer opnieuw.'; }
+    })
+    .catch(function(){ knop.disabled=false; m.textContent='Stemmen ging niet goed, probeer opnieuw.'; });
+  }
+  teken();
+  laadGalerij();
+})();
+</script>
+
 <script id="tab-navigatie">
 (function(){
   var GROEPEN = {
     home: ['.hero', '.stats', '#verhaal', '#doen', '#nieuws', '#contact'],
     filmpjes: ['#videos', '#inzenden'],
     jukebox: ['#jukebox-blok'],
+    ontwerp: ['#ontwerp-blok'],
     podcast: ['#podcast'],
     influencers: ['#crew', '#crew-videos', '#tarieven'],
     crew: ['#crew-blok']
@@ -1709,12 +2144,12 @@ document.getElementById('crew-form').addEventListener('submit',async function(e)
     'nieuws': ['home', 'nieuws'], 'contact': ['home', 'contact'],
     'videos': ['filmpjes', 'videos'], 'inzenden': ['filmpjes', 'inzenden'],
     'crew-videos': ['influencers', 'crew-videos'], 'tarieven': ['influencers', 'tarieven'],
-    'crew-blok': ['crew', null], 'jukebox-blok': ['jukebox', null]
+    'crew-blok': ['crew', null], 'jukebox-blok': ['jukebox', null], 'ontwerp-blok': ['ontwerp', null]
   };
   var main = document.querySelector('main');
   /* Jukebox en Crew staan als losse blokken na de footer; zet ze in de
      hoofdinhoud zodat ze netjes onder het menu staan, niet onder de footer. */
-  ['jukebox-blok', 'crew-blok'].forEach(function(id){
+  ['jukebox-blok', 'ontwerp-blok', 'crew-blok'].forEach(function(id){
     var el = document.getElementById(id);
     if (el && main && el.parentNode !== main) main.appendChild(el);
   });
