@@ -362,22 +362,42 @@ footer a{color:var(--muted)}
   .btn:hover,.pack:hover,.doen-card:hover,.crew-chip:hover,.contact .mail:hover,.socials a:hover,nav.links a.cta:hover{transform:none}
 }
 </style>
+
+<style id="tab-navigatie-stijl">
+/* Tab-navigatie: kopjes naast elkaar, per kopje alleen dat onderdeel */
+.tab-hidden{display:none!important}
+header .nav{flex-wrap:wrap}
+nav.links.tab-nav{flex:1 1 auto;justify-content:flex-end;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:6px 0}
+nav.links.tab-nav::-webkit-scrollbar{display:none}
+nav.links.tab-nav a.tab-link{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:10px 16px;border:2px solid var(--line);border-radius:999px;color:var(--ink);background:var(--panel);font-size:.8rem}
+nav.links.tab-nav a.tab-link::after{display:none}
+nav.links.tab-nav a.tab-link:hover{border-color:var(--yellow);color:var(--yellow)}
+nav.links.tab-nav a.tab-link.active{background:var(--yellow);border-color:var(--yellow);color:#141005;box-shadow:0 8px 22px rgba(255,196,0,.28)}
+section[id],#jukebox-blok,#crew-blok{scroll-margin-top:84px}
+@media(max-width:760px){
+  html{scroll-padding-top:124px}
+  header .nav{gap:0}
+  .brand{padding:8px 0 2px}
+  .brand .brand-text{display:inline}
+  nav.links.tab-nav{order:2;flex:1 1 100%;justify-content:flex-start;gap:8px;margin:0 -20px;padding:8px 20px 12px}
+  nav.links.tab-nav a.tab-link{display:inline-flex!important;padding:10px 18px;font-size:.82rem}
+  section[id],#jukebox-blok,#crew-blok{scroll-margin-top:124px}
+}
+</style>
 </head>
 <body>
 <div id="progress" aria-hidden="true"></div>
 
 <header>
   <div class="wrap nav">
-    <a class="brand" href="#top" aria-label="De Straat Lacht, naar boven"><span class="crown" aria-hidden="true">♛</span> <span class="brand-text">De Straat Lacht</span></a>
-    <nav class="links" aria-label="Hoofdmenu">
-      <a class="keep" href="#videos">Video's</a>
-      <a href="#verhaal">Verhaal</a>
-      <a href="#crew">Crew</a>
-      <a class="keep" href="#inzenden">Inzenden</a>
-      <a href="#tarieven">Tarieven</a>
-      <a href="#podcast">Podcast</a>
-      <a href="#nieuws">Nieuws</a>
-      <a class="cta" href="#contact">Contact</a>
+    <a class="brand" href="#home" aria-label="De Straat Lacht, naar boven"><span class="crown" aria-hidden="true">♛</span> <span class="brand-text">De Straat Lacht</span></a>
+    <nav class="links tab-nav" aria-label="Hoofdmenu">
+      <a class="tab-link" data-tab="home" href="#home">Home</a>
+      <a class="tab-link" data-tab="filmpjes" href="#filmpjes">Filmpjes</a>
+      <a class="tab-link" data-tab="jukebox" href="#jukebox">Jukebox</a>
+      <a class="tab-link" data-tab="podcast" href="#podcast">Podcast</a>
+      <a class="tab-link" data-tab="influencers" href="#influencers">Influencers</a>
+      <a class="tab-link" data-tab="crew" href="#crew">Crew</a>
     </nav>
   </div>
 </header>
@@ -1671,6 +1691,86 @@ var JUKEBOX_TRACKS = [
 </div>
 <script>
 document.getElementById('crew-form').addEventListener('submit',async function(e){e.preventDefault();var m=document.getElementById('crew-melding');var email=document.getElementById('crew-email').value.trim();var name=document.getElementById('crew-naam').value.trim();m.textContent='Bezig...';try{var r=await fetch('https://destraatlacht-crew.holy-leaf-a1b9.workers.dev/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:email,name:name})});var d=await r.json();if(d.ok){m.textContent='Top, je bent aangemeld voor de Crew. Welkom bij de familie!';document.getElementById('crew-form').reset();}else{m.textContent='Dat ging niet goed, controleer je e-mailadres.';}}catch(err){m.textContent='Dat ging niet goed, probeer het nog een keer.';}});
+</script>
+
+<script id="tab-navigatie">
+(function(){
+  var GROEPEN = {
+    home: ['.hero', '.stats', '#verhaal', '#doen', '#nieuws', '#contact'],
+    filmpjes: ['#videos', '#inzenden'],
+    jukebox: ['#jukebox-blok'],
+    podcast: ['#podcast'],
+    influencers: ['#crew', '#crew-videos', '#tarieven'],
+    crew: ['#crew-blok']
+  };
+  /* oude ankers blijven werken: hash -> [tab, element om naartoe te scrollen] */
+  var OUD = {
+    'top': ['home', null], 'verhaal': ['home', 'verhaal'], 'doen': ['home', 'doen'],
+    'nieuws': ['home', 'nieuws'], 'contact': ['home', 'contact'],
+    'videos': ['filmpjes', 'videos'], 'inzenden': ['filmpjes', 'inzenden'],
+    'crew-videos': ['influencers', 'crew-videos'], 'tarieven': ['influencers', 'tarieven'],
+    'crew-blok': ['crew', null], 'jukebox-blok': ['jukebox', null]
+  };
+  var main = document.querySelector('main');
+  /* Jukebox en Crew staan als losse blokken na de footer; zet ze in de
+     hoofdinhoud zodat ze netjes onder het menu staan, niet onder de footer. */
+  ['jukebox-blok', 'crew-blok'].forEach(function(id){
+    var el = document.getElementById(id);
+    if (el && main && el.parentNode !== main) main.appendChild(el);
+  });
+  var elementen = {};
+  Object.keys(GROEPEN).forEach(function(tab){
+    elementen[tab] = [];
+    GROEPEN[tab].forEach(function(sel){
+      document.querySelectorAll(sel).forEach(function(el){
+        if (elementen[tab].indexOf(el) === -1) elementen[tab].push(el);
+      });
+    });
+  });
+  var links = document.querySelectorAll('nav.tab-nav a.tab-link');
+  var huidigeTab = null;
+  function toon(tab, doelId, scroll){
+    if (!GROEPEN[tab]) tab = 'home';
+    if (tab !== huidigeTab) {
+      document.querySelectorAll('video, audio').forEach(function(m){
+        try { m.pause(); } catch(e) {}
+      });
+    }
+    huidigeTab = tab;
+    Object.keys(elementen).forEach(function(t){
+      elementen[t].forEach(function(el){
+        el.classList.toggle('tab-hidden', t !== tab);
+      });
+    });
+    links.forEach(function(a){
+      var actief = a.getAttribute('data-tab') === tab;
+      a.classList.toggle('active', actief);
+      if (actief) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
+    });
+    if (scroll === false) return;
+    requestAnimationFrame(function(){
+      var doel = doelId ? document.getElementById(doelId) : null;
+      if (doel) doel.scrollIntoView({block: 'start'});
+      else window.scrollTo(0, 0);
+    });
+  }
+  function route(){
+    var hash = window.location.hash.replace(/^#/, '');
+    if (/^\/video\/[a-z0-9-]+$/.test(hash)) { toon('filmpjes', null, false); return; }
+    if (GROEPEN[hash]) { toon(hash, null, true); return; }
+    if (OUD[hash]) { toon(OUD[hash][0], OUD[hash][1], true); return; }
+    toon('home', null, false);
+  }
+  links.forEach(function(a){
+    a.addEventListener('click', function(){
+      /* zelfde kopje opnieuw tikken: terug naar boven van dat onderdeel */
+      if (window.location.hash === a.getAttribute('href')) window.scrollTo(0, 0);
+    });
+  });
+  window.addEventListener('hashchange', route);
+  route();
+})();
 </script>
 </body>
 </html>
