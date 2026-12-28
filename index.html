@@ -1558,6 +1558,20 @@ footer a{color:var(--muted)}
 <input id="jb-link" type="url" required placeholder="Link naar je track (SoundCloud, YouTube of WeTransfer)" style="padding:15px 16px;border-radius:12px;border:2px solid #333;background:#161616;color:#fff;font-size:16px;outline:none">
 <label style="display:flex;gap:10px;align-items:flex-start;font-size:15px;color:#ddd;line-height:1.4"><input id="jb-eigen" type="checkbox" required style="width:20px;height:20px;margin-top:1px;accent-color:#f5c518"> Dit is mijn eigen muziek</label>
 <label style="display:flex;gap:10px;align-items:flex-start;font-size:15px;color:#ddd;line-height:1.4"><input id="jb-toestemming" type="checkbox" required style="width:20px;height:20px;margin-top:1px;accent-color:#f5c518"> De Straat Lacht mag mijn track draaien op de website en social media</label>
+<details style="background:#111;border:2px solid #333;border-radius:12px;padding:14px 16px;text-align:left">
+<summary style="cursor:pointer;font-size:15px;font-weight:700;color:#f5c518">Voorwaarden Jukebox &amp; Hitlist 2027 (lees dit even)</summary>
+<div style="font-size:14px;line-height:1.6;color:#ddd;margin-top:12px">
+<p style="margin:0 0 10px"><b style="color:#fff">1. Je muziek blijft van jou.</b> Je geeft De Straat Lacht alleen toestemming (een licentie) om je track te draaien op destraatlacht.nl, in de Jukebox en Hitlist, en te delen op de social media van De Straat Lacht om de Jukebox te promoten. Wij verkopen je muziek niet en claimen geen eigendom.</p>
+<p style="margin:0 0 10px"><b style="color:#fff">2. Het is echt van jou.</b> Je verklaart dat de track van jou is, inclusief beat en tekst, of dat je toestemming hebt van alle rechthebbenden. Klopt dat niet, dan ben jij verantwoordelijk voor claims van derden en vrijwaar je De Straat Lacht daarvan.</p>
+<p style="margin:0 0 10px"><b style="color:#fff">3. Leeftijd.</b> Je bent 16 jaar of ouder, of je hebt toestemming van je ouders of verzorger om mee te doen.</p>
+<p style="margin:0 0 10px"><b style="color:#fff">4. Buma/Stemra, label of uitgever.</b> Ben je aangesloten bij Buma/Stemra of heb je een label of uitgever, dan verklaar je dat je deze toestemming mag geven.</p>
+<p style="margin:0 0 10px"><b style="color:#fff">5. Verwijderen kan altijd.</b> Mail naar info@destraatlacht.nl en we halen je track zo snel mogelijk offline. Stemmen die al zijn uitgebracht vervallen dan.</p>
+<p style="margin:0 0 10px"><b style="color:#fff">6. Wij mogen weigeren.</b> De Straat Lacht mag een inzending weigeren of verwijderen, bijvoorbeeld bij twijfel over rechten of ongepaste inhoud, zonder opgaaf van reden.</p>
+<p style="margin:0 0 10px"><b style="color:#fff">7. Stemmen en winnaars.</b> Een stem per e-mailadres per track. Fraude of bots leidt tot verwijdering van stemmen of de track. Maandwinnaar en Award worden bepaald op basis van geldige stemmen. Bij geschillen beslist De Straat Lacht.</p>
+<p style="margin:0"><b style="color:#fff">8. Je e-mailadres.</b> Dat gebruiken we alleen voor de Jukebox en Crew, zoals beloofd: geen spam, nooit verkoop aan derden, uitschrijven kan altijd.</p>
+</div>
+</details>
+<label style="display:flex;gap:10px;align-items:flex-start;font-size:15px;color:#ddd;line-height:1.4"><input id="jb-voorwaarden" type="checkbox" required style="width:20px;height:20px;margin-top:1px;accent-color:#f5c518"> Ik ga akkoord met de voorwaarden</label>
 <button type="submit" style="padding:16px;border-radius:12px;border:none;background:#f5c518;color:#000;font-size:17px;font-weight:900;cursor:pointer">STUUR MIJN TRACK IN</button>
 </form>
 </div>
@@ -1636,7 +1650,7 @@ var JUKEBOX_TRACKS = [
   player.addEventListener('ended',function(){nu.textContent='Kies een track';});
   document.getElementById('jukebox-form').addEventListener('submit',function(e){
     e.preventDefault();
-    var body='Artiestennaam: '+document.getElementById('jb-artiest').value+'\nTracktitel: '+document.getElementById('jb-titel').value+'\nE-mail: '+document.getElementById('jb-email').value+'\nLink naar track: '+document.getElementById('jb-link').value+'\n\nIk verklaar: dit is mijn eigen muziek en De Straat Lacht mag mijn track draaien op de website en social media.';
+    var body='Artiestennaam: '+document.getElementById('jb-artiest').value+'\nTracktitel: '+document.getElementById('jb-titel').value+'\nE-mail: '+document.getElementById('jb-email').value+'\nLink naar track: '+document.getElementById('jb-link').value+'\n\nIk verklaar: dit is mijn eigen muziek (inclusief beat en tekst, of ik heb toestemming van alle rechthebbenden) en De Straat Lacht mag mijn track draaien op de website en social media. Ik ga akkoord met de voorwaarden Jukebox & Hitlist 2027 zoals op destraatlacht.nl: mijn muziek blijft van mij, De Straat Lacht krijgt alleen een licentie om te draaien en te promoten, ik ben 16+ of heb toestemming van ouders/verzorger, en ik mag deze toestemming geven ook als ik bij Buma/Stemra, een label of uitgever zit.';
     window.location.href='mailto:info@destraatlacht.nl?subject='+encodeURIComponent('Jukebox inzending: '+document.getElementById('jb-artiest').value+' - '+document.getElementById('jb-titel').value)+'&body='+encodeURIComponent(body);
   });
 })();
