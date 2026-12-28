@@ -1524,5 +1524,23 @@ footer a{color:var(--muted)}
   });
 })();
 </script>
-<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "bc6fed6c121440c991cc16422569cfee"}'></script><!-- End Cloudflare Web Analytics --></body>
+<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "bc6fed6c121440c991cc16422569cfee"}'></script><!-- End Cloudflare Web Analytics -->
+<div id="crew-blok" style="background:#0a0a0a;color:#fff;padding:56px 20px;text-align:center;font-family:system-ui,-apple-system,sans-serif;border-top:4px solid #f5c518">
+<div style="max-width:560px;margin:0 auto">
+<div style="font-size:13px;letter-spacing:3px;color:#f5c518;font-weight:700">DE STRAAT LACHT CREW</div>
+<h2 style="font-size:34px;line-height:1.1;margin:14px 0 12px;font-weight:900">De rest kijkt mee.<br>De Crew hoort erbij.</h2>
+<p style="font-size:16px;line-height:1.55;color:#ddd;margin:0 0 8px">Geen spam. Geen onzinmailtjes. Alleen als er echt iets gebeurt: exclusieve kleding die alleen Crew-leden kunnen bestellen, uitnodigingen voor live opnames en acties, en als eerste de nieuwe filmpjes.</p>
+<form id="crew-form" style="display:flex;flex-direction:column;gap:10px;margin-top:22px">
+<input id="crew-naam" type="text" placeholder="Je naam" autocomplete="name" style="padding:15px 16px;border-radius:12px;border:2px solid #333;background:#161616;color:#fff;font-size:16px;outline:none">
+<input id="crew-email" type="email" required placeholder="Je e-mailadres" autocomplete="email" style="padding:15px 16px;border-radius:12px;border:2px solid #333;background:#161616;color:#fff;font-size:16px;outline:none">
+<button type="submit" style="padding:16px;border-radius:12px;border:none;background:#f5c518;color:#000;font-size:17px;font-weight:900;cursor:pointer">IK WORD CREW</button>
+</form>
+<p id="crew-melding" style="font-size:15px;margin-top:14px;color:#f5c518;min-height:20px"></p>
+<p style="font-size:12px;color:#888;margin-top:6px">Je ontvangt een bevestiging. Uitschrijven kan altijd. Je adres wordt nooit verkocht of gedeeld.</p>
+</div>
+</div>
+<script>
+document.getElementById('crew-form').addEventListener('submit',async function(e){e.preventDefault();var m=document.getElementById('crew-melding');var email=document.getElementById('crew-email').value.trim();var name=document.getElementById('crew-naam').value.trim();m.textContent='Bezig...';try{var r=await fetch('https://destraatlacht-crew.holy-leaf-a1b9.workers.dev/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:email,name:name})});var d=await r.json();if(d.ok){m.textContent='Top, je bent aangemeld voor de Crew. Welkom bij de familie!';document.getElementById('crew-form').reset();}else{m.textContent='Dat ging niet goed, controleer je e-mailadres.';}}catch(err){m.textContent='Dat ging niet goed, probeer het nog een keer.';}});
+</script>
+</body>
 </html>
