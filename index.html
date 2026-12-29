@@ -384,6 +384,19 @@ section[id],#jukebox-blok,#crew-blok{scroll-margin-top:84px}
   section[id],#jukebox-blok,#crew-blok{scroll-margin-top:124px}
 }
 </style>
+<style id="ad-blokken">
+/* Advertentieruimte: vervang later de inhoud van een .ad-blok door een echte sponsor-banner/afbeelding/link. */
+.ad-blok{display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap;max-width:1160px;margin:30px auto;padding:26px 28px;background:radial-gradient(520px 220px at 12% 0,rgba(245,197,24,.13),transparent 70%),linear-gradient(160deg,#151310,#0b0b0b);border:2px dashed rgba(245,197,24,.55);border-radius:20px;color:#fff;text-decoration:none;text-align:left;font-family:system-ui,-apple-system,sans-serif;box-shadow:0 18px 44px rgba(0,0,0,.35);transition:border-color .2s ease,transform .2s ease}
+.ad-blok:hover,.ad-blok:focus-visible{border-color:#f5c518;transform:translateY(-2px);outline:none}
+.ad-blok .ad-tekst{flex:1 1 420px;min-width:0}
+.ad-blok .ad-tag{display:inline-block;color:#f5c518;font-size:.72rem;font-weight:900;letter-spacing:.2em;text-transform:uppercase;margin-bottom:9px}
+.ad-blok .ad-titel{display:block;font-size:clamp(1.45rem,4.6vw,2.15rem);font-weight:900;line-height:1.05;text-transform:uppercase;letter-spacing:.01em}
+.ad-blok .ad-sub{display:block;color:#cfcfcf;font-size:1rem;line-height:1.55;margin-top:9px;max-width:680px}
+.ad-blok .ad-cijfers{display:block;color:#f5c518;font-weight:800;line-height:1.5;margin-top:10px}
+.ad-blok .ad-knop{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:14px 24px;border-radius:14px;background:#f5c518;color:#000;font-weight:900;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
+.ad-blok.ad-in-grid{grid-column:1/-1;margin:4px 0}
+@media(max-width:640px){.ad-blok{padding:24px 20px;margin:24px auto}.ad-blok .ad-knop{width:100%}}
+</style>
 </head>
 <body>
 <div id="progress" aria-hidden="true"></div>
@@ -430,6 +443,7 @@ section[id],#jukebox-blok,#crew-blok{scroll-margin-top:84px}
           <div class="stat reveal d3"><div class="num"><span class="count" data-target="2.4" data-decimals="1" data-suffix=" mln">2,4 mln</span></div><div class="lbl">views in twee dagen<br>met kerst 2026</div></div>
         </div>
         <p class="note">Gemeten op 26 december 2026. 14,79 miljoen views op Instagram en 13 miljoen op Facebook, samen 27,79 miljoen — geen unieke personen.</p>
+        <!-- ADVERTENTIERUIMTE: homepage na de cijfers --><a class="ad-blok" href="mailto:info@destraatlacht.nl?subject=Sponsor%20De%20Straat%20Lacht" aria-label="Word sponsor van De Straat Lacht, advertentieruimte homepage na de cijfers"><span class="ad-tekst"><span class="ad-tag">Advertentieruimte</span><span class="ad-titel">Jouw merk hier</span><span class="ad-sub">Deze plek staat direct onder onze cijfers, waar bezoekers en merken als eerste kijken.</span><span class="ad-cijfers">27,79 miljoen views in 28 dagen op Instagram + Facebook samen, geen unieke mensen · 48.000+ volgers · doelgroep 25-44</span></span><span class="ad-knop">Word sponsor</span></a>
       </div>
     </div>
   </div>
@@ -445,16 +459,6 @@ section[id],#jukebox-blok,#crew-blok{scroll-margin-top:84px}
         </div>
         <a class="btn ghost" href="#inzenden">Stuur je filmpje in</a>
       </div>
-
-      <div class="sponsor-slot">
-        <div>
-          <span class="slot-tag">Sponsorplek</span>
-          <h3>Jouw merk hier? Word sponsor van het videoplatform</h3>
-          <p>Deze bannerplek boven de video's is beschikbaar voor een sponsor. Jouw merk elke dag in beeld bij iedereen die hier komt kijken.</p>
-        </div>
-        <a class="btn solid" href="mailto:info@destraatlacht.nl?subject=Sponsor%20videoplatform%20De%20Straat%20Lacht">Word sponsor</a>
-      </div>
-
       <div class="filters" role="group" aria-label="Filter video's op categorie">
         <button class="filter" type="button" data-filter="alle" aria-pressed="true">Alle</button>
         <button class="filter" type="button" data-filter="humor" aria-pressed="false">Humor</button>
@@ -783,6 +787,7 @@ section[id],#jukebox-blok,#crew-blok{scroll-margin-top:84px}
           <div id="pc-lijst"></div>
         </div>
       </div>
+      <!-- ADVERTENTIERUIMTE: podcast bij de countdown --><a class="ad-blok" href="mailto:info@destraatlacht.nl?subject=Sponsor%20De%20Straat%20Lacht" aria-label="Word sponsor van De Straat Lacht, advertentieruimte podcast bij de countdown"><span class="ad-tekst"><span class="ad-tag">Advertentieruimte</span><span class="ad-titel">Jouw merk hier</span><span class="ad-sub">Bij de aftelling naar de podcastlaunch op 25 januari, waar de Crew als eerste kijkt.</span><span class="ad-cijfers">27,79 miljoen views in 28 dagen op Instagram + Facebook samen, geen unieke mensen · 48.000+ volgers · doelgroep 25-44</span></span><span class="ad-knop">Word sponsor</span></a>
       <script>
       (function(){
         /* ===== AANPASBAAR: afteldatum van de podcast =====
@@ -893,6 +898,7 @@ section[id],#jukebox-blok,#crew-blok{scroll-margin-top:84px}
           <p style="margin-top:18px"><a class="btn" href="https://fakesniff.com/products/fakesniff-x-de-straat-lacht-hoodie" target="_blank" rel="noopener">Bestel de hoodie</a></p>
         </article>
       </div>
+      <!-- ADVERTENTIERUIMTE: collab onder de hoodie --><a class="ad-blok" href="mailto:info@destraatlacht.nl?subject=Sponsor%20De%20Straat%20Lacht" aria-label="Word sponsor van De Straat Lacht, advertentieruimte collab onder de hoodie"><span class="ad-tekst"><span class="ad-tag">Advertentieruimte</span><span class="ad-titel">Jouw merk hier</span><span class="ad-sub">Onder de Collab 001 hoodie, bij bezoekers die al in de koopstand staan.</span><span class="ad-cijfers">27,79 miljoen views in 28 dagen op Instagram + Facebook samen, geen unieke mensen · 48.000+ volgers · doelgroep 25-44</span></span><span class="ad-knop">Word sponsor</span></a>
     </div>
   </section>
 </main>
@@ -1499,8 +1505,9 @@ section[id],#jukebox-blok,#crew-blok{scroll-margin-top:84px}
   /* raster opbouwen uit de videolijst */
   var clipGrid = document.getElementById('clipGrid');
   var clipEmpty = document.getElementById('clipEmpty');
+  var AD_BLOK_FILMPJES = '<!-- ADVERTENTIERUIMTE: filmpjes na de eerste rij --><a class="ad-blok ad-in-grid" href="mailto:info@destraatlacht.nl?subject=Sponsor%20De%20Straat%20Lacht" aria-label="Word sponsor van De Straat Lacht, advertentieruimte filmpjes na de eerste rij"><span class="ad-tekst"><span class="ad-tag">Advertentieruimte</span><span class="ad-titel">Jouw merk hier</span><span class="ad-sub">Tussen de hardlopers die iedereen doorstuurt, precies waar de aandacht zit.</span><span class="ad-cijfers">27,79 miljoen views in 28 dagen op Instagram + Facebook samen, geen unieke mensen · 48.000+ volgers · doelgroep 25-44</span></span><span class="ad-knop">Word sponsor</span></a>';
   if (clipGrid) {
-    clipGrid.innerHTML = VIDEOS.map(function(video){
+    clipGrid.innerHTML = VIDEOS.map(function(video, idx){
       return '<a class="clip-card" href="#/video/' + video.slug + '" data-categorie="' + video.categorie + '">' +
         '<div class="clip-thumb">' + thumbHtml(video) +
           '<span class="clip-cat">' + CATEGORIEEN[video.categorie] + '</span>' +
@@ -1511,7 +1518,7 @@ section[id],#jukebox-blok,#crew-blok{scroll-margin-top:84px}
         '<div class="clip-body">' +
           (video.datum ? '<p class="clip-meta">' + datumTekst(video) + '</p>' : '') +
           '<h3>' + video.titel + '</h3><p>' + video.beschrijving + '</p></div>' +
-      '</a>';
+      '</a>' + (idx === 2 ? AD_BLOK_FILMPJES : '');
     }).join('');
   }
 
@@ -1696,6 +1703,7 @@ section[id],#jukebox-blok,#crew-blok{scroll-margin-top:84px}
 <p id="jb-stem-melding" style="font-size:15px;margin-top:12px;color:#f5c518;min-height:20px"></p>
 </div>
 </div>
+<!-- ADVERTENTIERUIMTE: jukebox onder de hitlist --><a class="ad-blok" href="mailto:info@destraatlacht.nl?subject=Sponsor%20De%20Straat%20Lacht" aria-label="Word sponsor van De Straat Lacht, advertentieruimte jukebox onder de hitlist"><span class="ad-tekst"><span class="ad-tag">Advertentieruimte</span><span class="ad-titel">Jouw merk hier</span><span class="ad-sub">Onder de Hitlist 2027, waar artiesten en stemmers elke maand terugkomen.</span><span class="ad-cijfers">27,79 miljoen views in 28 dagen op Instagram + Facebook samen, geen unieke mensen · 48.000+ volgers · doelgroep 25-44</span></span><span class="ad-knop">Word sponsor</span></a>
 <h3 style="font-size:24px;font-weight:900;margin:34px 0 8px">Stuur je track in</h3>
 <p style="font-size:15px;line-height:1.55;color:#ddd;margin:0 0 6px">Vul dit in en je mailprogramma opent met alles klaar. Wij luisteren elke track eerst zelf, daarna hoor je van ons of hij in de Jukebox komt.</p>
 <form id="jukebox-form" style="display:flex;flex-direction:column;gap:10px;margin-top:16px;text-align:left">
