@@ -726,7 +726,7 @@ section[id],#jukebox-blok,#crew-blok{scroll-margin-top:84px}
       <div class="podcast-copy reveal d1">
         <p class="kicker">Podcast</p>
         <h2 class="title">De Straat Lacht<br><span class="grad">Podcast</span></h2>
-        <p>De crew aan tafel, verhalen van de straat en clips die losgaan op social media. <strong>Jouw merk kan meedoen</strong> als sponsor van een clip, partner of hoofdsponsor.</p>
+        <p>De crew aan tafel, verhalen van de straat en clips die losgaan op social media. <strong>Binnenkort hier op deze website</strong> te kijken en te luisteren, geëdit door <strong>Richard van DESTRAATLACHT EDITZ</strong>. Jouw merk kan meedoen als sponsor van een clip, partner of hoofdsponsor.</p>
         <ul class="podcast-points">
           <li><strong>Hoofdsponsor</strong> — €4.500 per maand, exclusief btw</li>
           <li><strong>Partner</strong> — €2.950 per maand, exclusief btw</li>
@@ -737,6 +737,109 @@ section[id],#jukebox-blok,#crew-blok{scroll-margin-top:84px}
           <a class="btn ghost" href="#tarieven">Alle tarieven</a>
         </div>
       </div>
+    </div>
+
+    <!-- PODCAST COUNTDOWN + AFLEVERINGEN (Richard EDITZ) -->
+    <div class="wrap" id="podcast-countdown-blok" style="margin-top:56px">
+      <style>
+        #podcast-countdown-blok .pc-kaart{background:linear-gradient(160deg,#161616,#0d0d0d);border:2px solid #f5c518;border-radius:24px;padding:36px 24px;text-align:center;box-shadow:0 28px 60px rgba(0,0,0,.5)}
+        #podcast-countdown-blok .pc-kicker{letter-spacing:3px;font-size:13px;font-weight:900;color:#f5c518;text-transform:uppercase;margin:0 0 10px}
+        #podcast-countdown-blok h3{font-size:clamp(28px,6vw,44px);line-height:1.05;margin:0 0 12px;color:#fff;text-transform:uppercase}
+        #podcast-countdown-blok .pc-sub{color:#cfcfcf;font-size:17px;line-height:1.55;max-width:640px;margin:0 auto 28px}
+        #podcast-countdown-blok .pc-teller{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:0 auto 14px}
+        #podcast-countdown-blok .pc-vak{background:#000;border:2px solid #333;border-radius:16px;min-width:76px;padding:16px 10px}
+        #podcast-countdown-blok .pc-cijfer{display:block;font-size:clamp(34px,8vw,52px);font-weight:900;color:#f5c518;line-height:1;font-variant-numeric:tabular-nums}
+        #podcast-countdown-blok .pc-label{display:block;margin-top:8px;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#aaa;font-weight:800}
+        #podcast-countdown-blok .pc-status{color:#fff;font-weight:800;font-size:18px;margin:18px 0 6px}
+        #podcast-countdown-blok .pc-klein{color:#999;font-size:14px;margin:0 0 26px}
+        #podcast-countdown-blok .pc-knoppen{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+        #podcast-countdown-blok .pc-afleveringen{margin-top:34px;text-align:left}
+        #podcast-countdown-blok .pc-afleveringen h4{color:#fff;font-size:22px;margin:0 0 14px;text-transform:uppercase;letter-spacing:1px}
+        #podcast-countdown-blok .pc-leeg{border:2px dashed #444;border-radius:16px;padding:26px 20px;color:#cfcfcf;text-align:center;line-height:1.6}
+        #podcast-countdown-blok .pc-aflevering{background:#111;border:1px solid #333;border-radius:16px;padding:20px;margin-bottom:14px}
+        #podcast-countdown-blok .pc-aflevering h5{color:#fff;font-size:19px;margin:0 0 6px}
+        #podcast-countdown-blok .pc-aflevering p{color:#bbb;margin:0 0 14px;line-height:1.55}
+        #podcast-countdown-blok audio,#podcast-countdown-blok video{width:100%}
+        @media(max-width:560px){#podcast-countdown-blok .pc-vak{min-width:64px;flex:1}}
+      </style>
+      <div class="pc-kaart">
+        <p class="pc-kicker">Binnenkort op deze website</p>
+        <h3>25 januari begint hier</h3>
+        <p class="pc-sub">De De Straat Lacht Podcast komt naar destraatlacht.nl. De crew aan tafel, echte gesprekken na het werk, geëdit door Richard van DESTRAATLACHT EDITZ, die alle grappige dingen erin verwerkt. Aftellen naar 25 januari, de verjaardag van Dennis.</p>
+        <div class="pc-teller" role="timer" aria-label="Aftellen naar de podcast op 25 januari">
+          <div class="pc-vak"><span class="pc-cijfer" id="pc-dagen">--</span><span class="pc-label">Dagen</span></div>
+          <div class="pc-vak"><span class="pc-cijfer" id="pc-uren">--</span><span class="pc-label">Uren</span></div>
+          <div class="pc-vak"><span class="pc-cijfer" id="pc-minuten">--</span><span class="pc-label">Minuten</span></div>
+          <div class="pc-vak"><span class="pc-cijfer" id="pc-seconden">--</span><span class="pc-label">Seconden</span></div>
+        </div>
+        <p class="pc-status" id="pc-status">Aftellen naar 25 januari 2027, 20:00 uur, de verjaardag van Dennis</p>
+        <p class="pc-klein">Crew-leden horen het als eerste en krijgen uitnodigingen voor opnames met live publiek. Geen spam, geen onzin.</p>
+        <div class="pc-knoppen">
+          <a class="btn solid" href="#crew">Word Crew</a>
+          <a class="btn ghost" href="mailto:info@destraatlacht.nl?subject=Hoofdsponsor%20De%20Straat%20Lacht%20Podcast">Word hoofdsponsor</a>
+        </div>
+        <div class="pc-afleveringen">
+          <h4>Afleveringen</h4>
+          <div id="pc-lijst"></div>
+        </div>
+      </div>
+      <script>
+      (function(){
+        /* ===== AANPASBAAR: afteldatum van de podcast =====
+           Verander alleen deze datum als de lancering verschuift.
+           Formaat: jaar-maand-dagTuur:minuut:seconde+tijdzone (Nederland wintertijd +01:00). */
+        var PODCAST_LAUNCH_DATE = '2027-01-25T20:00:00+01:00';
+
+        /* ===== AANPASBAAR: afleveringen =====
+           Zet hier per aflevering een regel bij, bijvoorbeeld:
+           { titel: 'Aflevering 1: De crew aan tafel', datum: '25 januari 2027',
+             beschrijving: 'Waar deze aflevering over gaat.',
+             audio: 'https://voorbeeld.nl/aflevering-1.mp3' }
+           Of gebruik video: 'https://voorbeeld.nl/aflevering-1.mp4' in plaats van audio. */
+        var PODCAST_EPISODES = [
+        ];
+
+        var doel = new Date(PODCAST_LAUNCH_DATE).getTime();
+        var el = {
+          dagen: document.getElementById('pc-dagen'),
+          uren: document.getElementById('pc-uren'),
+          minuten: document.getElementById('pc-minuten'),
+          seconden: document.getElementById('pc-seconden'),
+          status: document.getElementById('pc-status')
+        };
+        function twee(n){ return (n < 10 ? '0' : '') + n; }
+        function tik(){
+          var verschil = doel - Date.now();
+          if (verschil <= 0) {
+            el.dagen.textContent = '00'; el.uren.textContent = '00';
+            el.minuten.textContent = '00'; el.seconden.textContent = '00';
+            el.status.textContent = 'We zijn live, eerste aflevering komt eraan';
+            return;
+          }
+          var sec = Math.floor(verschil / 1000);
+          el.dagen.textContent = twee(Math.floor(sec / 86400));
+          el.uren.textContent = twee(Math.floor(sec % 86400 / 3600));
+          el.minuten.textContent = twee(Math.floor(sec % 3600 / 60));
+          el.seconden.textContent = twee(sec % 60);
+          setTimeout(tik, 1000);
+        }
+        tik();
+
+        var lijst = document.getElementById('pc-lijst');
+        if (!PODCAST_EPISODES.length) {
+          lijst.innerHTML = '<div class="pc-leeg"><strong style="color:#f5c518">Eerste aflevering in de maak.</strong><br>Richard van DESTRAATLACHT EDITZ is aan het editen. Zodra hij klaar is, verschijnt hij hier op deze pagina. Word Crew, dan hoor je het als eerste.</div>';
+        } else {
+          lijst.innerHTML = PODCAST_EPISODES.map(function(ep){
+            var speler = '';
+            if (ep.video) speler = '<video controls preload="metadata" src="' + ep.video + '"></video>';
+            else if (ep.audio) speler = '<audio controls preload="metadata" src="' + ep.audio + '"></audio>';
+            return '<article class="pc-aflevering"><h5>' + ep.titel + '</h5>' +
+              (ep.datum ? '<p>' + ep.datum + '</p>' : '') +
+              (ep.beschrijving ? '<p>' + ep.beschrijving + '</p>' : '') + speler + '</article>';
+          }).join('');
+        }
+      })();
+      </script>
     </div>
   </section>
 
