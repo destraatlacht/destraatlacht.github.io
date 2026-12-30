@@ -470,18 +470,15 @@ footer .footer-links a,footer .footer-links button{color:var(--muted);background
   <div class="wrap nav">
     <a class="brand" href="#home" aria-label="De Straat Lacht, naar boven"><span class="crown" aria-hidden="true">♛</span> <span class="brand-text">De Straat Lacht</span></a>
     <nav class="links tab-nav" aria-label="Hoofdmenu">
-      <a class="tab-link" data-tab="home" href="#home">Home</a>
-     
       <a class="tab-link" data-tab="filmpjes" href="#filmpjes">Filmpjes</a>
+      <a class="tab-link" data-tab="podcast" href="#podcast">Podcast</a>
       <a class="tab-link" data-tab="tv" href="#tv">TV</a>
       <a class="tab-link" data-tab="jukebox" href="#jukebox">Jukebox</a>
-     
-      <a class="tab-link" data-tab="podcast" href="#podcast">Podcast</a>
-     
       <a class="tab-link" data-tab="crew" href="#crew">Crew</a>
       <a class="tab-link" data-tab="collab" href="#collab">Collab</a>
-      <a class="tab-link shop-link" href="bol.html" data-track="click_bol_pagina" data-track-plek="menu">Shop</a>
       <a class="tab-link" data-tab="samenwerkingen" href="#samenwerkingen">Samenwerkingen</a>
+      <a class="tab-link shop-link" href="bol.html" data-track="click_bol_pagina" data-track-plek="menu">Shop</a>
+      <a class="tab-link" data-tab="visie-missie" href="#visie-missie">Visie &amp; Missie</a>
       <a class="tab-link" data-tab="tarieven" href="#tarieven">Tarieven</a>
     </nav>
   </div>
@@ -521,7 +518,7 @@ footer .footer-links a,footer .footer-links button{color:var(--muted);background
 
   <!-- VISIE TEASER homepage vooraan na hero/cijfers -->
   <div class="visie-teaser">
-    <a class="visie-teaser-kaart" href="#visie" aria-label="Lees mijn visie op social media en coaching door Dennis Riko">
+    <a class="visie-teaser-kaart" href="#visie-missie" aria-label="Lees mijn visie op social media en coaching door Dennis Riko">
       <span>
         <span class="visie-kicker">Mijn visie op social media</span>
         <h2>Social media is geen folder.<br>Het is groei.</h2>
@@ -1197,6 +1194,17 @@ footer .footer-links a,footer .footer-links button{color:var(--muted);background
 
       <a class="ad-blok" data-ad-placeholder="eigen-sponsor" data-adsense-ready="samenwerkingen" href="#tarieven" aria-label="Bekijk de tarieven om sponsor te worden"><span class="ad-tekst"><span class="ad-tag">Advertentieruimte</span><span class="ad-titel">Jouw merk hier</span><span class="ad-cijfers">27,79 mln views · 48.000+ volgers · 25-44</span></span><span class="ad-knop">Word sponsor</span></a>
     </div>
+  </section>
+
+  <!-- VISIE & MISSIE -->
+  <section class="visie-blok" id="visie-missie-blok" aria-label="Visie en missie">
+    <p class="visie-kicker">Visie &amp; Missie</p>
+    <h2>Familie en<br>entertainment</h2>
+    <div class="visie-grid">
+      <div class="visie-kaart"><h3>Missie</h3><p>De Straat Lacht brengt mensen, makers, artiesten en merken bij elkaar om samen iets te creëren dat inspireert, blijdschap brengt en iedereen verder helpt. Wie aanhakt, staat er niet alleen voor — als we de krachten bundelen, komen we tot nieuwe hoogte.</p></div>
+      <div class="visie-kaart"><h3>Visie</h3><p>Social media is geen folder. Het is een middel om te groeien, je te onderscheiden en mensen echt te raken — door samen te creëren wat inspireert, blijdschap brengt of mensen iets leert.</p></div>
+    </div>
+    <p style="margin-top:24px"><strong>Zet je eigen bril even af. Kijk door de mijne. Dan zie je hoeveel er nog mogelijk is.</strong></p>
   </section>
 
   <!-- TARIEVEN -->
@@ -2657,7 +2665,7 @@ document.getElementById('crew-form').addEventListener('submit',async function(e)
 <script id="tab-navigatie">
 (function(){
   var GROEPEN = {
-    home: ['.hero', '.stats', '.visie-teaser', '#visie-blok', '#verhaal', '#doen', '#nieuws', '#contact'],
+    home: ['.hero', '.stats', '#verhaal', '#doen', '#nieuws', '#contact'],
     filmpjes: ['#videos', '#inzenden'],
     tv: ['#tv-blok'],
     jukebox: ['#jukebox-blok'],
@@ -2665,6 +2673,7 @@ document.getElementById('crew-form').addEventListener('submit',async function(e)
     crew: ['#crew-blok', '#ontwerp-blok'],
     collab: ['#collab-blok'],
     samenwerkingen: ['#samenwerkingen-blok', '#crew', '#crew-videos'],
+    'visie-missie': ['.visie-teaser', '#visie-blok', '#visie-missie-blok'],
     tarieven: ['#tarieven']
   };
   /* oude ankers blijven werken: hash -> [tab, element om naartoe te scrollen] */
@@ -2672,7 +2681,7 @@ document.getElementById('crew-form').addEventListener('submit',async function(e)
     'top': ['home', null], 'verhaal': ['home', 'verhaal'], 'doen': ['home', 'doen'],
     'nieuws': ['home', 'nieuws'], 'contact': ['home', 'contact'],
     'videos': ['filmpjes', 'videos'], 'inzenden': ['filmpjes', 'inzenden'],
-    'visie': ['home', 'visie-blok'], 'visie-blok': ['home', 'visie-blok'],
+    'visie': ['visie-missie', 'visie-blok'], 'visie-blok': ['visie-missie', 'visie-blok'], 'missie': ['visie-missie', 'visie-missie-blok'], 'visie-missie-blok': ['visie-missie', null],
     'ontwerp': ['crew', 'ontwerp-blok'], 'ontwerp-blok': ['crew', 'ontwerp-blok'],
     'influencers': ['samenwerkingen', 'crew'],
     'crew-videos': ['samenwerkingen', 'crew-videos'],

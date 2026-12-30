@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Crew picks · De Straat Lacht</title>
-<meta name="description" content="Crew picks van De Straat Lacht: spullen die bij de crew, filmpjes, podcast en straat passen. Advertentie: productlinks kunnen commissie opleveren.">
+<title>Shop · De Straat Lacht</title>
+<meta name="description" content="Shop van De Straat Lacht: stem op testproducten en Crew picks: spullen die bij de crew, filmpjes, podcast en straat passen. Advertentie: productlinks kunnen commissie opleveren.">
 <link rel="canonical" href="https://www.destraatlacht.nl/bol.html">
 <link rel="icon" href="media/icon-192.png">
-<meta property="og:title" content="Crew picks · De Straat Lacht">
+<meta property="og:title" content="Shop · De Straat Lacht">
 <meta property="og:description" content="Spullen die bij de crew, filmpjes, podcast en straat passen.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.destraatlacht.nl/bol.html">
@@ -44,6 +44,18 @@ h1 span{color:var(--gold)}
 .btn.ghost{background:transparent;color:var(--gold);border:2px solid var(--gold)}
 footer{border-top:1px solid var(--line);margin-top:48px;padding-top:22px;display:flex;flex-wrap:wrap;gap:8px 20px}
 footer a{color:var(--gold);min-height:44px;display:inline-flex;align-items:center;text-decoration:none;font-weight:700}
+.test-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:30px}
+.product{background:linear-gradient(160deg,#151310,#0b0b0b);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.product img{width:100%;aspect-ratio:740/404;object-fit:cover;display:block}
+.product-body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.product h2{margin:0;font-size:1.3rem;line-height:1.2}
+.product .status{padding-top:0}
+.wil-knop{margin-top:auto;min-height:52px;border:0;border-radius:14px;background:var(--gold);color:#000;font:inherit;font-weight:900;text-transform:uppercase;cursor:pointer;padding:14px 20px}
+.wil-knop:hover{filter:brightness(1.08)}
+.wil-knop[disabled]{background:#2a2a2a;color:var(--gold);cursor:default}
+.sectie-kop{margin:56px 0 0;font-size:clamp(1.9rem,6vw,3rem);line-height:1.02;text-transform:uppercase}
+.sectie-kop span{color:var(--gold)}
+.stem-melding{min-height:1.6em;color:var(--gold);font-weight:800;margin:16px 0 0}
 .ad-onderbalk{display:none}
 @media(max-width:760px){
   body.ad-onderbalk-zichtbaar{padding-bottom:96px}
@@ -64,17 +76,93 @@ footer a{color:var(--gold);min-height:44px;display:inline-flex;align-items:cente
 <header>
   <a href="./">♛ De Straat Lacht</a>
   <nav class="top" aria-label="Hoofdmenu">
-    <a href="./#filmpjes">Filmpjes</a>
-    <a href="./#tv">TV</a>
-    <a href="./#podcast">Podcast</a>
-    <a href="./#crew">Crew</a>
-    <a href="./#collab">Collab</a>
+    <a href="index.html#filmpjes">Filmpjes</a>
+    <a href="index.html#podcast">Podcast</a>
+    <a href="index.html#tv">TV</a>
+    <a href="index.html#jukebox">Jukebox</a>
+    <a href="index.html#crew">Crew</a>
+    <a href="index.html#collab">Collab</a>
+    <a href="index.html#samenwerkingen">Samenwerkingen</a>
+    <a href="bol.html" aria-current="page">Shop</a>
+    <a href="index.html#visie-missie">Visie &amp; Missie</a>
+    <a href="index.html#tarieven">Tarieven</a>
   </nav>
 </header>
 
-<p class="kicker">Advertentie · Crew picks</p>
-<h1>Crew<br><span>picks</span></h1>
-<p class="lead">Spullen die bij de crew, de filmpjes, de podcast en de straat passen. Klein gekozen, geen productmuur.</p>
+<p class="kicker">De Straat Lacht Shop</p>
+<h1>Shop<br><span>stem mee</span></h1>
+<p class="lead">Deze producten zijn er nog niet. Klik op <strong>Ik wil dit</strong> bij wat jij echt zou kopen — de populairste maken we als eerste. Nog geen bestelling, geen prijs, alleen jouw stem.</p>
+
+<div class="test-grid" aria-label="Testproducten, stem mee">
+  <article class="product">
+    <img src="media/shop-handdoek.jpg" alt="De Straat Lacht handdoek zwart met goud logo" width="740" height="404" loading="lazy" decoding="async">
+    <div class="product-body">
+      <h2>Handdoek</h2>
+      <span class="status">Binnenkort · stem mee</span>
+      <button class="wil-knop" type="button" data-track="click_shop_test" data-track-plek="shop-test" data-product="handdoek" aria-label="Ik wil de handdoek">Ik wil dit</button>
+    </div>
+  </article>
+  <article class="product">
+    <img src="media/shop-deurmat.jpg" alt="De Straat Lacht deurmat zwart met goud logo" width="740" height="404" loading="lazy" decoding="async">
+    <div class="product-body">
+      <h2>Deurmat</h2>
+      <span class="status">Binnenkort · stem mee</span>
+      <button class="wil-knop" type="button" data-track="click_shop_test" data-track-plek="shop-test" data-product="deurmat" aria-label="Ik wil de deurmat">Ik wil dit</button>
+    </div>
+  </article>
+  <article class="product">
+    <img src="media/shop-pet.jpg" alt="De Straat Lacht pet zwart met goud logo" width="740" height="404" loading="lazy" decoding="async">
+    <div class="product-body">
+      <h2>Pet</h2>
+      <span class="status">Binnenkort · stem mee</span>
+      <button class="wil-knop" type="button" data-track="click_shop_test" data-track-plek="shop-test" data-product="pet" aria-label="Ik wil de pet">Ik wil dit</button>
+    </div>
+  </article>
+  <article class="product">
+    <img src="media/shop-mok.jpg" alt="De Straat Lacht mok zwart met goud logo" width="740" height="404" loading="lazy" decoding="async">
+    <div class="product-body">
+      <h2>Mok</h2>
+      <span class="status">Binnenkort · stem mee</span>
+      <button class="wil-knop" type="button" data-track="click_shop_test" data-track-plek="shop-test" data-product="mok" aria-label="Ik wil de mok">Ik wil dit</button>
+    </div>
+  </article>
+  <article class="product">
+    <img src="media/shop-sokken.jpg" alt="De Straat Lacht sokken zwart met goud logo" width="740" height="404" loading="lazy" decoding="async">
+    <div class="product-body">
+      <h2>Sokken</h2>
+      <span class="status">Binnenkort · stem mee</span>
+      <button class="wil-knop" type="button" data-track="click_shop_test" data-track-plek="shop-test" data-product="sokken" aria-label="Ik wil de sokken">Ik wil dit</button>
+    </div>
+  </article>
+  <article class="product">
+    <img src="media/shop-sticker.jpg" alt="De Straat Lacht sticker zwart met goud logo" width="740" height="404" loading="lazy" decoding="async">
+    <div class="product-body">
+      <h2>Sticker</h2>
+      <span class="status">Binnenkort · stem mee</span>
+      <button class="wil-knop" type="button" data-track="click_shop_test" data-track-plek="shop-test" data-product="sticker" aria-label="Ik wil de sticker">Ik wil dit</button>
+    </div>
+  </article>
+  <article class="product">
+    <img src="media/shop-hoodie.jpg" alt="De Straat Lacht hoodie zwart met goud logo" width="740" height="404" loading="lazy" decoding="async">
+    <div class="product-body">
+      <h2>Hoodie</h2>
+      <span class="status">Binnenkort · stem mee</span>
+      <button class="wil-knop" type="button" data-track="click_shop_test" data-track-plek="shop-test" data-product="hoodie" aria-label="Ik wil de hoodie">Ik wil dit</button>
+    </div>
+  </article>
+  <article class="product">
+    <img src="media/shop-t-shirt.jpg" alt="De Straat Lacht t-shirt zwart met goud logo" width="740" height="404" loading="lazy" decoding="async">
+    <div class="product-body">
+      <h2>T-shirt</h2>
+      <span class="status">Binnenkort · stem mee</span>
+      <button class="wil-knop" type="button" data-track="click_shop_test" data-track-plek="shop-test" data-product="t-shirt" aria-label="Ik wil de t-shirt">Ik wil dit</button>
+    </div>
+  </article>
+</div>
+<p class="stem-melding" id="stem-melding" role="status" aria-live="polite"></p>
+
+<h2 class="sectie-kop">Crew <span>picks</span></h2>
+<p class="lead" style="margin-top:12px">Spullen die bij de crew, de filmpjes, de podcast en de straat passen. Klein gekozen, geen productmuur.</p>
 
 <div class="melding" role="note">
   <strong>Advertentie:</strong> staan hier productlinks naar bol, dan kan De Straat Lacht commissie krijgen als je via zo'n link koopt. Jij betaalt niets extra.
@@ -122,13 +210,13 @@ footer a{color:var(--gold);min-height:44px;display:inline-flex;align-items:cente
   </article>
 </div>
 
-<a class="ad-blok" data-ad-placeholder="eigen-sponsor" data-adsense-ready="bol" href="mailto:info@destraatlacht.nl?subject=Sponsor%20De%20Straat%20Lacht" aria-label="Word sponsor">
+<a class="ad-blok" data-ad-placeholder="eigen-sponsor" data-adsense-ready="bol" href="index.html#tarieven" aria-label="Word sponsor">
   <span><span class="ad-tag">Advertentieruimte</span><span class="ad-titel">Jouw merk hier</span><span class="ad-cijfers">27,79 mln views · 48.000+ volgers · 25-44</span></span>
   <span class="ad-knop">Word sponsor</span>
 </a>
 
 <div class="acties">
-  <a class="btn" href="./#collab">Naar Collab</a>
+  <a class="btn" href="index.html#collab">Naar Collab</a>
   <a class="btn ghost" href="mailto:info@destraatlacht.nl?subject=Product%20of%20sponsor%20Crew%20picks">Product aanmelden</a>
 </div>
 
@@ -137,15 +225,15 @@ footer a{color:var(--gold);min-height:44px;display:inline-flex;align-items:cente
   <a href="over-ons.html">Over ons</a>
   <a href="contact.html">Contact</a>
   <a href="privacy.html">Privacy &amp; cookies</a>
-  <a href="media/mediakit-destraatlacht-2027.pdf" download>Mediakit</a>
+  <a href="index.html#tarieven">Tarieven</a>
 </footer>
 </main>
 
 <!-- Advertentie-onderbalk mobiel: placeholder/eigen sponsorverkoop, geen AdSense-code.
      Verschijnt pas na scrollen en is sluitbaar per sessie. -->
 <div class="ad-onderbalk" id="ad-onderbalk" data-ad-placeholder="eigen-sponsor" data-adsense-ready="mobiel-onderbalk" role="complementary" aria-label="Advertentie">
-  <a href="mailto:info@destraatlacht.nl?subject=Sponsor%20De%20Straat%20Lacht" data-track="click_sponsor" data-track-plek="bol-mobiel-onderbalk"><span class="ob-tag">Advertentie</span><span class="ob-titel">Jouw merk hier</span></a>
-  <a class="ob-knop" href="mailto:info@destraatlacht.nl?subject=Sponsor%20De%20Straat%20Lacht" data-track="click_sponsor" data-track-plek="bol-mobiel-onderbalk">Sponsor</a>
+  <a href="index.html#tarieven" data-track="click_sponsor" data-track-plek="bol-mobiel-onderbalk"><span class="ob-tag">Advertentie</span><span class="ob-titel">Jouw merk hier</span></a>
+  <a class="ob-knop" href="index.html#tarieven" data-track="click_sponsor" data-track-plek="bol-mobiel-onderbalk">Sponsor</a>
   <button type="button" id="ad-onderbalk-sluit" aria-label="Advertentie sluiten">&times;</button>
 </div>
 
@@ -171,6 +259,24 @@ footer a{color:var(--gold);min-height:44px;display:inline-flex;align-items:cente
     update();
   }
 
+  /* Shop-testproducten: stemknop werkt altijd zichtbaar; meten alleen met GA-consent. */
+  var gestemd=[];
+  try{gestemd=JSON.parse(localStorage.getItem('dsl-shop-test')||'[]');}catch(e){}
+  document.querySelectorAll('.wil-knop').forEach(function(knop){
+    var product=knop.getAttribute('data-product');
+    if(gestemd.indexOf(product)>-1){knop.disabled=true;knop.textContent='✓ Gestemd';}
+    knop.addEventListener('click',function(){
+      if(gestemd.indexOf(product)===-1){
+        gestemd.push(product);
+        try{localStorage.setItem('dsl-shop-test',JSON.stringify(gestemd));}catch(e){}
+      }
+      knop.disabled=true;knop.textContent='✓ Gestemd';
+      var melding=document.getElementById('stem-melding');
+      if(melding)melding.textContent='Top! Jouw stem telt mee voor wat we als eerste maken.';
+      if(window.gtag)window.gtag('event','click_shop_test',{tab:'shop',plek:'shop-test',product:product});
+    });
+  });
+
   /* Meting alleen als de bezoeker op de homepage al akkoord gaf voor GA4. */
   var keuze=null;
   try{keuze=localStorage.getItem('dsl-analytics-keuze');}catch(e){}
@@ -185,10 +291,10 @@ footer a{color:var(--gold);min-height:44px;display:inline-flex;align-items:cente
   window.gtag('config','G-EFSEG92244',{send_page_view:false});
   window.gtag('event','page_view',{page_title:document.title,page_location:location.href,tab:'bol'});
   document.addEventListener('click',function(e){
-    var a=e.target.closest?e.target.closest('a'):null;
+    var a=e.target.closest?e.target.closest('a,[data-track]'):null;
     if(!a)return;
     var naam=a.getAttribute('data-track');
-    if(naam)window.gtag('event',naam,{tab:'bol',plek:a.getAttribute('data-track-plek')||'bol',link_url:a.href});
+    if(naam&&naam!=='click_shop_test')window.gtag('event',naam,{tab:'bol',plek:a.getAttribute('data-track-plek')||'bol',product:a.getAttribute('data-product')||undefined,link_url:a.href||undefined});
     else if(a.classList.contains('ad-blok'))window.gtag('event','click_sponsor',{tab:'bol',plek:'bol'});
   },true);
 })();
