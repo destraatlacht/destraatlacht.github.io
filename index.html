@@ -432,6 +432,23 @@ section[id],#jukebox-blok,#crew-blok{scroll-margin-top:84px}
 .visie-acties{display:flex;flex-wrap:wrap;gap:14px;margin-top:26px}
 @media(max-width:640px){.visie-knop{width:100%;justify-content:center}.visie-teaser-kaart{padding:24px 20px}}
 </style>
+<style id="affiliate-voorbereiding">
+.crew-picks{margin-top:54px;text-align:left}
+.crew-picks .cp-kicker{color:#f5c518;font-weight:900;letter-spacing:.2em;text-transform:uppercase;font-size:.72rem;margin:0 0 10px}
+.crew-picks h3{font-family:'Anton',sans-serif;text-transform:uppercase;font-weight:400;font-size:clamp(1.9rem,5vw,3rem);line-height:1.02;margin:0;color:#fff}
+.crew-picks .cp-melding{color:#d8d8d8;line-height:1.6;max-width:760px;margin:14px 0 24px}
+.crew-picks .cp-melding strong{color:#f5c518}
+.cp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.cp-kaart{background:linear-gradient(160deg,#151310,#0b0b0b);border:1px solid rgba(245,197,24,.35);border-radius:20px;padding:24px;min-height:190px;display:flex;flex-direction:column}
+.cp-kaart .cp-tag{align-self:flex-start;color:#141005;background:#f5c518;border-radius:999px;padding:6px 11px;font-size:.7rem;font-weight:900;letter-spacing:.14em;text-transform:uppercase}
+.cp-kaart h4{color:#fff;font-size:1.25rem;margin:18px 0 8px}
+.cp-kaart p{color:#cfcfcf;line-height:1.55;margin:0}
+.cp-kaart .cp-status{margin-top:auto;padding-top:20px;color:#f5c518;font-weight:800}
+.cp-acties{margin-top:22px;display:flex;flex-wrap:wrap;gap:12px}
+footer .footer-links{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 18px;margin:16px 0}
+footer .footer-links a,footer .footer-links button{color:var(--muted);background:none;border:0;font:inherit;text-decoration:underline;cursor:pointer;padding:10px 4px;min-height:44px}
+@media(max-width:640px){.cp-kaart{min-height:0}.cp-acties .btn{width:100%}}
+</style>
 </head>
 <body>
 <div id="progress" aria-hidden="true"></div>
@@ -481,7 +498,7 @@ section[id],#jukebox-blok,#crew-blok{scroll-margin-top:84px}
           <div class="stat reveal d3"><div class="num"><span class="count" data-target="2.4" data-decimals="1" data-suffix=" mln">2,4 mln</span></div><div class="lbl">views in twee dagen<br>met kerst 2026</div></div>
         </div>
         <p class="stats-datum">Cijfers: december 2026</p>
-        <a class="ad-blok" href="mailto:info@destraatlacht.nl?subject=Sponsor%20De%20Straat%20Lacht" aria-label="Word sponsor"><span class="ad-tekst"><span class="ad-tag">Advertentieruimte</span><span class="ad-titel">Jouw merk hier</span><span class="ad-cijfers">27,79 mln views · 48.000+ volgers · 25-44</span></span><span class="ad-knop">Word sponsor</span></a>
+        <a class="ad-blok" data-ad-placeholder="eigen-sponsor" data-adsense-ready="home" href="mailto:info@destraatlacht.nl?subject=Sponsor%20De%20Straat%20Lacht" aria-label="Word sponsor"><span class="ad-tekst"><span class="ad-tag">Advertentieruimte</span><span class="ad-titel">Jouw merk hier</span><span class="ad-cijfers">27,79 mln views · 48.000+ volgers · 25-44</span></span><span class="ad-knop">Word sponsor</span></a>
       </div>
     </div>
   </div>
@@ -856,7 +873,7 @@ section[id],#jukebox-blok,#crew-blok{scroll-margin-top:84px}
           <div id="pc-lijst"></div>
         </div>
       </div>
-      <a class="ad-blok" href="mailto:info@destraatlacht.nl?subject=Sponsor%20De%20Straat%20Lacht" aria-label="Word sponsor"><span class="ad-tekst"><span class="ad-tag">Advertentieruimte</span><span class="ad-titel">Jouw merk hier</span><span class="ad-cijfers">27,79 mln views · 48.000+ volgers · 25-44</span></span><span class="ad-knop">Word sponsor</span></a>
+      <a class="ad-blok" data-ad-placeholder="eigen-sponsor" data-adsense-ready="podcast" href="mailto:info@destraatlacht.nl?subject=Sponsor%20De%20Straat%20Lacht" aria-label="Word sponsor"><span class="ad-tekst"><span class="ad-tag">Advertentieruimte</span><span class="ad-titel">Jouw merk hier</span><span class="ad-cijfers">27,79 mln views · 48.000+ volgers · 25-44</span></span><span class="ad-knop">Word sponsor</span></a>
       <script>
       (function(){
         /* ===== AANPASBAAR: afteldatum van de podcast =====
@@ -1029,7 +1046,7 @@ section[id],#jukebox-blok,#crew-blok{scroll-margin-top:84px}
           <a class="dsl-tv-knop ghost" href="#podcast">Podcast 25 januari 2027</a>
         </div>
       </div>
-      <a class="ad-blok" href="mailto:info@destraatlacht.nl?subject=Sponsor%20De%20Straat%20Lacht%20TV" aria-label="Word sponsor"><span class="ad-tekst"><span class="ad-tag">Advertentieruimte · TV</span><span class="ad-titel">Jouw merk hier op TV</span><span class="ad-cijfers">27,79 mln views · 48.000+ volgers · 25-44</span></span><span class="ad-knop">Word sponsor</span></a>
+      <a class="ad-blok" data-ad-placeholder="eigen-sponsor" href="mailto:info@destraatlacht.nl?subject=Sponsor%20De%20Straat%20Lacht%20TV" aria-label="Word sponsor"><span class="ad-tekst"><span class="ad-tag">Advertentieruimte · TV</span><span class="ad-titel">Jouw merk hier op TV</span><span class="ad-cijfers">27,79 mln views · 48.000+ volgers · 25-44</span></span><span class="ad-knop">Word sponsor</span></a>
     </div>
     <script>
     (function(){
@@ -1151,7 +1168,38 @@ section[id],#jukebox-blok,#crew-blok{scroll-margin-top:84px}
           <p style="margin-top:18px"><a class="btn" data-track="click_hoodie" data-track-plek="collab" href="https://fakesniff.com/products/fakesniff-x-de-straat-lacht-hoodie?utm_source=destraatlacht&utm_medium=website&utm_campaign=collab001&utm_content=collab-bestelknop" target="_blank" rel="noopener">Bestel de hoodie</a></p>
         </article>
       </div>
-      <a class="ad-blok" href="mailto:info@destraatlacht.nl?subject=Sponsor%20De%20Straat%20Lacht" aria-label="Word sponsor"><span class="ad-tekst"><span class="ad-tag">Advertentieruimte</span><span class="ad-titel">Jouw merk hier</span><span class="ad-cijfers">27,79 mln views · 48.000+ volgers · 25-44</span></span><span class="ad-knop">Word sponsor</span></a>
+      <a class="ad-blok" data-ad-placeholder="eigen-sponsor" href="mailto:info@destraatlacht.nl?subject=Sponsor%20De%20Straat%20Lacht" aria-label="Word sponsor"><span class="ad-tekst"><span class="ad-tag">Advertentieruimte</span><span class="ad-titel">Jouw merk hier</span><span class="ad-cijfers">27,79 mln views · 48.000+ volgers · 25-44</span></span><span class="ad-knop">Word sponsor</span></a>
+      <!-- AFFILIATE VOORBEREIDING: geen productlinks tot account/campagne is goedgekeurd.
+           Toekomstige affiliate-links altijd: rel="sponsored nofollow noopener" target="_blank"
+           en zichtbaar label Advertentie bij het product. -->
+      <div class="crew-picks" id="crew-picks" aria-label="Crew picks">
+        <p class="cp-kicker">Advertentie</p>
+        <h3>Crew picks</h3>
+        <p class="cp-melding"><strong>Advertentie:</strong> staan hier productlinks, dan kan De Straat Lacht commissie krijgen als je via zo'n link koopt. Jij betaalt niets extra.</p>
+        <div class="cp-grid">
+          <article class="cp-kaart" data-affiliate-slot="streetwear-sneakers">
+            <span class="cp-tag">Advertentie</span>
+            <h4>Streetwear &amp; sneakers</h4>
+            <p>Alleen spullen die echt bij de crew en de straat passen.</p>
+            <span class="cp-status">Binnenkort</span>
+          </article>
+          <article class="cp-kaart" data-affiliate-slot="filmen-geluid">
+            <span class="cp-tag">Advertentie</span>
+            <h4>Filmen &amp; geluid</h4>
+            <p>Gear voor makers die zelf filmpjes insturen.</p>
+            <span class="cp-status">Binnenkort</span>
+          </article>
+          <article class="cp-kaart" data-affiliate-slot="crew-collabs">
+            <span class="cp-tag">Advertentie</span>
+            <h4>Crew &amp; collabs</h4>
+            <p>Producten van de crew en samenwerkingen van De Straat Lacht.</p>
+            <span class="cp-status">Binnenkort</span>
+          </article>
+        </div>
+        <div class="cp-acties">
+          <a class="btn ghost" href="mailto:info@destraatlacht.nl?subject=Product%20of%20sponsor%20Crew%20picks">Product aanmelden</a>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -1243,7 +1291,14 @@ section[id],#jukebox-blok,#crew-blok{scroll-margin-top:84px}
 <footer>
   <p><span class="crown" aria-hidden="true">♛</span> De Straat Lacht · KvK 42163825 · <a href="mailto:info@destraatlacht.nl">info@destraatlacht.nl</a></p>
   <p>Humor, actualiteit en social media. Op mijn manier.</p>
-  <p><a href="media/mediakit-destraatlacht-2027.pdf" download>Mediakit</a> · <button type="button" id="app-knop" hidden style="background:none;border:0;color:var(--muted);font:inherit;text-decoration:underline;cursor:pointer;padding:10px 4px">Zet app op beginscherm</button></p>
+  <nav class="footer-links" aria-label="Informatie">
+    <a href="over-ons.html">Over ons</a>
+    <a href="contact.html">Contact</a>
+    <a href="privacy.html">Privacy &amp; cookies</a>
+    <a href="media/mediakit-destraatlacht-2027.pdf" download>Mediakit</a>
+    <button type="button" id="cookie-instellingen">Cookie-instellingen</button>
+    <button type="button" id="app-knop" hidden>Zet app op beginscherm</button>
+  </nav>
 </footer>
 
 <script>
@@ -1821,7 +1876,7 @@ section[id],#jukebox-blok,#crew-blok{scroll-margin-top:84px}
   /* raster opbouwen uit de videolijst */
   var clipGrid = document.getElementById('clipGrid');
   var clipEmpty = document.getElementById('clipEmpty');
-  var AD_BLOK_FILMPJES = '<a class="ad-blok ad-in-grid" href="mailto:info@destraatlacht.nl?subject=Sponsor%20De%20Straat%20Lacht" aria-label="Word sponsor"><span class="ad-tekst"><span class="ad-tag">Advertentieruimte</span><span class="ad-titel">Jouw merk hier</span><span class="ad-cijfers">27,79 mln views · 48.000+ volgers · 25-44</span></span><span class="ad-knop">Word sponsor</span></a>';
+  var AD_BLOK_FILMPJES = '<a class="ad-blok ad-in-grid" data-ad-placeholder="eigen-sponsor" data-adsense-ready="filmpjes" href="mailto:info@destraatlacht.nl?subject=Sponsor%20De%20Straat%20Lacht" aria-label="Word sponsor"><span class="ad-tekst"><span class="ad-tag">Advertentieruimte</span><span class="ad-titel">Jouw merk hier</span><span class="ad-cijfers">27,79 mln views · 48.000+ volgers · 25-44</span></span><span class="ad-knop">Word sponsor</span></a>';
   if (clipGrid) {
     clipGrid.innerHTML = VIDEOS.map(function(video, idx){
       return '<a class="clip-card" href="#/video/' + video.slug + '" data-categorie="' + video.categorie + '">' +
@@ -2019,7 +2074,7 @@ section[id],#jukebox-blok,#crew-blok{scroll-margin-top:84px}
 <p id="jb-stem-melding" style="font-size:15px;margin-top:12px;color:#f5c518;min-height:20px"></p>
 </div>
 </div>
-<a class="ad-blok" href="mailto:info@destraatlacht.nl?subject=Sponsor%20De%20Straat%20Lacht" aria-label="Word sponsor"><span class="ad-tekst"><span class="ad-tag">Advertentieruimte</span><span class="ad-titel">Jouw merk hier</span><span class="ad-cijfers">27,79 mln views · 48.000+ volgers · 25-44</span></span><span class="ad-knop">Word sponsor</span></a>
+<a class="ad-blok" data-ad-placeholder="eigen-sponsor" href="mailto:info@destraatlacht.nl?subject=Sponsor%20De%20Straat%20Lacht" aria-label="Word sponsor"><span class="ad-tekst"><span class="ad-tag">Advertentieruimte</span><span class="ad-titel">Jouw merk hier</span><span class="ad-cijfers">27,79 mln views · 48.000+ volgers · 25-44</span></span><span class="ad-knop">Word sponsor</span></a>
 <h3 style="font-size:24px;font-weight:900;margin:34px 0 8px">Stuur je track in</h3>
 
 <form id="jukebox-form" style="display:flex;flex-direction:column;gap:10px;margin-top:16px;text-align:left">
@@ -2676,7 +2731,10 @@ document.getElementById('crew-form').addEventListener('submit',async function(e)
 })();
 </script>
 
-<!-- Analytics: Cloudflare cookieloos. GA4 alleen na toestemming. -->
+<!-- Analytics: Cloudflare cookieloos. GA4 alleen na toestemming.
+     Advertenties/affiliate: GEEN AdSense- of affiliatecode live.
+     Gepersonaliseerde advertenties in Europa pas na accountgoedkeuring en een
+     door Google gecertificeerde toestemmingsbalk (CMP); huidige balk is alleen meting. -->
 <script>
 (function(){
   var GA_MEASUREMENT_ID='G-EFSEG92244';
@@ -2728,12 +2786,17 @@ document.getElementById('crew-form').addEventListener('submit',async function(e)
       var balk=document.createElement('div');
       balk.setAttribute('role','dialog');balk.setAttribute('aria-label','Cookies');
       balk.style.cssText='position:fixed;left:16px;right:16px;bottom:16px;z-index:999;background:#111;color:#fff;border:2px solid #f5c518;border-radius:16px;padding:18px;font-family:system-ui,sans-serif;box-shadow:0 18px 44px rgba(0,0,0,.5)';
-      balk.innerHTML='<p style="margin:0 0 14px;line-height:1.5">Cookies voor meting. Akkoord?</p><button id="dsl-cookie-ja" style="min-height:48px;padding:12px 22px;border:0;border-radius:999px;background:#f5c518;color:#000;font-weight:800;cursor:pointer">Akkoord</button> <button id="dsl-cookie-nee" style="min-height:48px;padding:12px 22px;border:2px solid #555;border-radius:999px;background:transparent;color:#fff;font-weight:800;cursor:pointer">Alleen noodzakelijk</button>';
+      balk.innerHTML='<p style="margin:0 0 14px;line-height:1.5"><strong>Cookies voor meting.</strong> Advertentiecookies staan uit. <a href="privacy.html" style="color:#f5c518">Privacy &amp; cookies</a></p><button id="dsl-cookie-ja" style="min-height:48px;padding:12px 22px;border:0;border-radius:999px;background:#f5c518;color:#000;font-weight:800;cursor:pointer">Akkoord met meting</button> <button id="dsl-cookie-nee" style="min-height:48px;padding:12px 22px;border:2px solid #555;border-radius:999px;background:transparent;color:#fff;font-weight:800;cursor:pointer">Alleen noodzakelijk</button>';
       document.body.appendChild(balk);
       document.getElementById('dsl-cookie-ja').onclick=function(){try{localStorage.setItem('dsl-analytics-keuze','ja');}catch(e){}balk.remove();laadGA();};
       document.getElementById('dsl-cookie-nee').onclick=function(){try{localStorage.setItem('dsl-analytics-keuze','nee');}catch(e){}balk.remove();};
     }
   }
+  var cookieKnop=document.getElementById('cookie-instellingen');
+  if(cookieKnop)cookieKnop.addEventListener('click',function(){
+    try{localStorage.removeItem('dsl-analytics-keuze');}catch(e){}
+    location.reload();
+  });
   /* Tab-weergave (site is één pagina met tabs, dus handmatig meten) */
   var start=Date.now(),huidige=tab();
   meet('tab_view',{tab_naam:huidige});
