@@ -1141,7 +1141,7 @@ section[id],#jukebox-blok,#crew-blok{scroll-margin-top:84px}
           </div>
           <h3>Fakesniff x De Straat Lacht hoodie</h3>
           <p>Donkergrijze oversized hoodie. &euro;65, maten XS t/m 2XL.</p>
-          <p style="margin-top:18px"><a class="btn" href="https://fakesniff.com/products/fakesniff-x-de-straat-lacht-hoodie" target="_blank" rel="noopener">Bestel de hoodie</a></p>
+          <p style="margin-top:18px"><a class="btn" data-track="click_hoodie" data-track-plek="collab" href="https://fakesniff.com/products/fakesniff-x-de-straat-lacht-hoodie?utm_source=destraatlacht&utm_medium=website&utm_campaign=collab001&utm_content=collab-bestelknop" target="_blank" rel="noopener">Bestel de hoodie</a></p>
         </article>
       </div>
       <a class="ad-blok" href="mailto:info@destraatlacht.nl?subject=Sponsor%20De%20Straat%20Lacht" aria-label="Word sponsor"><span class="ad-tekst"><span class="ad-tag">Advertentieruimte</span><span class="ad-titel">Jouw merk hier</span><span class="ad-cijfers">27,79 mln views · 48.000+ volgers · 25-44</span></span><span class="ad-knop">Word sponsor</span></a>
@@ -2665,6 +2665,100 @@ document.getElementById('crew-form').addEventListener('submit',async function(e)
   window.addEventListener('hashchange',function(){setTimeout(toonActieveTab,60);});
   setTimeout(toonActieveTab,300);
   document.querySelectorAll('img:not([decoding])').forEach(function(i){i.decoding='async';});
+})();
+</script>
+
+<!-- Analytics: Cloudflare cookieloos. GA4 alleen na toestemming. -->
+<script>
+(function(){
+  var GA_MEASUREMENT_ID='G-EFSEG92244';
+  window.dataLayer=window.dataLayer||[];
+  function herkomst(){
+    try{
+      var q=new URLSearchParams(location.search);
+      if(q.get('utm_source'))return q.get('utm_source').toLowerCase();
+      var r=(document.referrer||'').toLowerCase();
+      if(!r)return 'direct';
+      if(r.indexOf('instagram')>-1)return 'instagram';
+      if(r.indexOf('facebook')>-1||r.indexOf('fb.')>-1)return 'facebook';
+      if(r.indexOf('linkedin')>-1)return 'linkedin';
+      if(r.indexOf('google')>-1)return 'google';
+      if(r.indexOf('youtube')>-1)return 'youtube';
+      if(r.indexOf('tiktok')>-1)return 'tiktok';
+      return 'overig';
+    }catch(e){return 'onbekend';}
+  }
+  var bron=herkomst();
+  try{
+    if(!sessionStorage.getItem('dsl-bron'))sessionStorage.setItem('dsl-bron',bron);
+    bron=sessionStorage.getItem('dsl-bron')||bron;
+  }catch(e){}
+  function tab(){return (location.hash||'#home').replace('#','')||'home';}
+  function meet(naam,extra){
+    var data={event:naam,tab:tab(),herkomst:bron};
+    if(extra)for(var k in extra)data[k]=extra[k];
+    window.dataLayer.push(data);
+    if(window.gtag)window.gtag('event',naam,data);
+  }
+  window.dslMeet=meet;
+  /* GA4 pas laden na toestemming */
+  function laadGA(){
+    if(!GA_MEASUREMENT_ID||window.gtag)return;
+    var sc=document.createElement('script');sc.async=true;
+    sc.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(GA_MEASUREMENT_ID);
+    document.head.appendChild(sc);
+    window.gtag=function(){window.dataLayer.push(arguments);};
+    window.gtag('js',new Date());
+    window.gtag('config',GA_MEASUREMENT_ID,{send_page_view:false});
+    meet('page_view',{page_title:document.title,page_location:location.href});
+    meet('tab_view',{tab_naam:tab()});
+  }
+  if(GA_MEASUREMENT_ID){
+    var keuze=null;try{keuze=localStorage.getItem('dsl-analytics-keuze');}catch(e){}
+    if(keuze==='ja')laadGA();
+    else if(keuze!=='nee'){
+      var balk=document.createElement('div');
+      balk.setAttribute('role','dialog');balk.setAttribute('aria-label','Cookies');
+      balk.style.cssText='position:fixed;left:16px;right:16px;bottom:16px;z-index:999;background:#111;color:#fff;border:2px solid #f5c518;border-radius:16px;padding:18px;font-family:system-ui,sans-serif;box-shadow:0 18px 44px rgba(0,0,0,.5)';
+      balk.innerHTML='<p style="margin:0 0 14px;line-height:1.5">Cookies voor meting. Akkoord?</p><button id="dsl-cookie-ja" style="min-height:48px;padding:12px 22px;border:0;border-radius:999px;background:#f5c518;color:#000;font-weight:800;cursor:pointer">Akkoord</button> <button id="dsl-cookie-nee" style="min-height:48px;padding:12px 22px;border:2px solid #555;border-radius:999px;background:transparent;color:#fff;font-weight:800;cursor:pointer">Alleen noodzakelijk</button>';
+      document.body.appendChild(balk);
+      document.getElementById('dsl-cookie-ja').onclick=function(){try{localStorage.setItem('dsl-analytics-keuze','ja');}catch(e){}balk.remove();laadGA();};
+      document.getElementById('dsl-cookie-nee').onclick=function(){try{localStorage.setItem('dsl-analytics-keuze','nee');}catch(e){}balk.remove();};
+    }
+  }
+  /* Tab-weergave (site is één pagina met tabs, dus handmatig meten) */
+  var start=Date.now(),huidige=tab();
+  meet('tab_view',{tab_naam:huidige});
+  window.addEventListener('hashchange',function(){
+    meet('pagina_tijd',{tab_naam:huidige,seconden:Math.round((Date.now()-start)/1000)});
+    start=Date.now();huidige=tab();scrollGemeten={};
+    meet('tab_view',{tab_naam:huidige});
+  });
+  document.addEventListener('visibilitychange',function(){
+    if(document.visibilityState==='hidden')meet('pagina_tijd',{tab_naam:huidige,seconden:Math.round((Date.now()-start)/1000)});
+  });
+  /* Scrolldiepte per tab */
+  var scrollGemeten={};
+  window.addEventListener('scroll',function(){
+    var h=document.documentElement,max=h.scrollHeight-innerHeight;
+    if(max<=0)return;
+    var pct=Math.round((h.scrollTop/max)*100);
+    [25,50,75,90].forEach(function(d){
+      if(pct>=d&&!scrollGemeten[d]){scrollGemeten[d]=1;meet('scroll_diepte',{tab_naam:huidige,procent:d});}
+    });
+  },{passive:true});
+  /* Kliks: hoodie, TV, Collab, Crew, sponsor, podcast */
+  document.addEventListener('click',function(e){
+    var a=e.target.closest?e.target.closest('a'):null;if(!a)return;
+    var href=a.getAttribute('href')||'';
+    if(a.getAttribute('data-track')){meet(a.getAttribute('data-track'),{plek:a.getAttribute('data-track-plek')||huidige,link_url:href});return;}
+    if(href.indexOf('fakesniff.com')>-1)meet('click_hoodie',{plek:huidige,link_url:href});
+    else if(a.classList.contains('ad-blok')||href.indexOf('subject=Sponsor')>-1||href.indexOf('sponsor')>-1&&href.indexOf('mailto:')===0)meet('click_sponsor',{plek:huidige});
+    else if(href==='#tv')meet('click_tv',{plek:huidige});
+    else if(href==='#collab')meet('click_collab',{plek:huidige});
+    else if(href==='#crew')meet('click_crew',{plek:huidige});
+    else if(href==='#podcast')meet('click_podcast',{plek:huidige});
+  },true);
 })();
 </script>
 </body>
