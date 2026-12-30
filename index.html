@@ -13,18 +13,25 @@
 <meta property="og:title" content="De Straat Lacht — Video's kijken, humor en actualiteit. Op mijn manier.">
 <meta property="og:description" content="De filmpjes van De Straat Lacht op één plek: humor, straat, sport, weerbericht en podcast. 27,79 miljoen views in 28 dagen op Instagram en Facebook.">
 <meta property="og:url" content="https://www.destraatlacht.nl/">
-<meta property="og:image" content="https://www.destraatlacht.nl/assets/logo.png">
+<meta property="og:image" content="https://www.destraatlacht.nl/media/icon-512.png">
 <meta property="og:locale" content="nl_NL">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="De Straat Lacht">
 <meta name="twitter:description" content="Bekijk de filmpjes van De Straat Lacht: humor, straat, sport, weerbericht en podcast. 27,79 miljoen views in 28 dagen.">
+<meta name="twitter:image" content="https://www.destraatlacht.nl/media/icon-512.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Straat Lacht">
+<link rel="apple-touch-icon" href="media/apple-touch-icon.png">
 <link rel="icon" href="media/logo.png" type="image/png">
 <script>if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver'in window)document.documentElement.classList.add('anim');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800&family=Caveat:wght@500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Organization","name":"De Straat Lacht","url":"https://www.destraatlacht.nl/","email":"info@destraatlacht.nl","slogan":"Humor, actualiteit en social media. Op mijn manier.","sameAs":["https://www.instagram.com/destraatlacht_official","https://www.instagram.com/destraatlacht.nl","https://www.facebook.com/DeStraatlacht","https://www.youtube.com/@Destraatlacht"]}
+{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.destraatlacht.nl/#organisatie","name":"De Straat Lacht","url":"https://www.destraatlacht.nl/","email":"info@destraatlacht.nl","logo":"https://www.destraatlacht.nl/media/icon-512.png","slogan":"Humor, actualiteit en social media. Op mijn manier.","sameAs":["https://www.instagram.com/destraatlacht_official","https://www.instagram.com/destraatlacht.nl","https://www.facebook.com/DeStraatlacht","https://www.youtube.com/@Destraatlacht"]},{"@type":"WebSite","@id":"https://www.destraatlacht.nl/#website","url":"https://www.destraatlacht.nl/","name":"De Straat Lacht","inLanguage":"nl-NL","publisher":{"@id":"https://www.destraatlacht.nl/#organisatie"}}]}
 </script>
 <style>
 :root{
@@ -1236,6 +1243,7 @@ section[id],#jukebox-blok,#crew-blok{scroll-margin-top:84px}
 <footer>
   <p><span class="crown" aria-hidden="true">♛</span> De Straat Lacht · KvK 42163825 · <a href="mailto:info@destraatlacht.nl">info@destraatlacht.nl</a></p>
   <p>Humor, actualiteit en social media. Op mijn manier.</p>
+  <p><a href="media/mediakit-destraatlacht-2027.pdf" download>Mediakit</a> · <button type="button" id="app-knop" hidden style="background:none;border:0;color:var(--muted);font:inherit;text-decoration:underline;cursor:pointer;padding:10px 4px">Zet app op beginscherm</button></p>
 </footer>
 
 <script>
@@ -2759,6 +2767,24 @@ document.getElementById('crew-form').addEventListener('submit',async function(e)
     else if(href==='#crew')meet('click_crew',{plek:huidige});
     else if(href==='#podcast')meet('click_podcast',{plek:huidige});
   },true);
+})();
+</script>
+<script>
+(function(){
+  if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}
+  var knop=document.getElementById('app-knop');if(!knop)return;
+  var klaar=null;
+  var isApp=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone;
+  var isIphone=/iphone|ipad|ipod/i.test(navigator.userAgent);
+  if(isApp)return;
+  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();klaar=e;knop.hidden=false;});
+  if(isIphone)knop.hidden=false;
+  knop.addEventListener('click',function(){
+    if(window.gtag)window.gtag('event','click_app_install');
+    if(klaar){klaar.prompt();klaar.userChoice.then(function(){klaar=null;knop.hidden=true;});}
+    else if(isIphone){knop.textContent='Tik op Deel en kies: Zet op beginscherm';}
+  });
+  window.addEventListener('appinstalled',function(){knop.hidden=true;if(window.gtag)window.gtag('event','app_geinstalleerd');});
 })();
 </script>
 </body>

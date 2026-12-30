@@ -1,0 +1,71 @@
+{
+  "name": "De Straat Lacht",
+  "short_name": "Straat Lacht",
+  "description": "Filmpjes, TV, Jukebox, podcast en Crew van De Straat Lacht.",
+  "lang": "nl",
+  "start_url": "./?utm_source=app&utm_medium=pwa&utm_campaign=beginscherm",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0a0a0a",
+  "theme_color": "#0a0a0a",
+  "categories": [
+    "entertainment",
+    "social"
+  ],
+  "icons": [
+    {
+      "src": "media/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "media/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "media/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "TV kijken",
+      "short_name": "TV",
+      "url": "./#tv",
+      "icons": [
+        {
+          "src": "media/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Filmpjes",
+      "short_name": "Filmpjes",
+      "url": "./#filmpjes",
+      "icons": [
+        {
+          "src": "media/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Word Crew",
+      "short_name": "Crew",
+      "url": "./#crew",
+      "icons": [
+        {
+          "src": "media/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ]
+}
