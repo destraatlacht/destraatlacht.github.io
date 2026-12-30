@@ -21,7 +21,7 @@
 <script>if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver'in window)document.documentElement.classList.add('anim');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800&family=Permanent+Marker&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800&family=Caveat:wght@500;600;700&family=Great+Vibes&family=Permanent+Marker&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"De Straat Lacht","url":"https://www.destraatlacht.nl/","email":"info@destraatlacht.nl","slogan":"Humor, actualiteit en social media. Op mijn manier.","sameAs":["https://www.instagram.com/destraatlacht_official","https://www.instagram.com/destraatlacht.nl","https://www.facebook.com/DeStraatlacht","https://www.youtube.com/@Destraatlacht"]}
 </script>
@@ -434,6 +434,7 @@ section[id],#jukebox-blok,#crew-blok{scroll-margin-top:84px}
       <a class="tab-link" data-tab="influencers" href="#influencers">Influencers</a>
       <a class="tab-link" data-tab="crew" href="#crew">Crew</a>
       <a class="tab-link" data-tab="collab" href="#collab">Collab</a>
+      <a class="tab-link" data-tab="samenwerkingen" href="#samenwerkingen">Samenwerkingen</a>
     </nav>
   </div>
 </header>
@@ -997,8 +998,8 @@ section[id],#jukebox-blok,#crew-blok{scroll-margin-top:84px}
           <button type="button" id="dsl-tv-play">▶ Play / Pauze</button>
           <button type="button" id="dsl-tv-next">Volgende ⏭</button>
           <button type="button" class="dsl-tv-ch" data-ch="0">01 Filmpjes</button>
-          <button type="button" class="dsl-tv-ch active" data-ch="1">02 Collab</button>
-          <button type="button" class="dsl-tv-ch" data-ch="2">03 Jukebox</button>
+          <button type="button" class="dsl-tv-ch active" data-ch="7">02 Collab</button>
+          <button type="button" class="dsl-tv-ch" data-ch="8">03 Jukebox</button>
         </div>
         <div class="dsl-tv-grid">
           <div class="dsl-tv-panel">
@@ -1012,27 +1013,46 @@ section[id],#jukebox-blok,#crew-blok{scroll-margin-top:84px}
             <p class="dsl-tv-note">Winamp-gevoel, premium zwart/goud. De hardlopers komen hier als eerste op zodra per clip het bestand én de toestemming rond zijn. Geen kale reposts.</p>
           </div>
         </div>
+        <div class="dsl-tv-controls" style="margin-top:16px" aria-label="Crew en delen">
+          <a class="dsl-tv-knop" href="#crew">Word Crew — gratis meedoen</a>
+          <button type="button" id="dsl-tv-deel">Deel De Straat Lacht TV</button>
+          <a class="dsl-tv-knop ghost" href="#podcast">Podcast 25 januari 2027</a>
+        </div>
       </div>
+      <a class="ad-blok" href="mailto:info@destraatlacht.nl?subject=Sponsor%20De%20Straat%20Lacht%20TV" aria-label="Word sponsor van De Straat Lacht TV"><span class="ad-tekst"><span class="ad-tag">Advertentieruimte · TV</span><span class="ad-titel">Jouw merk hier op TV</span><span class="ad-sub">Sponsorplek direct onder De Straat Lacht TV, waar kijkers zappen tussen filmpjes, collabs en de Jukebox.</span><span class="ad-cijfers">27,79 miljoen views in 28 dagen op Instagram + Facebook samen, geen unieke mensen · 48.000+ volgers · doelgroep 25-44</span></span><span class="ad-knop">Word sponsor</span></a>
     </div>
     <script>
     (function(){
       var BUNNY_LIBRARY_ID = 858102;
       var BUNNY_COLLAB_GUID = '2b90b25f-1ecf-4c59-8872-4e77e4b13554';
       var items = [
-        {ch:'01 · FILMPJES', title:'Hardlopers — binnenkort op TV', kind:'placeholder', icon:'📺',
-         head:'Hardlopers eerst',
-         text:'De miljoen-plus filmpjes verhuizen hierheen zodra per clip het originele bestand en de toestemming van de maker rond zijn. Tot die tijd kijk je ze bij Filmpjes.',
-         cta:'Naar Filmpjes', href:'#filmpjes',
-         status:'Kanaal 01: hardlopers in voorbereiding, toestemming-check per clip.'},
+        {ch:'01 · FILMPJES', title:'▶ Collab hoodie — speelt direct (eigen)', kind:'bunny',
+         status:'Eigen collab-clip, speelt direct via Bunny. Hardlopers volgen zodra toestemming per clip rond is.'},
+        {ch:'01 · HARDLOPER 1', title:'Fiets in de gracht Utrecht — 8,4M views · binnenkort', kind:'placeholder', icon:'🚲',
+         head:'8.432.884 views', text:'Fiets in de gracht in Utrecht. Deze hardloper komt op TV zodra het originele bestand en de toestemming van de maker rond zijn. Geen kale repost.', cta:'Kijk nu bij Filmpjes', href:'#filmpjes',
+         status:'Hardloper 1: toestemming + origineel bestand nog nodig.'},
+        {ch:'01 · HARDLOPER 2', title:'Odessa boeken — 4,2M views · binnenkort', kind:'placeholder', icon:'✈️',
+         head:'4.186.473 views', text:'Reisadvies negeren en boeken naar Odessa. Komt op TV zodra bestand en toestemming rond zijn.', cta:'Kijk nu bij Filmpjes', href:'#filmpjes',
+         status:'Hardloper 2: toestemming + origineel bestand nog nodig.'},
+        {ch:'01 · HARDLOPER 3', title:'Opa Jan camper — 3,8M views · binnenkort', kind:'placeholder', icon:'🚐',
+         head:'3.834.077 views', text:'Opa Jan nog één keer met de camper op pad. Komt op TV zodra bestand en toestemming rond zijn.', cta:'Kijk nu bij Filmpjes', href:'#filmpjes',
+         status:'Hardloper 3: toestemming + origineel bestand nog nodig.'},
+        {ch:'01 · HARDLOPER 4', title:'Boss-level tattoo — 3,2M views · binnenkort', kind:'placeholder', icon:'🔥',
+         head:'3.229.079 views', text:'Boss-level tattoo in het wild. Komt op TV zodra bestand en toestemming rond zijn.', cta:'Kijk nu bij Filmpjes', href:'#filmpjes',
+         status:'Hardloper 4: toestemming + origineel bestand nog nodig.'},
+        {ch:'01 · HARDLOPER 5', title:'Zwembad tafereel — 3,1M views · binnenkort', kind:'placeholder', icon:'🏊',
+         head:'3.141.287 views', text:'Ongelofelijk tafereel op de rand van het zwembad. Komt op TV zodra bestand en toestemming rond zijn.', cta:'Kijk nu bij Filmpjes', href:'#filmpjes',
+         status:'Hardloper 5: toestemming + origineel bestand nog nodig.'},
+        {ch:'01 · EIGEN', title:'Buurman boos + rondleiding + skit — eigen, upload klaar', kind:'placeholder', icon:'👊',
+         head:'Eigen clips klaar', text:'Buurman boos (met toestemming van de eigenaar gestuurd), de website-rondleiding en de volgers-hack skit zijn eigen materiaal en staan klaar voor Bunny-upload. Daarna spelen ze hier direct.', cta:'Word Crew', href:'#crew',
+         status:'Eigen clips: bestand + toestemming rond, Bunny-upload is de volgende stap.'},
         {ch:'02 · COLLAB', title:'fakesniff x De Straat Lacht hoodie', kind:'bunny',
          status:'Collab speelt direct via Bunny, gedempt automatisch. Tik op het scherm voor geluid.'},
         {ch:'03 · JUKEBOX', title:'Jukebox — tracks en Hitlist', kind:'placeholder', icon:'♫',
-         head:'De Jukebox',
-         text:'Artiesten droppen tracks, de Crew stemt, elke maand een winnaar. Luister en stem mee in de Jukebox.',
-         cta:'Open de Jukebox', href:'#jukebox',
+         head:'De Jukebox', text:'Artiesten droppen tracks, de Crew stemt, elke maand een winnaar. Luister en stem mee in de Jukebox.', cta:'Open de Jukebox', href:'#jukebox',
          status:'Kanaal 03: open de Jukebox om te luisteren en te stemmen.'}
       ];
-      var i = 1, playing = false;
+      var i = 7, playing = false;
       var sectie = document.getElementById('tv-blok');
       var stage = document.getElementById('dsl-tv-stage');
       var list = document.getElementById('dsl-tv-list');
@@ -1057,7 +1077,7 @@ section[id],#jukebox-blok,#crew-blok{scroll-margin-top:84px}
         i = (n + items.length) % items.length;
         var x = items[i];
         badge.textContent = 'KANAAL ' + x.ch;
-        document.querySelectorAll('.dsl-tv-ch').forEach(function(btn, idx){ btn.classList.toggle('active', idx===i); });
+        document.querySelectorAll('.dsl-tv-ch').forEach(function(btn){ var c=+btn.getAttribute('data-ch'); btn.classList.toggle('active', (c===0&&i<7)||c===i); });
         statusEl.textContent = x.status;
         if (x.kind === 'bunny') {
           playing = !!(autoplay && zichtbaar());
@@ -1089,7 +1109,14 @@ section[id],#jukebox-blok,#crew-blok{scroll-margin-top:84px}
         new MutationObserver(checkZichtbaar).observe(sectie, {attributes:true, attributeFilter:['class']});
       }
       window.addEventListener('hashchange', function(){ setTimeout(checkZichtbaar, 60); });
-      load(1, false);
+      var deelBtn=document.getElementById('dsl-tv-deel');
+      if(deelBtn){ deelBtn.addEventListener('click', function(){
+        var url='https://www.destraatlacht.nl/#tv';
+        if(navigator.share){ navigator.share({title:'De Straat Lacht TV', text:'De Straat Lacht TV is live, zappen maar!', url:url}).catch(function(){}); }
+        else if(navigator.clipboard){ navigator.clipboard.writeText(url).then(function(){ statusEl.textContent='Link gekopieerd: ' + url; }); }
+        else { statusEl.textContent=url; }
+      }); }
+      load(7, false);
       setTimeout(checkZichtbaar, 120);
     })();
     </script>
@@ -1115,6 +1142,73 @@ section[id],#jukebox-blok,#crew-blok{scroll-margin-top:84px}
         </article>
       </div>
       <!-- ADVERTENTIERUIMTE: collab onder de hoodie --><a class="ad-blok" href="mailto:info@destraatlacht.nl?subject=Sponsor%20De%20Straat%20Lacht" aria-label="Word sponsor van De Straat Lacht, advertentieruimte collab onder de hoodie"><span class="ad-tekst"><span class="ad-tag">Advertentieruimte</span><span class="ad-titel">Jouw merk hier</span><span class="ad-sub">Onder de Collab 001 hoodie, bij bezoekers die al in de koopstand staan.</span><span class="ad-cijfers">27,79 miljoen views in 28 dagen op Instagram + Facebook samen, geen unieke mensen · 48.000+ volgers · doelgroep 25-44</span></span><span class="ad-knop">Word sponsor</span></a>
+    </div>
+  </section>
+
+  <!-- SAMENWERKINGEN / ONDERSCHRIJVINGEN -->
+  <section class="samenwerkingen-sectie" id="samenwerkingen-blok" aria-label="Samenwerkingen en onderschrijvingen">
+    <style>
+      #samenwerkingen-blok{scroll-margin-top:84px;background:#050505;color:#f5e9c8;padding:56px 0 72px}
+      #samenwerkingen-blok .sw-kicker{letter-spacing:.22em;text-transform:uppercase;color:#d4af37;font-size:.78rem;font-weight:700;margin:0 0 12px}
+      #samenwerkingen-blok h2{font-size:clamp(2rem,6vw,4rem);line-height:1.02;margin:0 0 16px;color:#fff}
+      #samenwerkingen-blok h2 span{color:#d4af37}
+      #samenwerkingen-blok .sw-lead{max-width:760px;font-size:1.08rem;line-height:1.65;color:#e8ddc2;margin:0 0 34px}
+      #samenwerkingen-blok .sw-lijst{display:block;max-width:1080px}
+      #samenwerkingen-blok .sw-quote{width:min(760px,88%)}
+      #samenwerkingen-blok .sw-quote:nth-child(1){margin:0 auto 54px 0;transform:rotate(-1.1deg)}
+      #samenwerkingen-blok .sw-quote:nth-child(2){margin:0 0 18px auto;transform:rotate(1.15deg);width:min(620px,82%)}
+      #samenwerkingen-blok .sw-quote:nth-child(3){margin:44px auto 18px 6%;transform:rotate(.7deg)}
+      #samenwerkingen-blok .sw-quote:nth-child(4){margin:44px 4% 18px auto;transform:rotate(-.8deg)}
+      #samenwerkingen-blok .sw-quote{position:relative;background:linear-gradient(145deg,#151310,#0b0b0b);border:1px solid rgba(212,175,55,.55);border-radius:24px;padding:34px 34px 28px;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+      #samenwerkingen-blok .sw-quote:before{content:"\201C";position:absolute;top:2px;left:22px;font-size:4.5rem;line-height:1;color:rgba(212,175,55,.35);font-family:Georgia,serif}
+      #samenwerkingen-blok .sw-badge{display:inline-block;background:#d4af37;color:#111;font-weight:800;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;border-radius:999px;padding:6px 11px;margin:0 0 20px}
+      #samenwerkingen-blok blockquote{margin:0;font-family:'Caveat','Segoe Script','Brush Script MT',cursive;font-size:clamp(1.85rem,4.6vw,2.7rem);line-height:1.32;color:#fdf6df;font-weight:600;letter-spacing:.01em;transform:rotate(-.4deg);text-shadow:0 1px 0 rgba(212,175,55,.18)}
+      #samenwerkingen-blok figcaption{margin-top:30px;text-align:right}
+      #samenwerkingen-blok .sw-handtekening{display:inline-block;font-family:'Great Vibes','Caveat','Segoe Script','Brush Script MT',cursive;font-size:clamp(2.4rem,6vw,3.4rem);line-height:1.05;color:#e9c766;font-weight:400;transform:rotate(-3deg);padding:0 14px 8px 26px;background:linear-gradient(90deg,transparent,rgba(212,175,55,.75),transparent) left bottom/100% 2px no-repeat;text-shadow:0 2px 14px rgba(212,175,55,.25)}
+      #samenwerkingen-blok .sw-rol{display:block;margin-top:12px;color:#cfc4a6;font-weight:500;font-size:.95rem;font-family:'Archivo',system-ui,sans-serif}
+      #samenwerkingen-blok .sw-wacht{margin-top:38px}
+      #samenwerkingen-blok .sw-wacht h3{color:#fff;font-size:1.35rem;margin:0 0 8px}
+      #samenwerkingen-blok .sw-wacht>p{color:#cfc4a6;line-height:1.6;margin:0 0 18px;max-width:760px}
+      #samenwerkingen-blok .sw-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+      #samenwerkingen-blok .sw-kaart{border:1px dashed rgba(212,175,55,.45);border-radius:18px;padding:20px;background:rgba(255,255,255,.025)}
+      #samenwerkingen-blok .sw-kaart strong{display:block;color:#fff;font-size:1.05rem;margin-bottom:4px}
+      #samenwerkingen-blok .sw-kaart .sw-handle{color:#d4af37;font-weight:700}
+      #samenwerkingen-blok .sw-kaart p{color:#cfc4a6;line-height:1.55;margin:10px 0 0}
+      #samenwerkingen-blok .sw-status{display:inline-block;margin-top:14px;border:1px solid rgba(212,175,55,.5);color:#f5e9c8;border-radius:999px;padding:5px 10px;font-size:.8rem;font-weight:700}
+      #samenwerkingen-blok .sw-noot{max-width:920px;margin:28px 0 0;color:#a99f86;line-height:1.6;font-size:.95rem}
+      @media(max-width:640px){#samenwerkingen-blok{scroll-margin-top:124px;padding:40px 0 52px}#samenwerkingen-blok .sw-quote{padding:30px 22px 24px;border-radius:20px}#samenwerkingen-blok blockquote{font-size:clamp(1.7rem,7.4vw,2.15rem);line-height:1.34}#samenwerkingen-blok .sw-handtekening{font-size:clamp(2.25rem,10vw,2.8rem)}#samenwerkingen-blok .sw-quote{width:calc(100% - 14px)}#samenwerkingen-blok .sw-quote:nth-child(1){margin:0 auto 34px 0;transform:rotate(-.7deg)}#samenwerkingen-blok .sw-quote:nth-child(2){margin:0 0 10px auto;width:calc(100% - 22px);transform:rotate(.8deg)}#samenwerkingen-blok .sw-quote:nth-child(3),#samenwerkingen-blok .sw-quote:nth-child(4){margin:30px auto 10px;transform:rotate(-.5deg)}}
+    </style>
+    <div class="wrap">
+      <p class="sw-kicker">Bewijs van echte mensen</p>
+      <h2>Samenwerkingen<br><span>&amp; onderschrijvingen</span></h2>
+      <p class="sw-lead">De Straat Lacht brengt mensen, makers, artiesten en merken bij elkaar. Hier staan de woorden van mensen met wie Dennis heeft samengewerkt — als bewijs dat krachten bundelen werkt. Alleen geplaatst met toestemming.</p>
+
+      <div class="sw-lijst">
+        <figure class="sw-quote">
+          <span class="sw-badge">Onderschrijving 1</span>
+          <blockquote>Wat ik zo mooi vind aan Dennis, is dat hij mensen uit compleet verschillende werelden weet te verbinden. We hoeven niet dezelfde mening te hebben om elkaar te waarderen. Juist die verschillen maken het voor mij zo bijzonder om onderdeel te zijn van DeStraatLacht.</blockquote>
+          <figcaption><span class="sw-handtekening">Raquelle de Jong</span><span class="sw-rol">Raquelle Maxime · Podcast Crew</span></figcaption>
+        </figure>
+        <figure class="sw-quote">
+          <span class="sw-badge">Onderschrijving 2</span>
+          <blockquote>De kroketjes waren lekker, dankjewel</blockquote>
+          <figcaption><span class="sw-handtekening">Flovoices</span><span class="sw-rol">Crew · CERTIFIED KROKETJE-deal met fakesniff — de bewezen case van De Straat Lacht, met humor</span></figcaption>
+        </figure>
+      </div>
+
+      <div class="sw-wacht">
+        <h3>Meer onderschrijvingen onderweg</h3>
+        <p>Deze mensen zijn gevraagd om een zin of filmpje over de samenwerking. Hun quote verschijnt hier pas als zij reageren en toestemming geven — er wordt niets verzonnen.</p>
+        <div class="sw-grid">
+          <article class="sw-kaart"><strong>Bennie Wies</strong><span class="sw-handle">@bennie.wies</span><p>Samenwerking: promotie van de film Bad Slippers en de première in Amsterdam.</p><span class="sw-status">Gevraagd — wachten op reactie en toestemming</span></article>
+          <article class="sw-kaart"><strong>Ruben van der Meer</strong><span class="sw-handle">@rubenvdmeer</span><p>Samenwerking: promotie van de film Bad Slippers en de première in Amsterdam.</p><span class="sw-status">Gevraagd — wachten op reactie en toestemming</span></article>
+          <article class="sw-kaart"><strong>Seaneman</strong><span class="sw-handle">@seaneman_music</span><p>Samenwerking: door Dennis gekoppeld aan Ries; samen brachten zij het nummer Bevroren uit.</p><span class="sw-status">Gevraagd — wachten op reactie en toestemming</span></article>
+          <article class="sw-kaart"><strong>Ries</strong><span class="sw-handle">@ries0314</span><p>Samenwerking: door Dennis gekoppeld aan Seaneman; samen brachten zij het nummer Bevroren uit.</p><span class="sw-status">Gevraagd — wachten op reactie en toestemming</span></article>
+          <article class="sw-kaart"><strong>Danny de Munk</strong><span class="sw-handle">@dannydemunk</span><p>Volger vanaf dag 1, gevraagd om een onderschrijving over wat hij ziet in De Straat Lacht.</p><span class="sw-status">Gevraagd — wachten op reactie en toestemming</span></article>
+          <article class="sw-kaart"><strong>Christenver</strong><span class="sw-handle">Video-onderschrijving</span><p>Christenver bood aan de onderschrijving als filmpje te sturen. De video en de tekst daaruit komen hier te staan zodra ze binnen zijn.</p><span class="sw-status">Wachten op filmpje en toestemming</span></article>
+        </div>
+      </div>
+      <p class="sw-noot">Deze pagina is het bewijsarchief van De Straat Lacht: succesvolle samenwerkingen en wat het platform voor mensen heeft betekend, vastgelegd op onze eigen website.</p>
     </div>
   </section>
 </main>
@@ -2489,7 +2583,8 @@ document.getElementById('crew-form').addEventListener('submit',async function(e)
     podcast: ['#podcast'],
     influencers: ['#crew', '#crew-videos', '#tarieven'],
     crew: ['#crew-blok'],
-    collab: ['#collab-blok']
+    collab: ['#collab-blok'],
+    samenwerkingen: ['#samenwerkingen-blok']
   };
   /* oude ankers blijven werken: hash -> [tab, element om naartoe te scrollen] */
   var OUD = {
@@ -2497,7 +2592,7 @@ document.getElementById('crew-form').addEventListener('submit',async function(e)
     'nieuws': ['home', 'nieuws'], 'contact': ['home', 'contact'],
     'videos': ['filmpjes', 'videos'], 'inzenden': ['filmpjes', 'inzenden'],
     'crew-videos': ['influencers', 'crew-videos'], 'tarieven': ['influencers', 'tarieven'],
-    'visie-blok': ['visie', null], 'tv-blok': ['tv', null], 'crew-blok': ['crew', null], 'collab-blok': ['collab', null], 'jukebox-blok': ['jukebox', null], 'ontwerp-blok': ['ontwerp', null]
+    'visie-blok': ['visie', null], 'tv-blok': ['tv', null], 'crew-blok': ['crew', null], 'collab-blok': ['collab', null], 'samenwerkingen-blok': ['samenwerkingen', null], 'jukebox-blok': ['jukebox', null], 'ontwerp-blok': ['ontwerp', null]
   };
   var main = document.querySelector('main');
   /* Jukebox en Crew staan als losse blokken na de footer; zet ze in de
