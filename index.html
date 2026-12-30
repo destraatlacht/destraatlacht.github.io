@@ -397,6 +397,25 @@ section[id],#jukebox-blok,#crew-blok{scroll-margin-top:84px}
 .ad-blok.ad-in-grid{grid-column:1/-1;margin:4px 0}
 @media(max-width:640px){.ad-blok{padding:24px 20px;margin:24px auto}.ad-blok .ad-knop{width:100%}}
 </style>
+<style id="visie-stijl">
+.visie-teaser{max-width:1160px;margin:34px auto 10px;padding:0 20px}
+.visie-teaser-kaart{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;background:radial-gradient(560px 240px at 8% 0,rgba(245,197,24,.16),transparent 70%),linear-gradient(160deg,#171410,#0b0b0b);border:1px solid rgba(245,197,24,.45);border-radius:22px;padding:30px;color:#fff;text-decoration:none;box-shadow:0 18px 44px rgba(0,0,0,.35)}
+.visie-teaser-kaart:hover{border-color:#f5c518}
+.visie-kicker{color:#f5c518;font-weight:900;letter-spacing:.2em;text-transform:uppercase;font-size:.72rem}
+.visie-teaser h2,.visie-blok h2{font-size:clamp(1.9rem,5vw,3.2rem);line-height:1.02;margin:10px 0 12px;text-transform:uppercase}
+.visie-teaser p,.visie-blok p{color:#d8d8d8;line-height:1.65;max-width:720px}
+.visie-knop{display:inline-flex;align-items:center;min-height:52px;padding:14px 24px;border-radius:14px;background:#f5c518;color:#000;font-weight:900;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+.visie-knop.ghost{background:transparent;color:#f5c518;border:2px solid #f5c518}
+.visie-blok{max-width:1160px;margin:0 auto;padding:44px 20px 60px;color:#fff}
+.visie-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:28px}
+.visie-kaart{background:linear-gradient(160deg,#151310,#0b0b0b);border:1px solid rgba(245,197,24,.28);border-radius:18px;padding:24px}
+.visie-kaart h3{color:#f5c518;margin:0 0 10px;font-size:1.15rem;text-transform:uppercase;letter-spacing:.03em}
+.visie-kaart p{margin:0}
+.visie-vormen{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0}
+.visie-vormen span{border:1px solid rgba(245,197,24,.5);color:#fff;border-radius:999px;padding:9px 15px;font-weight:700}
+.visie-acties{display:flex;flex-wrap:wrap;gap:14px;margin-top:26px}
+@media(max-width:640px){.visie-knop{width:100%;justify-content:center}.visie-teaser-kaart{padding:24px 20px}}
+</style>
 </head>
 <body>
 <div id="progress" aria-hidden="true"></div>
@@ -406,6 +425,7 @@ section[id],#jukebox-blok,#crew-blok{scroll-margin-top:84px}
     <a class="brand" href="#home" aria-label="De Straat Lacht, naar boven"><span class="crown" aria-hidden="true">♛</span> <span class="brand-text">De Straat Lacht</span></a>
     <nav class="links tab-nav" aria-label="Hoofdmenu">
       <a class="tab-link" data-tab="home" href="#home">Home</a>
+      <a class="tab-link" data-tab="visie" href="#visie">Visie</a>
       <a class="tab-link" data-tab="filmpjes" href="#filmpjes">Filmpjes</a>
       <a class="tab-link" data-tab="jukebox" href="#jukebox">Jukebox</a>
       <a class="tab-link" data-tab="ontwerp" href="#ontwerp">Ontwerp</a>
@@ -447,6 +467,43 @@ section[id],#jukebox-blok,#crew-blok{scroll-margin-top:84px}
       </div>
     </div>
   </div>
+
+
+  <!-- VISIE TEASER homepage vooraan na hero/cijfers -->
+  <div class="visie-teaser">
+    <a class="visie-teaser-kaart" href="#visie" aria-label="Lees mijn visie op social media en coaching door Dennis Riko">
+      <span>
+        <span class="visie-kicker">Mijn visie op social media</span>
+        <h2>Social media is geen folder.<br>Het is groei.</h2>
+        <p>Bedrijven laten geld en kansen liggen met puur informatieve posts. Ik, Dennis Riko, coach en train bedrijven en communicatieafdelingen om dat om te draaien — los van De Straat Lacht als je dat wilt.</p>
+      </span>
+      <span class="visie-knop">Lees mijn visie</span>
+    </a>
+  </div>
+
+  <!-- VISIE / COACHING -->
+  <section class="visie-blok" id="visie-blok">
+    <p class="visie-kicker">Visiedocument · Dennis Riko</p>
+    <h2>Mijn visie op<br>social media</h2>
+    <p><strong>Social media is een middel om je te onderscheiden van de rest.</strong> Veel grote bedrijven hebben een eigen communicatieafdeling, toch zijn hun posts vaak puur informatief: een openingstijd, een vacature, een nieuwe folder. Netjes op de hoogte houden — maar wat levert het op? Als je social media gebruikt, moet er sprake zijn van groei. Net als bij alle andere factoren van je bedrijf. Wie het als standaard folder inzet, laat geld, kansen en mogelijkheden liggen.</p>
+    <div class="visie-grid">
+      <div class="visie-kaart"><h3>Het bewijs</h3><p>De Straat Lacht is het platform dat ik ooit begonnen ben. Daarop heb ik laten zien dat ik tot twee keer toe binnen een jaar een account kan bouwen naar 50.000 actieve volgers. Ik begrijp het algoritme en weet hoe social media werkt, in alle facetten.</p></div>
+      <div class="visie-kaart"><h3>Niet alleen humor</h3><p>Ik heb artiesten geholpen naar waar ze nu zijn en waar ze nu van leven, en kledingmerken naar het volgende niveau getild. Ik denk in mogelijkheden en kansen vanuit creativiteit — en heb aangetoond dat ik dat meerdere keren kan, voor alle facetten van een bedrijf.</p></div>
+      <div class="visie-kaart"><h3>Zet je eigen bril af</h3><p>Bedrijven kijken met hun eigen bril naar social media: zorg met een zorgbril, een makelaar met een makelaarsbril. Dan blijven er kansen liggen. Er is zoveel meer mogelijk als je die bril afzet en kijkt door de mijne.</p></div>
+      <div class="visie-kaart"><h3>Menselijk in AI-tijd</h3><p>Met alle AI-gegenereerde plaatjes en afbeeldingen is het juist belangrijk dat de menselijke invloed erachter zichtbaar wordt, om de visie en missie van je bedrijf onder de aandacht te brengen. Manier en middelen bepalen we altijd in overleg.</p></div>
+      <div class="visie-kaart"><h3>Huur Dennis Riko in</h3><p>Bedrijven hoeven niet verbonden te zijn aan De Straat Lacht vanwege de content. Je huurt mij in, Dennis Riko, los van het platform. Dan help ik jullie bouwen zonder openbare betrokkenheid van De Straat Lacht.</p></div>
+      <div class="visie-kaart"><h3>Coaching &amp; training 2027</h3><p>Beschikbaar voor coachingstrajecten en het trainen van communicatieafdelingen. Korte of lange termijn, eenmalig of klassikaal voor een hele afdeling, op locatie of digitaal. Het is allemaal prima.</p></div>
+    </div>
+    <div class="visie-vormen" aria-label="Coaching vormen">
+      <span>Quickscan</span><span>Sprint</span><span>Contentdag</span><span>Klassikaal · hele afdeling</span><span>Eenmalig</span><span>Korte termijn</span><span>Lange termijn</span><span>Op locatie</span><span>Digitaal</span>
+    </div>
+    <p>Wil je weten wat jouw bedrijf op social media laat liggen? Dan kijken we samen waar de groei zit.</p>
+    <div class="visie-acties">
+      <a class="visie-knop" href="mailto:info@destraatlacht.nl?subject=Coaching%20Dennis%20Riko%20social%20media">Coaching aanvragen</a>
+      <a class="visie-knop ghost" href="data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFs5IDAgUiAxMCAwIFIgMTEgMCBSIDEyIDAgUl0gL0NvdW50IDQgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL0ZvbnQgL1N1YnR5cGUgL1R5cGUxIC9CYXNlRm9udCAvSGVsdmV0aWNhIC9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nID4+CmVuZG9iago0IDAgb2JqCjw8IC9UeXBlIC9Gb250IC9TdWJ0eXBlIC9UeXBlMSAvQmFzZUZvbnQgL0hlbHZldGljYS1Cb2xkIC9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nID4+CmVuZG9iago1IDAgb2JqCjw8IC9MZW5ndGggMTk2NSA+PgpzdHJlYW0KMC4wNCAwLjA0IDAuMDQgcmcgMCAwIDU5NSA4NDIgcmUgZgpCVCAvRjIgMjYgVGYgMC45NiAwLjc3IDAuMDkgcmcgNTYgNzkwIFRkIChNaWpuIHZpc2llIG9wIHNvY2lhbCBtZWRpYSkgVGogRVQKQlQgL0YxIDEyIFRmIDAuODUgMC44NSAwLjg1IHJnIDU2IDc1NiBUZCAoRGVubmlzIFJpa28gLSBjb2FjaGluZyBlbiB0cmFpbmluZykgVGogRVQKMC45NiAwLjc3IDAuMDkgUkcgMiB3IDU2IDczMCBtIDUzOSA3MzAgbCBTCkJUIC9GMiAxNSBUZiAxIDEgMSByZyA1NiA2OTYgVGQgKFNvY2lhbCBtZWRpYSBpcyBnZWVuIGZvbGRlcikgVGogRVQKQlQgL0YxIDExLjUgVGYgMC45MiAwLjkyIDAuOTIgcmcgNTYgNjc0IFRkIChWZWVsIGdyb3RlIGJlZHJpanZlbiBoZWJiZW4gZWVuIGVpZ2VuIGNvbW11bmljYXRpZWFmZGVsaW5nLiBUb2NoIHppam4gaHVuIHBvc3RzIG9wKSBUaiBFVApCVCAvRjEgMTEuNSBUZiAwLjkyIDAuOTIgMC45MiByZyA1NiA2NTcgVGQgKHNvY2lhbCBtZWRpYSB2YWFrIHB1dXIgaW5mb3JtYXRpZWY6IGVlbiBvcGVuaW5nc3RpamQsIGVlbiB2YWNhdHVyZSwgZWVuIG5pZXV3ZSBmb2xkZXIuKSBUaiBFVApCVCAvRjEgMTEuNSBUZiAwLjkyIDAuOTIgMC45MiByZyA1NiA2NDAgVGQgKE5ldGplcyBvcCBkZSBob29ndGUgaG91ZGVuLiBNYWFyIHdhdCBsZXZlcnQgaGV0IG9wPyBBbHMgamUgc29jaWFsIG1lZGlhIGdlYnJ1aWt0LCBtb2V0KSBUaiBFVApCVCAvRjEgMTEuNSBUZiAwLjkyIDAuOTIgMC45MiByZyA1NiA2MjMgVGQgKGVyIHNwcmFrZSB6aWpuIHZhbiBncm9laS4gTmV0IGFscyBiaWogYWxsZSBhbmRlcmUgZmFjdG9yZW4gdmFuIGplIGJlZHJpamY6IG1lZXIgYmVyZWlrLCkgVGogRVQKQlQgL0YxIDExLjUgVGYgMC45MiAwLjkyIDAuOTIgcmcgNTYgNjA2IFRkIChtZWVyIHZlcnRyb3V3ZW4sIG1lZXIga2xhbnRlbiwgbWVlciBvbXpldC4gV2llIHNvY2lhbCBtZWRpYSBhbGxlZW4gaW5mb3JtYXRpZWYgaW56ZXQsKSBUaiBFVApCVCAvRjEgMTEuNSBUZiAwLjkyIDAuOTIgMC45MiByZyA1NiA1ODkgVGQgKGxhYXQgZ2VsZCwga2Fuc2VuIGVuIG1vZ2VsaWpraGVkZW4gbGlnZ2VuLikgVGogRVQKQlQgL0YyIDE1IFRmIDEgMSAxIHJnIDU2IDU1MiBUZCAoRWVuIG1pZGRlbCBvbSBqZSB0ZSBvbmRlcnNjaGVpZGVuKSBUaiBFVApCVCAvRjEgMTEuNSBUZiAwLjkyIDAuOTIgMC45MiByZyA1NiA1MzAgVGQgKFNvY2lhbCBtZWRpYSBpcyBlZW4gbWlkZGVsLiBFZW4gbWlkZGVsIGRhdCBqZSBpbnpldCBvbSBqZSB0ZSBvbmRlcnNjaGVpZGVuIHZhbiBkZSByZXN0LikgVGogRVQKQlQgL0YxIDExLjUgVGYgMC45MiAwLjkyIDAuOTIgcmcgNTYgNTEzIFRkIChIZXQgaXMgZWVuIGV0YWxhZ2UsIGVlbiBnZXNwcmVrIGVuIGVlbiB2ZXJrb29wa2FuYWFsIHRlZ2VsaWprLiBKdWlzdCBudSwgbWV0IGFsbGUgQUktKSBUaiBFVApCVCAvRjEgMTEuNSBUZiAwLjkyIDAuOTIgMC45MiByZyA1NiA0OTYgVGQgKGdlZ2VuZXJlZXJkZSBwbGFhdGplcyBlbiBhZmJlZWxkaW5nZW4sIGlzIGhldCBiZWxhbmdyaWprIGRhdCBkZSBtZW5zZWxpamtlIGludmxvZWQpIFRqIEVUCkJUIC9GMSAxMS41IFRmIDAuOTIgMC45MiAwLjkyIHJnIDU2IDQ3OSBUZCAoZXJhY2h0ZXIgemljaHRiYWFyIHdvcmR0LiBabyBicmVuZyBqZSBkZSB2aXNpZSBlbiBtaXNzaWUgdmFuIGplIGJlZHJpamYgZWNodCBvbmRlciBkZSkgVGogRVQKQlQgL0YxIDExLjUgVGYgMC45MiAwLjkyIDAuOTIgcmcgNTYgNDYyIFRkIChhYW5kYWNodC4gV2Vsa2UgbWFuaWVyIGVuIG1pZGRlbGVuIHdlIGRhYXJ2b29yIGluemV0dGVuLCBkb2VuIHdlIGFsdGlqZCBpbiBvdmVybGVnLikgVGogRVQKQlQgL0YxIDkgVGYgMC42IDAuNiAwLjYgcmcgNTYgNDIgVGQgKERlbm5pcyBSaWtvIC0gRGUgU3RyYWF0IExhY2h0IC0gaW5mb0BkZXN0cmFhdGxhY2h0Lm5sIC0gZGVzdHJhYXRsYWNodC5ubC8jdmlzaWUpIFRqIEVUCmVuZHN0cmVhbQplbmRvYmoKNiAwIG9iago8PCAvTGVuZ3RoIDE1NDMgPj4Kc3RyZWFtCjAuMDQgMC4wNCAwLjA0IHJnIDAgMCA1OTUgODQyIHJlIGYKQlQgL0YyIDI2IFRmIDAuOTYgMC43NyAwLjA5IHJnIDU2IDc5MCBUZCAoSGV0IGJld2lqcykgVGogRVQKQlQgL0YxIDEyIFRmIDAuODUgMC44NSAwLjg1IHJnIDU2IDc1NiBUZCAoRGUgU3RyYWF0IExhY2h0IGlzIGhldCBwbGF0Zm9ybSwgRGVubmlzIFJpa28gaXMgZGUgY29hY2gpIFRqIEVUCjAuOTYgMC43NyAwLjA5IFJHIDIgdyA1NiA3MzAgbSA1MzkgNzMwIGwgUwpCVCAvRjIgMTUgVGYgMSAxIDEgcmcgNTYgNjk2IFRkIChUd2VlIGtlZXIgNTAuMDAwIGJpbm5lbiBlZW4gamFhcikgVGogRVQKQlQgL0YxIDExLjUgVGYgMC45MiAwLjkyIDAuOTIgcmcgNTYgNjc0IFRkIChEZSBTdHJhYXQgTGFjaHQgaXMgaGV0IHBsYXRmb3JtIGRhdCBpayBvb2l0IGJlZ29ubmVuIGJlbi4gRGFhcm9wIGhlYiBpayBsYXRlbiB6aWVuIGRhdCkgVGogRVQKQlQgL0YxIDExLjUgVGYgMC45MiAwLjkyIDAuOTIgcmcgNTYgNjU3IFRkIChpayB0b3QgdHdlZSBrZWVyIHRvZSBiaW5uZW4gZWVuIGphYXIgZWVuIGFjY291bnQga2FuIGJvdXdlbiBuYWFyIDUwLjAwMCBhY3RpZXZlIHZvbGdlcnMuKSBUaiBFVApCVCAvRjEgMTEuNSBUZiAwLjkyIDAuOTIgMC45MiByZyA1NiA2NDAgVGQgKElrIGJlZ3JpanAgaGV0IGFsZ29yaXRtZSBlbiB3ZWV0IGhvZSBzb2NpYWwgbWVkaWEgd2Vya3QsIGluIGFsbGUgZmFjZXR0ZW46IGhvb2tzLCkgVGogRVQKQlQgL0YxIDExLjUgVGYgMC45MiAwLjkyIDAuOTIgcmcgNTYgNjIzIFRkICh0aW1pbmcsIGZvcm1hdHMsIGNvbW11bml0eSBlbiBjb252ZXJzaWUuKSBUaiBFVApCVCAvRjIgMTUgVGYgMSAxIDEgcmcgNTYgNTg2IFRkIChOaWV0IGFsbGVlbiBodW1vcikgVGogRVQKQlQgL0YxIDExLjUgVGYgMC45MiAwLjkyIDAuOTIgcmcgNTYgNTY0IFRkIChJayBiZWdyaWpwIGRhdCBtZW5zZW4ga3VubmVuIGRlbmtlbiBkYXQgaWsgYWxsZWVuIGh1bW9yIGVuIGdyYXBwaWdlIGZpbG1wamVzIGthbikgVGogRVQKQlQgL0YxIDExLjUgVGYgMC45MiAwLjkyIDAuOTIgcmcgNTYgNTQ3IFRkIChwbGFhdHNlbi4gTWFhciBvbmRlcnR1c3NlbiBoZWIgaWsgYXJ0aWVzdGVuIGdlaG9scGVuIG5hYXIgd2FhciB6ZSBudSB6aWpuIGVuIHdhYXIgemUgbnUpIFRqIEVUCkJUIC9GMSAxMS41IFRmIDAuOTIgMC45MiAwLjkyIHJnIDU2IDUzMCBUZCAodmFuIGxldmVuLCBlbiBrbGVkaW5nbWVya2VuIG5hYXIgaGV0IHZvbGdlbmRlIG5pdmVhdSBnZXRpbGQuIElrIGRlbmsgaW4gbW9nZWxpamtoZWRlbiBlbikgVGogRVQKQlQgL0YxIDExLjUgVGYgMC45MiAwLjkyIDAuOTIgcmcgNTYgNTEzIFRkIChrYW5zZW4gdmFudWl0IGNyZWF0aXZpdGVpdCwgZW4gaWsgaGViIGFhbmdldG9vbmQgZGF0IGlrIGRhdCBtZWVyZGVyZSBrZXJlbiBrYW4uKSBUaiBFVApCVCAvRjEgOSBUZiAwLjYgMC42IDAuNiByZyA1NiA0MiBUZCAoRGVubmlzIFJpa28gLSBEZSBTdHJhYXQgTGFjaHQgLSBpbmZvQGRlc3RyYWF0bGFjaHQubmwgLSBkZXN0cmFhdGxhY2h0Lm5sLyN2aXNpZSkgVGogRVQKZW5kc3RyZWFtCmVuZG9iago3IDAgb2JqCjw8IC9MZW5ndGggMTQ5MSA+PgpzdHJlYW0KMC4wNCAwLjA0IDAuMDQgcmcgMCAwIDU5NSA4NDIgcmUgZgpCVCAvRjIgMjYgVGYgMC45NiAwLjc3IDAuMDkgcmcgNTYgNzkwIFRkIChaZXQgamUgZWlnZW4gYnJpbCBhZikgVGogRVQKQlQgL0YxIDEyIFRmIDAuODUgMC44NSAwLjg1IHJnIDU2IDc1NiBUZCAoS2lqayBkb29yIGRlIG1pam5lKSBUaiBFVAowLjk2IDAuNzcgMC4wOSBSRyAyIHcgNTYgNzMwIG0gNTM5IDczMCBsIFMKQlQgL0YyIDE1IFRmIDEgMSAxIHJnIDU2IDY5NiBUZCAoRGUgem9yZ2JyaWwsIGRlIG1ha2VsYWFyc2JyaWwpIFRqIEVUCkJUIC9GMSAxMS41IFRmIDAuOTIgMC45MiAwLjkyIHJnIDU2IDY3NCBUZCAoQmVkcmlqdmVuIGtpamtlbiB2YWFrIG1ldCBodW4gZWlnZW4gYnJpbCBuYWFyIHNvY2lhbCBtZWRpYS4gWm9yZyBraWprdCBtZXQgZWVuIHpvcmdicmlsLCkgVGogRVQKQlQgL0YxIDExLjUgVGYgMC45MiAwLjkyIDAuOTIgcmcgNTYgNjU3IFRkIChlZW4gbWFrZWxhYXIgbWV0IGVlbiBtYWtlbGFhcnNicmlsLiBBbGxlZW4gYmxpanZlbiBlciBkYW4gZWNodCBrYW5zZW4gZW4gbW9nZWxpamtoZWRlbikgVGogRVQKQlQgL0YxIDExLjUgVGYgMC45MiAwLjkyIDAuOTIgcmcgNTYgNjQwIFRkIChsaWdnZW4uIEVyIGlzIHpvdmVlbCBtZWVyIG1vZ2VsaWprIGFscyBqZSBkaWUgYnJpbCBhZnpldCBlbiBraWprdCBkb29yIGRlIG1pam5lLiBEYW4gemllKSBUaiBFVApCVCAvRjEgMTEuNSBUZiAwLjkyIDAuOTIgMC45MiByZyA1NiA2MjMgVGQgKGplIHdhdCBtZW5zZW4gZWNodCBraWprZW4sIGRlbGVuIGVuIG9udGhvdWRlbiAtIGVuIGhvZSBkYXQgZ3JvZWkgb3BsZXZlcnQgdm9vciBqb3V3KSBUaiBFVApCVCAvRjEgMTEuNSBUZiAwLjkyIDAuOTIgMC45MiByZyA1NiA2MDYgVGQgKGJlZHJpamYuKSBUaiBFVApCVCAvRjIgMTUgVGYgMSAxIDEgcmcgNTYgNTY5IFRkIChMb3MgdmFuIERlIFN0cmFhdCBMYWNodCkgVGogRVQKQlQgL0YxIDExLjUgVGYgMC45MiAwLjkyIDAuOTIgcmcgNTYgNTQ3IFRkIChCZWRyaWp2ZW4gaG9ldmVuIG5pZXQgcGVyIHNlIHZlcmJvbmRlbiB0ZSB6aWpuIGFhbiBEZSBTdHJhYXQgTGFjaHQgdmFud2VnZSBkZSBjb250ZW50LikgVGogRVQKQlQgL0YxIDExLjUgVGYgMC45MiAwLjkyIDAuOTIgcmcgNTYgNTMwIFRkIChKZSBodXVydCBtaWogaW4sIERlbm5pcyBSaWtvLCBsb3MgdmFuIGhldCBwbGF0Zm9ybS4gRGFuIGhlbHAgaWsganVsbGllIGJvdXdlbiB6b25kZXIpIFRqIEVUCkJUIC9GMSAxMS41IFRmIDAuOTIgMC45MiAwLjkyIHJnIDU2IDUxMyBUZCAob3BlbmJhcmUgYmV0cm9ra2VuaGVpZCB2YW4gRGUgU3RyYWF0IExhY2h0LCBhbHMgZGF0IGJldGVyIHBhc3QgYmlqIGp1bGxpZSBtZXJrLikgVGogRVQKQlQgL0YxIDkgVGYgMC42IDAuNiAwLjYgcmcgNTYgNDIgVGQgKERlbm5pcyBSaWtvIC0gRGUgU3RyYWF0IExhY2h0IC0gaW5mb0BkZXN0cmFhdGxhY2h0Lm5sIC0gZGVzdHJhYXRsYWNodC5ubC8jdmlzaWUpIFRqIEVUCmVuZHN0cmVhbQplbmRvYmoKOCAwIG9iago8PCAvTGVuZ3RoIDE0OTkgPj4Kc3RyZWFtCjAuMDQgMC4wNCAwLjA0IHJnIDAgMCA1OTUgODQyIHJlIGYKQlQgL0YyIDI2IFRmIDAuOTYgMC43NyAwLjA5IHJnIDU2IDc5MCBUZCAoQ29hY2hpbmcgZW4gdHJhaW5pbmcgaW4gMjAyNykgVGogRVQKQlQgL0YxIDEyIFRmIDAuODUgMC44NSAwLjg1IHJnIDU2IDc1NiBUZCAoS29ydGUgb2YgbGFuZ2UgdGVybWlqbiwgZWVubWFsaWcgb2Yga2xhc3Npa2FhbCkgVGogRVQKMC45NiAwLjc3IDAuMDkgUkcgMiB3IDU2IDczMCBtIDUzOSA3MzAgbCBTCkJUIC9GMiAxNSBUZiAxIDEgMSByZyA1NiA2OTYgVGQgKFdhdCBpayBhYW5iaWVkKSBUaiBFVApCVCAvRjEgMTEuNSBUZiAwLjkyIDAuOTIgMC45MiByZyA1NiA2NzQgVGQgKEluIDIwMjcgYmVuIGlrIGJlc2NoaWtiYWFyIHZvb3IgY29hY2hpbmdzdHJhamVjdGVuIGVuIHRyYWluaW5nZW46IGVlbiBxdWlja3NjYW4gdmFuIHdhYXIpIFRqIEVUCkJUIC9GMSAxMS41IFRmIDAuOTIgMC45MiAwLjkyIHJnIDU2IDY1NyBUZCAoamUga2Fuc2VuIGxhYXQgbGlnZ2VuLCBlZW4gc3ByaW50IG9tIHNuZWwgc2NoZXJwZXIgdGUgd29yZGVuLCBlZW4gY29udGVudGRhZyBvbSBzYW1lbiB0ZSkgVGogRVQKQlQgL0YxIDExLjUgVGYgMC45MiAwLjkyIDAuOTIgcmcgNTYgNjQwIFRkIChtYWtlbiwgb2Yga2xhc3Npa2FhbCB0cmFpbmluZyB2b29yIGVlbiBoZWxlIGNvbW11bmljYXRpZWFmZGVsaW5nLiBFZW5tYWxpZywgdm9vciBkZSkgVGogRVQKQlQgL0YxIDExLjUgVGYgMC45MiAwLjkyIDAuOTIgcmcgNTYgNjIzIFRkIChrb3J0ZSB0ZXJtaWpuIG9mIHZvb3IgZGUgbGFuZ2UgdGVybWlqbi4gT3AgbG9jYXRpZSBvZiBkaWdpdGFhbCAtIGhldCBpcyBhbGxlbWFhbCBwcmltYS4pIFRqIEVUCkJUIC9GMiAxNSBUZiAxIDEgMSByZyA1NiA1ODYgVGQgKFNhbWVuIGFhbiBkZSBzbGFnKSBUaiBFVApCVCAvRjEgMTEuNSBUZiAwLjkyIDAuOTIgMC45MiByZyA1NiA1NjQgVGQgKElrIGRlbmsgZG9sZ3JhYWcgbWVlIGluIGNyZWF0aWV2ZSBvcGxvc3NpbmdlbiBvcCBzb2NpYWwgbWVkaWEgZW4gdHJhaW4pIFRqIEVUCkJUIC9GMSAxMS41IFRmIDAuOTIgMC45MiAwLjkyIHJnIDU2IDU0NyBUZCAoY29tbXVuaWNhdGllYWZkZWxpbmdlbiBvbSB6ZWxmIHRlIGJsaWp2ZW4gZ3JvZWllbi4gV2lsIGplIHdldGVuIHdhdCBqb3V3IGJlZHJpamYgb3ApIFRqIEVUCkJUIC9GMSAxMS41IFRmIDAuOTIgMC45MiAwLjkyIHJnIDU2IDUzMCBUZCAoc29jaWFsIG1lZGlhIGxhYXQgbGlnZ2VuPyBNYWlsIG5hYXIgaW5mb0BkZXN0cmFhdGxhY2h0Lm5sLiBEYW4ga2lqa2VuIHdlIHNhbWVuIHdhYXIgZGUpIFRqIEVUCkJUIC9GMSAxMS41IFRmIDAuOTIgMC45MiAwLjkyIHJnIDU2IDUxMyBUZCAoZ3JvZWkgeml0LikgVGogRVQKQlQgL0YxIDkgVGYgMC42IDAuNiAwLjYgcmcgNTYgNDIgVGQgKERlbm5pcyBSaWtvIC0gRGUgU3RyYWF0IExhY2h0IC0gaW5mb0BkZXN0cmFhdGxhY2h0Lm5sIC0gZGVzdHJhYXRsYWNodC5ubC8jdmlzaWUpIFRqIEVUCmVuZHN0cmVhbQplbmRvYmoKOSAwIG9iago8PCAvVHlwZSAvUGFnZSAvUGFyZW50IDIgMCBSIC9NZWRpYUJveCBbMCAwIDU5NSA4NDJdIC9SZXNvdXJjZXMgPDwgL0ZvbnQgPDwgL0YxIDMgMCBSIC9GMiA0IDAgUiA+PiA+PiAvQ29udGVudHMgNSAwIFIgPj4KZW5kb2JqCjEwIDAgb2JqCjw8IC9UeXBlIC9QYWdlIC9QYXJlbnQgMiAwIFIgL01lZGlhQm94IFswIDAgNTk1IDg0Ml0gL1Jlc291cmNlcyA8PCAvRm9udCA8PCAvRjEgMyAwIFIgL0YyIDQgMCBSID4+ID4+IC9Db250ZW50cyA2IDAgUiA+PgplbmRvYmoKMTEgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA1OTUgODQyXSAvUmVzb3VyY2VzIDw8IC9Gb250IDw8IC9GMSAzIDAgUiAvRjIgNCAwIFIgPj4gPj4gL0NvbnRlbnRzIDcgMCBSID4+CmVuZG9iagoxMiAwIG9iago8PCAvVHlwZSAvUGFnZSAvUGFyZW50IDIgMCBSIC9NZWRpYUJveCBbMCAwIDU5NSA4NDJdIC9SZXNvdXJjZXMgPDwgL0ZvbnQgPDwgL0YxIDMgMCBSIC9GMiA0IDAgUiA+PiA+PiAvQ29udGVudHMgOCAwIFIgPj4KZW5kb2JqCnhyZWYKMCAxMwowMDAwMDAwMDAwIDY1NTM1IGYgCjAwMDAwMDAwMDkgMDAwMDAgbiAKMDAwMDAwMDA1OCAwMDAwMCBuIAowMDAwMDAwMTM2IDAwMDAwIG4gCjAwMDAwMDAyMzMgMDAwMDAgbiAKMDAwMDAwMDMzNSAwMDAwMCBuIAowMDAwMDAyMzUyIDAwMDAwIG4gCjAwMDAwMDM5NDcgMDAwMDAgbiAKMDAwMDAwNTQ5MCAwMDAwMCBuIAowMDAwMDA3MDQxIDAwMDAwIG4gCjAwMDAwMDcxNzcgMDAwMDAgbiAKMDAwMDAwNzMxNCAwMDAwMCBuIAowMDAwMDA3NDUxIDAwMDAwIG4gCnRyYWlsZXIKPDwgL1NpemUgMTMgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjc1ODgKJSVFT0YK" download="visiedocument-dennis-riko-social-media.pdf">Download visiedocument (PDF)</a>
+      <a class="visie-knop ghost" href="https://www.linkedin.com/feed/update/urn:li:activity:7543988457774424065/" target="_blank" rel="noopener">Lees op LinkedIn</a>
+    </div>
+  </section>
 
   <!-- VIDEOPLATFORM -->
   <section class="platform" id="videos">
@@ -2264,7 +2321,8 @@ document.getElementById('crew-form').addEventListener('submit',async function(e)
 <script id="tab-navigatie">
 (function(){
   var GROEPEN = {
-    home: ['.hero', '.stats', '#verhaal', '#doen', '#nieuws', '#contact'],
+    home: ['.hero', '.stats', '.visie-teaser', '#verhaal', '#doen', '#nieuws', '#contact'],
+    visie: ['#visie-blok'],
     filmpjes: ['#videos', '#inzenden'],
     jukebox: ['#jukebox-blok'],
     ontwerp: ['#ontwerp-blok'],
@@ -2279,7 +2337,7 @@ document.getElementById('crew-form').addEventListener('submit',async function(e)
     'nieuws': ['home', 'nieuws'], 'contact': ['home', 'contact'],
     'videos': ['filmpjes', 'videos'], 'inzenden': ['filmpjes', 'inzenden'],
     'crew-videos': ['influencers', 'crew-videos'], 'tarieven': ['influencers', 'tarieven'],
-    'crew-blok': ['crew', null], 'collab-blok': ['collab', null], 'jukebox-blok': ['jukebox', null], 'ontwerp-blok': ['ontwerp', null]
+    'visie-blok': ['visie', null], 'crew-blok': ['crew', null], 'collab-blok': ['collab', null], 'jukebox-blok': ['jukebox', null], 'ontwerp-blok': ['ontwerp', null]
   };
   var main = document.querySelector('main');
   /* Jukebox en Crew staan als losse blokken na de footer; zet ze in de
