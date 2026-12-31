@@ -271,6 +271,7 @@ h2.title{font-family:'Anton',sans-serif;text-transform:uppercase;font-size:clamp
 .clip-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;width:68px;height:68px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;box-shadow:0 14px 32px rgba(255,140,0,.4);transition:transform .25s var(--ease)}
 .clip-card:hover .clip-play{transform:translate(-50%,-50%) scale(1.08)}
 .clip-play::after{content:"";border-left:20px solid #141005;border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:5px}
+.clip-play.extern::after{content:"\2197";border:0;margin:0;color:#141005;font-size:1.9rem;font-weight:900;line-height:1}
 .clip-views{position:absolute;left:16px;bottom:13px;z-index:2;font-weight:800;font-size:.92rem;text-shadow:0 2px 10px rgba(0,0,0,.8)}
 .clip-views span{color:var(--yellow)}
 .clip-rank{position:absolute;top:14px;right:14px;z-index:2;background:var(--accent);color:#141005;font-family:'Anton',sans-serif;font-size:1rem;line-height:1;padding:9px 13px;border-radius:999px;box-shadow:0 8px 20px rgba(255,140,0,.35)}
@@ -297,14 +298,23 @@ h2.title{font-family:'Anton',sans-serif;text-transform:uppercase;font-size:clamp
 .detail-inner{max-width:760px;margin:0 auto;padding:26px 20px calc(56px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 .detail-player{border-radius:24px;overflow:hidden;border:1px solid var(--line);background:#050505}
 .detail-player video{width:100%;max-height:min(72vh,760px);aspect-ratio:9/16;object-fit:contain;display:block;background:#000}
-.detail-player.embed{max-width:540px;margin:0 auto;background:#fff}
-.detail-player iframe{width:100%;max-width:100%;height:clamp(560px,82vh,780px);border:0;display:block;background:#fff}
-@media(max-width:560px){.detail-player iframe{height:min(78vh,680px);min-height:520px}}
 .detail-player .tile{position:relative;aspect-ratio:16/10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:22px;background:radial-gradient(520px 300px at 50% -10%,rgba(255,140,0,.34),transparent 70%),linear-gradient(160deg,#1c1a14,#0d0d0b)}
 .detail-player .tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%}
 .detail-player .tile .crown{color:var(--yellow);font-size:1.8rem;line-height:1;position:relative}
 .detail-player .tile .word{font-family:'Anton',sans-serif;text-transform:uppercase;font-size:clamp(2.4rem,9vw,4rem);line-height:.95;position:relative}
 .detail-player .tile .sub{color:var(--muted);font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:.88rem;position:relative}
+.detail-fallback{position:relative;aspect-ratio:4/5;max-height:min(72vh,680px);width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:34px 26px;background:radial-gradient(520px 320px at 50% -10%,rgba(245,197,24,.34),transparent 70%),linear-gradient(160deg,#1c1a14,#050505);overflow:hidden}
+.detail-fallback .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%}
+.detail-fallback .poster::after{content:""}
+.detail-fallback .schaduw{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,.82))}
+.detail-fallback>*{position:relative;z-index:1}
+.detail-fallback .logo{width:min(190px,52vw);height:auto;filter:drop-shadow(0 10px 26px rgba(0,0,0,.65))}
+.detail-fallback .rang{background:var(--accent);color:#141005;font-family:'Anton',sans-serif;font-size:1rem;line-height:1;padding:9px 15px;border-radius:999px}
+.detail-fallback .woord{font-family:'Anton',sans-serif;text-transform:uppercase;font-size:clamp(2.6rem,10vw,4.4rem);line-height:.95;color:#fff}
+.detail-fallback .titel{color:#f5e9c8;font-weight:700;font-size:1.02rem;line-height:1.45;max-width:520px}
+.detail-fallback .views{color:var(--yellow);font-weight:900;font-size:1.05rem}
+.detail-fallback .btn{margin-top:6px}
+@media(max-width:560px){.detail-fallback{aspect-ratio:auto;min-height:min(68vh,560px);padding:30px 20px}}
 .detail-meta{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:24px}
 .detail-meta .chip{background:var(--panel);border:1px solid var(--line);color:var(--yellow);font-size:.72rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase;padding:8px 14px;border-radius:999px}
 .detail-meta .views{font-weight:800}
@@ -559,7 +569,7 @@ footer .footer-links a,footer .footer-links button{color:var(--muted);background
         <div>
           <p class="kicker">Het videoplatform</p>
           <h2 class="title">Kijk de<br><span class="grad">filmpjes</span></h2>
-          <p class="lead">Alle <strong>28 filmpjes van 2026 met meer dan een miljoen views</strong> op Instagram, gesorteerd op views — plus de Facebook-topper en de crew. Tik op een filmpje en kijk hem direct hier op de site.</p>
+          <p class="lead">Alle <strong>28 filmpjes van 2026 met meer dan een miljoen views</strong> op Instagram, gesorteerd op views — plus de Facebook-topper en de crew. Tik op een filmpje en bekijk de hardlopers op Instagram. De crewfilmpjes spelen hier op de site.</p>
         </div>
         <a class="btn ghost" href="#inzenden">Stuur je filmpje in</a>
       </div>
@@ -915,6 +925,9 @@ footer .footer-links a,footer .footer-links button{color:var(--muted);background
       .dsl-tv-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
       .dsl-tv-controls button,.dsl-tv-item{background:#171717;color:#fff;border:1px solid #f5c518;border-radius:12px;padding:12px 16px;font-weight:800;cursor:pointer;min-height:48px;font-size:15px}
       .dsl-tv-controls button:hover,.dsl-tv-controls button.active,.dsl-tv-item:hover,.dsl-tv-item.active{background:#f5c518;color:#000}
+      .dsl-tv-controls button:disabled{opacity:.38;cursor:not-allowed}
+      .dsl-tv-controls button:disabled:hover{background:#171717;color:#fff}
+      .dsl-tv-placeholder .titel{color:#fff;font-weight:800;font-size:clamp(18px,3.4vw,26px);line-height:1.25;margin:0 auto 18px;max-width:620px}
       .dsl-tv-grid{display:grid;grid-template-columns:1fr 340px;gap:16px;margin-top:16px}
       .dsl-tv-panel{background:#101010;border:1px solid #57491c;border-radius:18px;padding:14px}
       .dsl-tv-panel h3{margin:0 0 10px;color:#f5c518;font-size:18px;letter-spacing:.08em;text-transform:uppercase}
@@ -938,18 +951,18 @@ footer .footer-links a,footer .footer-links button{color:var(--muted);background
       
       <div class="dsl-tv">
         <div class="dsl-tv-screen">
-          <div class="dsl-tv-badge" id="dsl-tv-badge">KANAAL 02 · COLLAB</div>
+          <div class="dsl-tv-badge" id="dsl-tv-badge">KANAAL 01 · HARDLOPER 1</div>
           <div class="dsl-tv-stage" id="dsl-tv-stage"></div>
           <div class="dsl-tv-scan" aria-hidden="true"></div>
         </div>
         <div class="dsl-tv-marquee" aria-hidden="true"><div>DE STRAAT LACHT TV · FILMPJES · COLLAB · JUKEBOX · PODCAST 25 JANUARI 2027 · CREW · SAMENWERKINGEN ·&nbsp;</div></div>
         <div class="dsl-tv-controls" aria-label="TV bediening">
           <button type="button" id="dsl-tv-prev">⏮ Vorige</button>
-          <button type="button" id="dsl-tv-play">▶ Play / Pauze</button>
+          <button type="button" id="dsl-tv-play" disabled>▶ Play</button>
           <button type="button" id="dsl-tv-next">Volgende ⏭</button>
-          <button type="button" class="dsl-tv-ch" data-ch="0">01 Filmpjes</button>
-          <button type="button" class="dsl-tv-ch active" data-ch="7">02 Collab</button>
-          <button type="button" class="dsl-tv-ch" data-ch="8">03 Jukebox</button>
+          <button type="button" class="dsl-tv-ch active" data-ch="0">01 Filmpjes</button>
+          <button type="button" class="dsl-tv-ch" data-ch="5">02 Collab</button>
+          <button type="button" class="dsl-tv-ch" data-ch="6">03 Jukebox</button>
         </div>
         <div class="dsl-tv-grid">
           <div class="dsl-tv-panel">
@@ -975,34 +988,76 @@ footer .footer-links a,footer .footer-links button{color:var(--muted);background
     (function(){
       var BUNNY_LIBRARY_ID = 858102;
       var BUNNY_COLLAB_GUID = '2b90b25f-1ecf-4c59-8872-4e77e4b13554';
-      var items = [
-        {ch:'01 · FILMPJES', title:'Collab hoodie', kind:'bunny',
-         status:''},
+      /* Telefoonoriginelen op Bunny (library 858102). Eén regel per clip zodra de
+         upload-GUID bekend is; Filmpjes en TV kanaal 01 gebruiken dezelfde lijst.
+         Formaat: {slug:'...', titel:'...', categorie:'humor|straat|sport',
+         beschrijving:'...', guid:'xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx'} */
+      window.DSL_BUNNY_CLIPS = [
+{slug:'cabrio-wasstraat',titel:'Cabrio in de wasstraat, dak open',categorie:'humor',beschrijving:'Cabrio rijdt de wasstraat in en het dak gaat open.',guid:'6b290855-5420-464e-ac28-48b5c75c53d9'},
+{slug:'alleen-even-naar-de-wc',titel:'Alleen even naar de wc',categorie:'straat',beschrijving:'Alleen even naar de wc, meer was het niet.',guid:'3f62c33c-fd5a-441c-9da9-44cc9fd39010'},
+{slug:'auto-op-auto-takel',titel:'Auto op auto takel',categorie:'straat',beschrijving:'Een auto op een auto op de takel.',guid:'cf76e319-e09a-4b7a-b501-b42f10b10958'},
+{slug:'avontuur-auto-in-zee',titel:'Avontuur: auto in zee',categorie:'straat',beschrijving:'Avontuur met een auto in zee.',guid:'f5e02a2d-9427-4029-b981-2d254e82b70c'},
+{slug:'bij-de-buren-nog-zaterdag',titel:'Bij de buren is het nog zaterdag',categorie:'humor',beschrijving:'Bij de buren is het nog zaterdag.',guid:'d7836b0d-9a45-44c6-b059-9c37957fd2c0'},
+{slug:'boss-level-tattoo',titel:'Boss-level tattoo',categorie:'humor',beschrijving:'Boss-level tattoo in het wild.',guid:'07286ea0-8bd4-4612-9569-bbd0dc2040fd'},
+{slug:'deurbelcamera-galerij',titel:'Deurbelcamera op de galerij',categorie:'straat',beschrijving:'De deurbelcamera legt het vast op de galerij.',guid:'a0e61d2f-e1f7-4720-b0e1-100487282899'},
+{slug:'fatbike-dief-part-1',titel:'Fatbike dief Part 1',categorie:'straat',beschrijving:'Fatbike dief wordt vastgehouden, deel 1.',guid:'ca447353-5f91-47a7-972b-217e2a21d671'},
+{slug:'fatbike-dief-part-2',titel:'Fatbike dief Part 2 politie',categorie:'straat',beschrijving:'Fatbike dief, deel 2 met de politie.',guid:'6c2f1b0d-35f4-471f-9dd8-3e92119a2509'},
+{slug:'fatbike-dief-vastgehouden',titel:'Fatbike dief vastgehouden',categorie:'straat',beschrijving:'Fatbike dief wordt vastgehouden.',guid:'b11d62fd-6df1-4512-bf0c-12914873945b'},
+{slug:'festival-toilet',titel:'Festival toilet',categorie:'humor',beschrijving:'Het festivaltoilet in volle glorie.',guid:'64614d1a-84e5-4f50-a992-a97920856a75'},
+{slug:'free-doping-hotel',titel:'Free doping hotel',categorie:'humor',beschrijving:'Free doping in het hotel.',guid:'13cfbbed-765b-467e-8976-f732bea0d23b'},
+{slug:'he-did-not-even-take-me-to-dinner',titel:'He did not even take me to dinner',categorie:'humor',beschrijving:'He did not even take me to dinner.',guid:'7f42bc89-63d9-49a8-a4c0-c7ec8f4d80d4'},
+{slug:'ik-heb-het-recht-om-te-filmen',titel:'Ik heb het recht om te filmen',categorie:'straat',beschrijving:'Ik heb het recht om te filmen.',guid:'a91066fd-bbb6-4c75-b796-9ed318f6a490'},
+{slug:'je-kunt-niet-alles-knuffelen-karin',titel:'Je kunt niet alles knuffelen Karin',categorie:'humor',beschrijving:'Je kunt niet alles knuffelen, Karin.',guid:'9d2113e1-baae-4b13-874c-b0e2c462cc4a'},
+{slug:'maat-naar-wc-fiets',titel:'Maat naar de wc op de fiets',categorie:'humor',beschrijving:'Maat moet naar de wc en pakt de fiets.',guid:'987010d9-6cd7-4d73-9b17-b8c9a2a05d72'},
+{slug:'man-zit-vast-in-veer',titel:'Man zit vast in veer',categorie:'humor',beschrijving:'Man zit vast in een veer.',guid:'994bade3-cee3-4443-93fb-520ac61ad450'},
+{slug:'mountainbike-bos-pad',titel:'Mountainbike bos pad',categorie:'sport',beschrijving:'Mountainbike over een bospad.',guid:'b8c10efb-7ee9-42ec-93a5-a4baa8f75078'},
+{slug:'opnieuw-telefoon-maquette',titel:'Opnieuw telefoon maquette',categorie:'humor',beschrijving:'Opnieuw met de telefoon en de maquette.',guid:'ab59e9e4-405c-4987-a9ab-52380e09ac65'},
+{slug:'politie-achtervolging-auto',titel:'Politie achtervolging auto',categorie:'straat',beschrijving:'Politie achtervolgt een auto.',guid:'fd24a810-ec70-4a1d-8304-9a1f037f77cc'},
+{slug:'politie-balkon-slapen-ze',titel:'Politie balkon, slapen ze?',categorie:'straat',beschrijving:'Politie bij het balkon: slapen ze?',guid:'801aed9c-0a94-4d7f-8561-8dd41c72194f'},
+{slug:'politie-dikke-beentjes',titel:'Met je lekkere dikke beentjes',categorie:'humor',beschrijving:'Met je lekkere dikke beentjes.',guid:'cef17cdc-a18a-4b20-9b3a-72cb403900f6'},
+{slug:'politie-inval-trap',titel:'Politie-inval trap',categorie:'straat',beschrijving:'Politie-inval op de trap.',guid:'dd405ca7-7bb1-4747-9ef4-74dc87fe1c58'},
+{slug:'politieauto-nacht-straat',titel:'Politieauto nacht straat',categorie:'straat',beschrijving:'Politieauto in de straat bij nacht.',guid:'7eca206f-aba7-4017-b66e-2cafe7a0d2b6'},
+{slug:'snelweg-bocht-ongelukken',titel:'Snelweg bocht ongelukken',categorie:'straat',beschrijving:'Ongelukken in de snelwegbocht.',guid:'2a662581-19aa-482f-848b-0b51457e2b09'},
+{slug:'snelweg-vlucht',titel:'Snelweg vlucht',categorie:'straat',beschrijving:'Vlucht over de snelweg.',guid:'b051988d-eaaa-4a3c-a74b-62e1348c72a8'},
+{slug:'spaanse-douanehond',titel:'Spaanse douanehond ruikt iets lekkers',categorie:'humor',beschrijving:'Spaanse douanehond ruikt iets lekkers.',guid:'bf69769a-f8ca-4830-ad56-96fbac77c0d6'},
+{slug:'sparretje-gezet',titel:'Sparretje gezet',categorie:'sport',beschrijving:'Sparretje gezet.',guid:'59e356f4-fa8a-4d0f-99e8-914093cc2dfd'},
+{slug:'station-nacht',titel:'Station nacht',categorie:'straat',beschrijving:'Op het station in de nacht.',guid:'ac7348f9-8557-445b-a8dd-3d796e491734'},
+{slug:'straatcamera-wijk',titel:'Straatcamera wijk',categorie:'straat',beschrijving:'Straatcamera in de wijk.',guid:'6d120d70-30fd-4d72-99c0-30171e3b0b29'},
+{slug:'tankstation-kassa',titel:'Tankstation kassa',categorie:'straat',beschrijving:'Bij de kassa van het tankstation.',guid:'01448b16-81c5-4ce8-adb6-1050da14ad25'},
+{slug:'tattoo-ideas-vliegtuig',titel:'Tattoo ideas in vliegtuig',categorie:'humor',beschrijving:'Tattoo ideas in het vliegtuig.',guid:'e1f8a68f-8596-4b3e-8391-480d8460d54b'},
+{slug:'verstoppertje-zwembad',titel:'Verstoppertje zwembad',categorie:'humor',beschrijving:'Verstoppertje bij het zwembad.',guid:'b6305aba-7886-4eac-85f9-9d63af997096'},
+{slug:'vrouw-met-hond-schrikt',titel:'Vrouw met hond schrikt',categorie:'humor',beschrijving:'Vrouw met hond schrikt zich rot.',guid:'2571161a-a2b1-4137-b26b-04ca773277e2'},
+{slug:'wejow-wejow-nacht',titel:'Wejow wejow nacht',categorie:'straat',beschrijving:'Wejow wejow in de nacht.',guid:'ba3ef4bf-338c-496b-97e6-1918eb85d161'},
+{slug:'wisent-bordjes-lezen',titel:'Wisent bordjes lezen',categorie:'humor',beschrijving:'Wisent, bordjes lezen.',guid:'7d4f0b8e-d581-4f7e-b431-18b0ab01ed3f'},
+{slug:'zoek-het-verkeersbord',titel:'Zoek het verkeersbord ME',categorie:'straat',beschrijving:'Zoek het verkeersbord.',guid:'ce5befa6-b710-4a37-b682-b2e72fdf7867'},
+{slug:'zwembad-tafereel',titel:'Zwembad tafereel',categorie:'humor',beschrijving:'Ongelofelijk tafereel op de rand van het zwembad.',guid:'f3b4a023-ad4f-4770-9ee2-1fcc6749d28b'}
+      ];
+      var bunnyItems = window.DSL_BUNNY_CLIPS.filter(function(c){return c && c.guid;}).map(function(c,n){
+        return {ch:'01 · FILMPJE ' + (n+1), title:c.titel, kind:'bunny', guid:c.guid, status:''};
+      });
+      var items = bunnyItems.concat([
         {ch:'01 · HARDLOPER 1', title:'Fiets in de gracht Utrecht — 8,4M views', kind:'placeholder', icon:'🚲',
-         head:'8.432.884 views', text:'', cta:'Kijk nu bij Filmpjes', href:'#filmpjes',
+         head:'8.432.884 views', text:'Fiets in de gracht in Utrecht', cta:'Bekijk op Instagram', href:'https://www.instagram.com/reel/DbSAR7zsKc4/', extern:true,
          status:''},
         {ch:'01 · HARDLOPER 2', title:'Odessa boeken — 4,2M views', kind:'placeholder', icon:'✈️',
-         head:'4.186.473 views', text:'', cta:'Kijk nu bij Filmpjes', href:'#filmpjes',
+         head:'4.186.473 views', text:'Reisadvies negeren en boeken naar Odessa', cta:'Bekijk op Instagram', href:'https://www.instagram.com/reel/Da_M_INMDi2/', extern:true,
          status:''},
         {ch:'01 · HARDLOPER 3', title:'Opa Jan camper — 3,8M views', kind:'placeholder', icon:'🚐',
-         head:'3.834.077 views', text:'', cta:'Kijk nu bij Filmpjes', href:'#filmpjes',
+         head:'3.834.077 views', text:'Opa Jan nog één keer met de camper op pad', cta:'Bekijk op Instagram', href:'https://www.instagram.com/reel/DcGt4KrsjD9/', extern:true,
          status:''},
         {ch:'01 · HARDLOPER 4', title:'Boss-level tattoo — 3,2M views', kind:'placeholder', icon:'🔥',
-         head:'3.229.079 views', text:'', cta:'Kijk nu bij Filmpjes', href:'#filmpjes',
+         head:'3.229.079 views', text:'Boss-level tattoo in het wild', cta:'Bekijk op Instagram', href:'https://www.instagram.com/reel/Ddqast7OGPR/', extern:true,
          status:''},
         {ch:'01 · HARDLOPER 5', title:'Zwembad tafereel — 3,1M views', kind:'placeholder', icon:'🏊',
-         head:'3.141.287 views', text:'', cta:'Kijk nu bij Filmpjes', href:'#filmpjes',
+         head:'3.141.287 views', text:'Ongelofelijk tafereel op de rand van het zwembad', cta:'Bekijk op Instagram', href:'https://www.instagram.com/reel/DdjnPVnMZqB/', extern:true,
          status:''},
-        {ch:'01 · EIGEN', title:'Buurman boos', kind:'placeholder', icon:'👊',
-         head:'Buurman boos', text:'', cta:'Word Crew', href:'#crew',
-         status:''},
-        {ch:'02 · COLLAB', title:'fakesniff x De Straat Lacht hoodie', kind:'bunny',
+        {ch:'02 · COLLAB', title:'fakesniff x De Straat Lacht hoodie', kind:'bunny', guid:BUNNY_COLLAB_GUID,
          status:''},
         {ch:'03 · JUKEBOX', title:'Jukebox — tracks en Hitlist', kind:'placeholder', icon:'♫',
-         head:'De Jukebox', text:'', cta:'Open de Jukebox', href:'#jukebox',
+         head:'De Jukebox', text:'Tracks en Hitlist', cta:'Open de Jukebox', href:'#jukebox',
          status:''}
-      ];
-      var i = 7, playing = false;
+      ]);
+      var i = 0, playing = false;
       var sectie = document.getElementById('tv-blok');
       var stage = document.getElementById('dsl-tv-stage');
       var list = document.getElementById('dsl-tv-list');
@@ -1011,8 +1066,8 @@ footer .footer-links a,footer .footer-links button{color:var(--muted);background
       var eq = document.getElementById('dsl-tv-eq');
       for (var n=0;n<24;n++){ var b=document.createElement('i'); b.style.animationDelay=(n*0.05)+'s'; eq.appendChild(b); }
       function zichtbaar(){ return sectie && !sectie.classList.contains('tab-hidden'); }
-      function bunnySrc(autoplay){
-        return 'https://player.mediadelivery.net/embed/' + BUNNY_LIBRARY_ID + '/' + BUNNY_COLLAB_GUID +
+      function bunnySrc(guid, autoplay){
+        return 'https://player.mediadelivery.net/embed/' + BUNNY_LIBRARY_ID + '/' + guid +
           '?autoplay=' + (autoplay ? 'true' : 'false') + '&loop=false&muted=true&preload=true&responsive=true';
       }
       function renderList(){
@@ -1027,15 +1082,20 @@ footer .footer-links a,footer .footer-links button{color:var(--muted);background
         i = (n + items.length) % items.length;
         var x = items[i];
         badge.textContent = 'KANAAL ' + x.ch;
-        document.querySelectorAll('.dsl-tv-ch').forEach(function(btn){ var c=+btn.getAttribute('data-ch'); btn.classList.toggle('active', (c===0&&i<7)||c===i); });
+        document.querySelectorAll('.dsl-tv-ch').forEach(function(btn){ var c=+btn.getAttribute('data-ch'); btn.classList.toggle('active', (c===0&&i<items.length-2)||c===i); });
         statusEl.textContent = x.status;
         if (x.kind === 'bunny') {
           playing = !!(autoplay && zichtbaar());
-          stage.innerHTML = '<iframe title="fakesniff x De Straat Lacht hoodie video" src="' + bunnySrc(playing) + '" loading="lazy" allow="accelerometer;gyroscope;autoplay;encrypted-media;picture-in-picture" allowfullscreen></iframe>';
+          stage.innerHTML = '<iframe title="' + x.title.replace(/"/g,'') + '" src="' + bunnySrc(x.guid, playing) + '" loading="lazy" allow="accelerometer;gyroscope;autoplay;encrypted-media;picture-in-picture" allowfullscreen></iframe>';
         } else {
           playing = false;
-          stage.innerHTML = '<div class="dsl-tv-placeholder"><div><div class="groot" aria-hidden="true">' + x.icon + '</div><h3>' + x.head + '</h3><a class="dsl-tv-knop" href="' + x.href + '">' + x.cta + '</a></div></div>';
+          stage.innerHTML = '<div class="dsl-tv-placeholder"><div><div class="groot" aria-hidden="true">' + x.icon + '</div><h3>' + x.head + '</h3>' +
+            (x.text ? '<p class="titel">' + x.text + '</p>' : '') +
+            '<a class="dsl-tv-knop" href="' + x.href + '"' + (x.extern ? ' target="_blank" rel="noopener"' : '') + '>' + x.cta + '</a></div></div>';
         }
+        var playBtn = document.getElementById('dsl-tv-play');
+        playBtn.disabled = x.kind !== 'bunny';
+        playBtn.textContent = playing ? '⏸ Pauze' : '▶ Play';
         renderList();
       }
       document.getElementById('dsl-tv-next').addEventListener('click', function(){ load(i+1, true); });
@@ -1045,6 +1105,9 @@ footer .footer-links a,footer .footer-links button{color:var(--muted);background
         load(i, !playing);
       });
       document.querySelectorAll('.dsl-tv-ch').forEach(function(btn){
+        var ch = btn.textContent.trim().slice(0,2);
+        if (ch === '02') btn.setAttribute('data-ch', items.length - 2);
+        if (ch === '03') btn.setAttribute('data-ch', items.length - 1);
         btn.addEventListener('click', function(){ load(+btn.getAttribute('data-ch'), true); });
       });
       
@@ -1066,7 +1129,7 @@ footer .footer-links a,footer .footer-links button{color:var(--muted);background
         else if(navigator.clipboard){ navigator.clipboard.writeText(url).then(function(){ deelBtn.textContent='Link gekopieerd'; }); }
         else { deelBtn.textContent=url; }
       }); }
-      load(7, false);
+      load(0, false);
       setTimeout(checkZichtbaar, 120);
     })();
     </script>
@@ -1873,6 +1936,16 @@ footer .footer-links a,footer .footer-links button{color:var(--muted);background
       bron: { type: 'link', url: '#podcast', label: 'Over de podcast', extern: false }
     }
   ];
+  /* Bunny-telefoonoriginelen (zelfde lijst als TV kanaal 01) vooraan in Filmpjes */
+  (window.DSL_BUNNY_CLIPS || []).filter(function(c){return c && c.guid;}).slice().reverse().forEach(function(c){
+    if (VIDEOS.some(function(v){return v.slug === c.slug;})) return;
+    VIDEOS.unshift({
+      slug: c.slug, titel: c.titel, categorie: c.categorie || 'humor', datum: null,
+      views: null, tileWord: c.tileWord || c.titel, tileSub: 'Nu te kijken',
+      beschrijving: c.beschrijving || c.titel,
+      bron: { type: 'bunny', guid: c.guid }
+    });
+  });
   /* dubbele media staan één keer in de pagina; vul de lijst vanuit de kaarten */
   (function(){
     var byLabel={};
@@ -1915,7 +1988,7 @@ footer .footer-links a,footer .footer-links button{color:var(--muted);background
         '<div class="clip-thumb">' + thumbHtml(video) +
           '<span class="clip-cat">' + CATEGORIEEN[video.categorie] + '</span>' +
           (video.rang ? '<span class="clip-rank">#' + video.rang + '</span>' : '') +
-          '<span class="clip-play" aria-hidden="true"></span>' +
+          '<span class="clip-play' + (video.bron.type === 'instagram' ? ' extern' : '') + '" aria-hidden="true"></span>' +
           '<span class="clip-views">' + viewsTekst(video) + '</span>' +
         '</div>' +
         '<div class="clip-body">' +
@@ -1968,12 +2041,26 @@ footer .footer-links a,footer .footer-links button{color:var(--muted);background
     document.getElementById('detailDesc').textContent = video.beschrijving;
     document.title = video.titel + ' — De Straat Lacht';
 
-    detailPlayer.className = 'detail-player' + (video.bron.type === 'instagram' ? ' embed' : '');
+    detailPlayer.className = 'detail-player';
     if (video.bron.type === 'instagram') {
-      /* officiële Instagram-embed, laadt pas nu bij openen van de detailweergave */
-      detailPlayer.innerHTML = '<iframe src="https://www.instagram.com/reel/' + video.bron.code +
-        '/embed/" loading="lazy" allowfullscreen scrolling="no" title="Instagram-video: ' +
-        video.titel.replace(/"/g, '&quot;') + '"></iframe>';
+      /* geen Instagram-embed (wit foutscherm bij uitgelogde bezoekers):
+         eigen kaart met poster of logo, titel, views en knop naar Instagram.
+         Pas vervangen door eigen speler zodra bestand + toestemming rond zijn (Bunny). */
+      detailPlayer.innerHTML = '<div class="detail-fallback">' +
+        (video.thumb ? '<img class="poster" src="' + video.thumb + '" alt="' + (video.thumbAlt || '') + '"><span class="schaduw" aria-hidden="true"></span>'
+                     : '<img class="logo" src="media/logo.png" alt="De Straat Lacht">') +
+        (video.rang ? '<span class="rang">#' + video.rang + ' hardloper</span>' : '') +
+        '<span class="woord grad">' + (video.tileWord || video.titel) + '</span>' +
+        '<span class="titel">' + video.titel.replace(/</g, '&lt;') + '</span>' +
+        (video.views ? '<span class="views">\u25b6 ' + format(video.views, 0) + ' views op Instagram</span>' : '') +
+        '<a class="btn solid" href="' + video.bron.url + '" target="_blank" rel="noopener">Bekijk op Instagram</a>' +
+        '</div>';
+    } else if (video.bron.type === 'bunny' && video.bron.guid) {
+      detailPlayer.innerHTML = '<iframe src="https://player.mediadelivery.net/embed/858102/' + video.bron.guid +
+        '?autoplay=true&loop=false&muted=false&preload=true&responsive=true" loading="eager" ' +
+        'style="width:100%;aspect-ratio:9/16;max-height:min(78vh,720px);border:0;border-radius:24px;display:block;background:#111" ' +
+        'allow="accelerometer;gyroscope;autoplay;encrypted-media;picture-in-picture;fullscreen" allowfullscreen ' +
+        'title="' + video.titel.replace(/"/g,'') + '"></iframe>';
     } else if (video.bron.type === 'bestand') {
       /* video laadt pas nu, na de tik van de bezoeker */
       detailPlayer.innerHTML = '<video src="' + video.bron.src + '" poster="' + video.bron.poster +
@@ -1989,9 +2076,6 @@ footer .footer-links a,footer .footer-links button{color:var(--muted);background
     }
 
     var acties = '';
-    if (video.bron.type === 'instagram') {
-      acties += '<a class="btn solid" href="' + video.bron.url + '" target="_blank" rel="noopener">Bekijk op Instagram</a>';
-    }
     if (video.bron.type === 'link') {
       acties += '<a class="btn solid" href="' + video.bron.url + '"' +
         (video.bron.extern ? ' target="_blank" rel="noopener"' : '') + '>' + video.bron.label + '</a>';
