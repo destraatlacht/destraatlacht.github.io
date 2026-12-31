@@ -422,6 +422,25 @@ section[id],#jukebox-blok,#crew-blok{scroll-margin-top:84px}
 .ad-blok .ad-knop{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:14px 24px;border-radius:14px;background:#f5c518;color:#000;font-weight:900;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
 .ad-blok.ad-in-grid{grid-column:1/-1;margin:4px 0}
 @media(max-width:640px){.ad-blok{padding:24px 20px;margin:24px auto}.ad-blok .ad-knop{width:100%}}
+/* Sales: bedrijven-route, proof-strip, vervolgstap */
+.hero-bedrijven{margin-top:18px;text-align:center}
+.hero-bedrijven a{color:var(--accent,#f5c518);font-weight:800;text-decoration:none;border-bottom:2px solid rgba(245,197,24,.5);padding-bottom:2px}
+.sales-proof{display:block;max-width:1160px;margin:6px auto 0;padding:16px 20px;text-align:center;color:#e8ddc2;text-decoration:none;line-height:1.6}
+.sales-proof strong{color:#fff}
+.sales-proof .namen{color:#f5c518;font-weight:800}
+.sales-cta{max-width:920px;margin:56px auto 8px;padding:34px 30px;border:2px solid rgba(245,197,24,.65);border-radius:24px;background:linear-gradient(160deg,#171410,#0b0b0b);text-align:left}
+.sales-cta h3{color:#fff;font-size:clamp(1.6rem,4.5vw,2.4rem);line-height:1.08;margin:0 0 12px}
+.sales-cta p{color:#e8ddc2;line-height:1.65;margin:0 0 22px;max-width:720px}
+.sales-cta .acties{display:flex;gap:12px;flex-wrap:wrap}
+.sales-cta .btn{min-height:52px}
+@media(max-width:640px){.sales-cta{padding:26px 20px}.sales-cta .btn{width:100%}}
+.stappen{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:28px 0 8px}
+.stap{background:var(--panel,#151310);border:1px solid rgba(245,197,24,.4);border-radius:18px;padding:20px}
+.stap b{display:block;color:#f5c518;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;margin-bottom:8px}
+.stap span{color:#e8ddc2;line-height:1.55}
+.bezwaren{margin-top:18px;display:grid;gap:12px}
+.bezwaren div{border-left:3px solid #f5c518;padding:4px 0 4px 16px;line-height:1.6}
+.bezwaren strong{color:#fff}
 </style>
 <style id="visie-stijl">
 .visie-teaser{max-width:1160px;margin:34px auto 10px;padding:0 20px}
@@ -505,6 +524,7 @@ footer .footer-links a,footer .footer-links button{color:var(--muted);background
         <a class="btn solid" href="#tv">Kijk De Straat Lacht TV</a>
         <a class="btn ghost" href="#crew">Word Crew</a>
       </div>
+      <p class="hero-bedrijven"><a href="#samenwerkingen">Voor bedrijven: bekijk samenwerkingen &amp; aanbevelingen &rarr;</a></p>
     </div>
     <div class="marquee" aria-hidden="true">
       <div class="marquee-track" id="marqueeTrack">
@@ -519,7 +539,8 @@ footer .footer-links a,footer .footer-links button{color:var(--muted);background
           <div class="stat reveal d2"><div class="num"><span class="count" data-target="12700" data-suffix="+">12.700+</span></div><div class="lbl">volgers op Facebook<br>DeStraatlacht</div></div>
           <div class="stat reveal d3"><div class="num"><span class="count" data-target="2.4" data-decimals="1" data-suffix=" mln">2,4 mln</span></div><div class="lbl">views in twee dagen<br>met kerst 2026</div></div>
         </div>
-        <p class="stats-datum">Cijfers: december 2026</p>
+        <p class="stats-datum">Cijfers: december 2026 · publiek vooral 25-44 · Instagram en Facebook apart geteld, geen unieke personen opgeteld</p>
+        <a class="sales-proof" href="#samenwerkingen"><strong>Aanbevolen in eigen woorden door</strong> <span class="namen">Christopher Blok · Bennie Wies · Witte Tjabo · Bibi van Bilthoven</span> — lees en bekijk de onderschrijvingen &rarr;</a>
         <a class="ad-blok" data-ad-placeholder="eigen-sponsor" data-adsense-ready="home" href="#tarieven" aria-label="Bekijk de tarieven om sponsor te worden"><span class="ad-tekst"><span class="ad-tag">Advertentieruimte</span><span class="ad-titel">Jouw merk hier</span><span class="ad-cijfers">27,79 mln views · 48.000+ volgers · 25-44</span></span><span class="ad-knop">Word sponsor</span></a>
       </div>
     </div>
@@ -1226,6 +1247,25 @@ footer .footer-links a,footer .footer-links button{color:var(--muted);background
       #samenwerkingen-blok .sw-kaart p{color:#cfc4a6;line-height:1.55;margin:10px 0 0}
       #samenwerkingen-blok .sw-status{display:inline-block;margin-top:14px;border:1px solid rgba(245,197,24,.5);color:#f5e9c8;border-radius:999px;padding:5px 10px;font-size:.8rem;font-weight:700}
       #samenwerkingen-blok .sw-noot{max-width:920px;margin:28px 0 0;color:#a99f86;line-height:1.6;font-size:.95rem}
+
+      #samenwerkingen-blok .gb{margin:64px auto 0;max-width:820px}
+      #samenwerkingen-blok .gb h3{color:#fff;font-size:clamp(1.6rem,4vw,2.2rem);margin:0 0 8px}
+      #samenwerkingen-blok .gb>p{color:#cfc4a6;line-height:1.6;margin:0 0 24px}
+      #samenwerkingen-blok .gb-lijst{display:grid;gap:26px;margin:0 0 44px}
+      #samenwerkingen-blok .gb-kaart{position:relative;background:linear-gradient(145deg,#151310,#0b0b0b);border:1px solid rgba(245,197,24,.55);border-radius:24px;padding:30px 30px 24px;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+      #samenwerkingen-blok .gb-kaart:nth-child(odd){transform:rotate(-.6deg)}
+      #samenwerkingen-blok .gb-kaart:nth-child(even){transform:rotate(.6deg)}
+      #samenwerkingen-blok .gb-kaart blockquote{font-size:clamp(1.6rem,4vw,2.2rem)}
+      #samenwerkingen-blok .gb-form{display:grid;gap:14px;background:rgba(255,255,255,.03);border:1px solid rgba(245,197,24,.4);border-radius:24px;padding:26px}
+      #samenwerkingen-blok .gb-form label{color:#f5e9c8;font-weight:700;display:grid;gap:8px}
+      #samenwerkingen-blok .gb-form input[type=text],#samenwerkingen-blok .gb-form textarea{background:#0b0b0b;border:1px solid rgba(245,197,24,.45);border-radius:14px;color:#fff;padding:14px 16px;font:inherit;width:100%;box-sizing:border-box}
+      #samenwerkingen-blok .gb-form textarea{min-height:120px;resize:vertical}
+      #samenwerkingen-blok .gb-check{display:flex!important;gap:10px;align-items:flex-start;font-weight:500!important;line-height:1.5}
+      #samenwerkingen-blok .gb-check input{margin-top:4px;width:20px;height:20px;accent-color:#f5c518}
+      #samenwerkingen-blok .gb-knop{background:#f5c518;color:#111;border:0;border-radius:999px;padding:15px 26px;font:inherit;font-weight:800;cursor:pointer;justify-self:start}
+      #samenwerkingen-blok .gb-knop:disabled{opacity:.55;cursor:wait}
+      #samenwerkingen-blok .gb-melding{color:#f5c518;margin:0;line-height:1.55;min-height:1.4em}
+      #samenwerkingen-blok .gb-hp{position:absolute;left:-9999px;opacity:0;height:0;overflow:hidden}
       @media(max-width:640px){#samenwerkingen-blok{scroll-margin-top:124px;padding:40px 0 52px}#samenwerkingen-blok .sw-quote{padding:30px 22px 24px;border-radius:20px}#samenwerkingen-blok blockquote{font-size:clamp(1.7rem,7.4vw,2.15rem);line-height:1.34}#samenwerkingen-blok .sw-handtekening{font-size:clamp(2.25rem,10vw,2.8rem)}#samenwerkingen-blok .sw-quote{width:calc(100% - 14px)}#samenwerkingen-blok .sw-quote:nth-child(1){margin:0 auto 34px 0;transform:rotate(-.7deg)}#samenwerkingen-blok .sw-quote:nth-child(2){margin:0 0 10px auto;width:calc(100% - 22px);transform:rotate(.8deg)}#samenwerkingen-blok .sw-quote:nth-child(3),#samenwerkingen-blok .sw-quote:nth-child(4),#samenwerkingen-blok .sw-quote:nth-child(5),#samenwerkingen-blok .sw-quote:nth-child(6),#samenwerkingen-blok .sw-quote:nth-child(7){margin:30px auto 10px;transform:rotate(-.5deg)}}
     </style>
     <div class="wrap">
@@ -1271,6 +1311,61 @@ footer .footer-links a,footer .footer-links button{color:var(--muted);background
         </figure>
       </div>
 
+
+      <div class="gb" id="gastenboek">
+        <p class="sw-kicker">Gastenboek</p>
+        <h3>Laat een berichtje achter</h3>
+        <p>Schrijf iets leuks voor de familie. Je bericht verschijnt hier zodra het is goedgekeurd.</p>
+        <div class="gb-lijst" id="gb-lijst" aria-live="polite"></div>
+        <form class="gb-form" id="gb-form">
+          <label>Je naam<input type="text" id="gb-naam" name="naam" maxlength="60" autocomplete="name" required></label>
+          <label>Je bericht<textarea id="gb-bericht" name="bericht" maxlength="500" required></textarea></label>
+          <label class="gb-check"><input type="checkbox" id="gb-toestemming" required><span>Ik geef toestemming om mijn naam en bericht op deze website te tonen.</span></label>
+          <label class="gb-hp" aria-hidden="true">Website<input type="text" id="gb-website" tabindex="-1" autocomplete="off"></label>
+          <button class="gb-knop" type="submit" id="gb-knop">Verstuur bericht</button>
+          <p class="gb-melding" id="gb-melding" role="status"></p>
+        </form>
+      </div>
+      <script>
+      (function(){
+        var API='https://destraatlacht-crew.holy-leaf-a1b9.workers.dev';
+        var lijst=document.getElementById('gb-lijst');
+        function kaart(e){
+          var fig=document.createElement('figure');fig.className='gb-kaart';
+          var bq=document.createElement('blockquote');bq.textContent=e.message||'';
+          var cap=document.createElement('figcaption');
+          var naam=document.createElement('span');naam.className='sw-handtekening';naam.textContent=e.name||'';
+          cap.appendChild(naam);fig.appendChild(bq);fig.appendChild(cap);return fig;
+        }
+        fetch(API+'/guestbook').then(function(r){return r.json()}).then(function(d){
+          (d.entries||[]).forEach(function(e){lijst.appendChild(kaart(e))});
+        }).catch(function(){});
+        var form=document.getElementById('gb-form'),melding=document.getElementById('gb-melding'),knop=document.getElementById('gb-knop');
+        form.addEventListener('submit',function(ev){
+          ev.preventDefault();knop.disabled=true;melding.textContent='Bezig met versturen...';
+          fetch(API+'/guestbook',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+            name:document.getElementById('gb-naam').value.trim(),
+            message:document.getElementById('gb-bericht').value.trim(),
+            consent:document.getElementById('gb-toestemming').checked,
+            website:document.getElementById('gb-website').value
+          })}).then(function(r){return r.json().then(function(d){return{ok:r.ok,d:d}})})
+          .then(function(x){
+            if(x.ok&&x.d.ok){form.reset();melding.textContent='Bedankt! Je bericht staat klaar en verschijnt hier zodra het is goedgekeurd.';}
+            else{melding.textContent=(x.d&&x.d.error)||'Dat ging niet goed, probeer het nog een keer.';}
+          }).catch(function(){melding.textContent='Dat ging niet goed, probeer het nog een keer.';})
+          .finally(function(){knop.disabled=false;});
+        });
+      })();
+      </script>
+
+      <div class="sales-cta">
+        <h3>Wil je dit ook voor jouw merk?</h3>
+        <p>Vertel kort wat je merk nodig heeft. Je krijgt eerlijk antwoord: wat kan, wat het kost en wat het oplevert. Liever eerst kijken? De tarieven staan op de laatste tab, zonder kleine lettertjes vooraf.</p>
+        <div class="acties">
+          <a class="btn solid" href="mailto:info@destraatlacht.nl?subject=Samenwerking%20met%20De%20Straat%20Lacht&amp;body=Bedrijf%3A%0AWat%20we%20verkopen%20of%20doen%3A%0ADoel%20(bereik%2C%20verkoop%2C%20volgers%2C%20anders)%3A%0APeriode%3A%0A">Start aanvraag</a>
+          <a class="btn ghost" href="#tarieven">Bekijk tarieven</a>
+        </div>
+      </div>
       <a class="ad-blok" data-ad-placeholder="eigen-sponsor" data-adsense-ready="samenwerkingen" href="#tarieven" aria-label="Bekijk de tarieven om sponsor te worden"><span class="ad-tekst"><span class="ad-tag">Advertentieruimte</span><span class="ad-titel">Jouw merk hier</span><span class="ad-cijfers">27,79 mln views · 48.000+ volgers · 25-44</span></span><span class="ad-knop">Word sponsor</span></a>
     </div>
   </section>
@@ -1284,6 +1379,14 @@ footer .footer-links a,footer .footer-links button{color:var(--muted);background
       <div class="visie-kaart"><h3>Visie</h3><p>Social media is geen folder. Het is een middel om te groeien, je te onderscheiden en mensen echt te raken — door samen te creëren wat inspireert, blijdschap brengt of mensen iets leert.</p></div>
     </div>
     <p style="margin-top:24px"><strong>Zet je eigen bril even af. Kijk door de mijne. Dan zie je hoeveel er nog mogelijk is.</strong></p>
+    <div class="sales-cta">
+      <h3>Bedrijf dat blijft hangen in folder-posts?</h3>
+      <p>Huur Dennis Riko in als coach, los van De Straat Lacht als je dat wilt. Of zet je merk juist wél op het platform. Eén bericht is genoeg om te starten.</p>
+      <div class="acties">
+        <a class="btn solid" href="mailto:info@destraatlacht.nl?subject=Coaching%20of%20samenwerking%20Dennis%20Riko&amp;body=Bedrijf%3A%0AWaar%20we%20nu%20staan%20op%20social%20media%3A%0AWat%20we%20willen%20bereiken%3A%0A">Start aanvraag</a>
+        <a class="btn ghost" href="#samenwerkingen">Bekijk aanbevelingen</a>
+      </div>
+    </div>
   </section>
 
   <!-- TARIEVEN -->
@@ -1292,7 +1395,12 @@ footer .footer-links a,footer .footer-links button{color:var(--muted);background
       <div class="reveal">
         <p class="kicker">Tarieven</p>
         <h2 class="title">Duidelijke prijzen,<br><span class="grad">geen gedoe</span></h2>
-        <p class="lead">Introductietarieven om mee te starten. Alle tarieven zijn <strong>exclusief btw</strong>. Eén correctieronde is altijd inbegrepen en na afloop krijg je de cijfers. Geen belofte van views of volgers — wel eerlijk werk.</p>
+        <div class="stappen" aria-label="Zo werkt aanvragen">
+        <div class="stap"><b>Stap 1</b><span>Kies hieronder en klik op Start aanvraag. De mail staat al klaar, je vult alleen je bedrijf en doel in.</span></div>
+        <div class="stap"><b>Stap 2</b><span>We spreken af wat we maken en wanneer het live gaat. Eén correctieronde is altijd inbegrepen.</span></div>
+        <div class="stap"><b>Stap 3</b><span>Na afloop krijg je de cijfers. Geen belofte van views of volgers vooraf, wel eerlijk werk en eerlijke rapportage.</span></div>
+      </div>
+      <p class="lead">Introductietarieven om mee te starten. Alle tarieven zijn <strong>exclusief btw</strong>. Eén correctieronde is altijd inbegrepen en na afloop krijg je de cijfers. Geen belofte van views of volgers — wel eerlijk werk.</p>
       </div>
 
       <div class="tabs reveal" role="tablist" aria-label="Tariefgroepen">
@@ -1321,7 +1429,7 @@ footer .footer-links a,footer .footer-links button{color:var(--muted);background
             <div class="amount">€3.335</div>
             <div class="per">exclusief btw</div>
             <p class="desc">Structureel zichtbaar.</p>
-            <a class="btn solid" href="mailto:info@destraatlacht.nl?subject=Aanvraag%20pakket%20GROEI">Vraag aan</a>
+            <a class="btn solid" href="mailto:info@destraatlacht.nl?subject=Aanvraag%20pakket%20GROEI&amp;body=Bedrijf%3A%0AWat%20we%20verkopen%20of%20doen%3A%0ADoel%3A%0APeriode%3A%0A">Start aanvraag</a>
           </div>
           <div class="pack hot">
             <span class="tag">Met creator</span>
@@ -1329,14 +1437,14 @@ footer .footer-links a,footer .footer-links button{color:var(--muted);background
             <div class="amount">€3.935</div>
             <div class="per">exclusief btw</div>
             <p class="desc">Samenwerking mét een creator uit het netwerk van De Straat Lacht. Dennis regelt contact, afspraken en plaatsing.</p>
-            <a class="btn solid" href="mailto:info@destraatlacht.nl?subject=Aanvraag%20pakket%20CREATOR">Vraag aan</a>
+            <a class="btn solid" href="mailto:info@destraatlacht.nl?subject=Aanvraag%20pakket%20CREATOR&amp;body=Bedrijf%3A%0AWat%20we%20verkopen%20of%20doen%3A%0ADoel%3A%0APeriode%3A%0A">Start aanvraag</a>
           </div>
           <div class="pack">
             <h3>Podcastreeks</h3>
             <div class="amount">€2.945</div>
             <div class="per">exclusief btw</div>
             <p class="desc">Reeks podcastclips.</p>
-            <a class="btn solid" href="mailto:info@destraatlacht.nl?subject=Aanvraag%20pakket%20PODCASTREEKS">Vraag aan</a>
+            <a class="btn solid" href="mailto:info@destraatlacht.nl?subject=Aanvraag%20pakket%20PODCASTREEKS&amp;body=Bedrijf%3A%0AWat%20we%20verkopen%20of%20doen%3A%0ADoel%3A%0APeriode%3A%0A">Start aanvraag</a>
           </div>
         </div>
       </div>
@@ -1348,15 +1456,15 @@ footer .footer-links a,footer .footer-links button{color:var(--muted);background
             <h3>Hoofdsponsor</h3>
             <div class="amount">€3.375</div>
             <div class="per">per maand, exclusief btw</div>
-            <p class="desc">Hoofdsponsor van de podcast.</p>
-            <a class="btn solid" href="mailto:info@destraatlacht.nl?subject=Aanvraag%20podcast%20hoofdsponsor">Vraag aan</a>
+            <p class="desc">Hoofdsponsor van de podcast. Start 25 januari 2027, 20:00 — er is één hoofdsponsorplek.</p>
+            <a class="btn solid" href="mailto:info@destraatlacht.nl?subject=Aanvraag%20podcast%20hoofdsponsor&amp;body=Bedrijf%3A%0AWat%20we%20verkopen%20of%20doen%3A%0ADoel%3A%0APeriode%3A%0A">Start aanvraag</a>
           </div>
           <div class="pack">
             <h3>Partner</h3>
             <div class="amount">€2.195</div>
             <div class="per">per maand, exclusief btw</div>
             <p class="desc">Maandelijks zichtbaar.</p>
-            <a class="btn solid" href="mailto:info@destraatlacht.nl?subject=Aanvraag%20podcast%20partner">Vraag aan</a>
+            <a class="btn solid" href="mailto:info@destraatlacht.nl?subject=Aanvraag%20podcast%20partner&amp;body=Bedrijf%3A%0AWat%20we%20verkopen%20of%20doen%3A%0ADoel%3A%0APeriode%3A%0A">Start aanvraag</a>
           </div>
         </div>
       </div>
@@ -1371,6 +1479,12 @@ footer .footer-links a,footer .footer-links button{color:var(--muted);background
           <li>Geen belofte van views of volgers; na afloop krijg je de <strong>cijfers</strong></li>
           <li>Betalen binnen <strong>14 dagen</strong></li>
         </ul>
+        <div class="bezwaren">
+          <div><strong>Past humor wel bij ons merk?</strong> Dat bepalen we samen vooraf. Past het niet, dan zeggen we dat eerlijk in plaats van iets te verkopen dat niet werkt.</div>
+          <div><strong>Wat levert het op?</strong> Niemand kan views eerlijk garanderen. Wat je wél krijgt: een format dat bij het publiek past en na afloop de echte cijfers.</div>
+          <div><strong>Liever geen koppeling met het platform?</strong> Coaching door Dennis Riko kan ook los van De Straat Lacht, zonder openbare betrokkenheid.</div>
+          <div><strong>Concurrent ook zichtbaar?</strong> Categorie-exclusiviteit voor 30 dagen kan als optie, zie hierboven.</div>
+        </div>
         <p class="exbtw">Alle genoemde bedragen zijn exclusief btw.</p>
       </div>
     </div>
