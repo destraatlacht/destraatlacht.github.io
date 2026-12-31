@@ -7,4 +7,10 @@
   <url><loc>https://www.destraatlacht.nl/privacy.html</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://www.destraatlacht.nl/media/mediakit-destraatlacht-2027.pdf</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://www.destraatlacht.nl/media/visiedocument-dennis-riko.pdf</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://www.destraatlacht.nl/adverteren.html</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.destraatlacht.nl/filmpjes.html</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.destraatlacht.nl/podcast.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.destraatlacht.nl/crew.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.destraatlacht.nl/tv.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.destraatlacht.nl/voorwaarden.html</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
 </urlset>

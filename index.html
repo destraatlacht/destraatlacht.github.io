@@ -491,6 +491,46 @@ footer .footer-links{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 
 footer .footer-links a,footer .footer-links button{color:var(--muted);background:none;border:0;font:inherit;text-decoration:underline;cursor:pointer;padding:10px 4px;min-height:44px}
 @media(max-width:640px){.cp-kaart{min-height:0}.cp-acties .btn{width:100%}}
 </style>
+
+<style id="feedback-31dec">
+/* Menu: 5 hoofd + Meer */
+nav.links.tab-nav{overflow:visible;flex-wrap:wrap;justify-content:flex-end}
+.meer-menu{position:relative;flex:none}
+.meer-menu summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;min-height:44px;padding:10px 16px;border:2px solid var(--line);border-radius:999px;color:var(--ink);background:var(--panel);font-size:.8rem;font-weight:700}
+.meer-menu summary::-webkit-details-marker{display:none}
+.meer-menu summary::after{content:" ▾";color:var(--yellow)}
+.meer-menu[open] summary{border-color:var(--yellow);color:var(--yellow)}
+.meer-lijst{position:absolute;right:0;top:calc(100% + 8px);z-index:60;display:grid;gap:6px;background:#111;border:1px solid rgba(245,197,24,.5);border-radius:18px;padding:10px;min-width:210px;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.meer-lijst a.tab-link{justify-content:flex-start}
+@media(max-width:760px){nav.links.tab-nav{flex-wrap:wrap;overflow:visible;justify-content:center;gap:6px;margin:0 -16px;padding:8px 12px 12px}nav.links.tab-nav a.tab-link{padding:10px 11px;font-size:.76rem}.meer-menu summary{padding:10px 11px;font-size:.76rem}.meer-lijst{right:0;left:auto}}
+/* Hero mobiel: logo kleiner, filmpje direct zichtbaar */
+.hero-clip{max-width:340px;margin:30px auto 0;border-radius:24px;overflow:hidden;border:2px solid rgba(245,197,24,.65);box-shadow:0 24px 60px rgba(0,0,0,.6);background:#000}
+.hero-clip iframe{width:100%;aspect-ratio:9/16;max-height:520px;border:0;display:block;background:#000}
+.hero-clip p{padding:12px 16px;font-weight:800;color:#fff;text-align:left}
+.hero-clip p span{color:var(--yellow)}
+@media(max-width:760px){.hero{padding-top:22px}.hero .logo{width:min(170px,46vw)}.hero h1{font-size:2rem;margin-top:14px}.hero .tagline{font-size:1.02rem}.hero-ctas{margin-top:18px}.hero-clip{max-width:300px;margin-top:22px}.hero-clip iframe{max-height:440px}}
+/* Play-knop niet over titel/woord: extern rechtsonder, kleiner */
+.clip-thumb{background:radial-gradient(420px 240px at 50% -10%,rgba(255,140,0,.32),transparent 70%),linear-gradient(160deg,#1c1a14,#0d0d0b)}
+.clip-play{width:58px;height:58px}
+.clip-play.extern{left:auto;right:14px;top:auto;bottom:14px;transform:none;width:48px;height:48px}
+.clip-card:hover .clip-play.extern{transform:scale(1.08)}
+.clip-thumb .tile{padding-bottom:64px}
+/* Adverteren */
+.adv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:26px 0}
+.adv-kaart{background:var(--panel);border:1px solid rgba(245,197,24,.4);border-radius:18px;padding:22px}
+.adv-kaart b{color:var(--yellow);display:block;font-size:1.5rem;line-height:1.1;margin-bottom:6px}
+.adv-kaart span{color:var(--muted);line-height:1.55}
+.adv-form{display:grid;gap:14px;background:linear-gradient(160deg,#171410,#0b0b0b);border:2px solid rgba(245,197,24,.65);border-radius:24px;padding:28px;margin:30px 0}
+.adv-form h3{color:#fff;font-size:clamp(1.5rem,4vw,2.1rem);margin:0}
+.adv-form p{color:#e8ddc2;margin:0;line-height:1.6}
+.adv-rij{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.adv-rij{grid-template-columns:1fr}.adv-form{padding:22px 18px}.adv-form .btn{width:100%}}
+.adv-form label{font-weight:800;display:grid;gap:7px;color:#f5e9c8}
+.adv-form input,.adv-form select,.adv-form textarea{background:#0b0b0b;border:1px solid rgba(245,197,24,.45);border-radius:14px;color:#fff;padding:14px 16px;font:inherit;width:100%}
+.adv-form textarea{min-height:100px;resize:vertical}
+.resultaat-kaart p{color:var(--muted);line-height:1.6;margin-top:6px}
+.resultaat-kaart .merk{color:var(--yellow);font-weight:900;text-transform:uppercase;letter-spacing:.12em;font-size:.75rem}
+</style>
 </head>
 <body>
 <div id="progress" aria-hidden="true"></div>
@@ -501,14 +541,19 @@ footer .footer-links a,footer .footer-links button{color:var(--muted);background
     <nav class="links tab-nav" aria-label="Hoofdmenu">
       <a class="tab-link" data-tab="filmpjes" href="#filmpjes">Filmpjes</a>
       <a class="tab-link" data-tab="podcast" href="#podcast">Podcast</a>
-      <a class="tab-link" data-tab="tv" href="#tv">TV</a>
-      <a class="tab-link" data-tab="jukebox" href="#jukebox">Jukebox</a>
       <a class="tab-link" data-tab="crew" href="#crew">Crew</a>
-      <a class="tab-link" data-tab="collab" href="#collab">Collab</a>
-      <a class="tab-link" data-tab="samenwerkingen" href="#samenwerkingen">Samenwerkingen</a>
       <a class="tab-link shop-link" href="bol.html" data-track="click_bol_pagina" data-track-plek="menu">Shop</a>
-      <a class="tab-link" data-tab="visie-missie" href="#visie-missie">Visie &amp; Missie</a>
-      <a class="tab-link" data-tab="tarieven" href="#tarieven">Tarieven</a>
+      <a class="tab-link" data-tab="tarieven" href="#adverteren">Adverteren</a>
+      <details class="meer-menu">
+        <summary aria-label="Meer onderdelen">Meer</summary>
+        <div class="meer-lijst">
+          <a class="tab-link" data-tab="tv" href="#tv">TV</a>
+          <a class="tab-link" data-tab="jukebox" href="#jukebox">Jukebox</a>
+          <a class="tab-link" data-tab="collab" href="#collab">Collab</a>
+          <a class="tab-link" data-tab="samenwerkingen" href="#samenwerkingen">Samenwerkingen</a>
+          <a class="tab-link" data-tab="visie-missie" href="#visie-missie">Visie &amp; Missie</a>
+        </div>
+      </details>
     </nav>
   </div>
 </header>
@@ -524,7 +569,8 @@ footer .footer-links a,footer .footer-links button{color:var(--muted);background
         <a class="btn solid" href="#tv">Kijk De Straat Lacht TV</a>
         <a class="btn ghost" href="#crew">Word Crew</a>
       </div>
-      <p class="hero-bedrijven"><a href="#samenwerkingen">Voor bedrijven: bekijk samenwerkingen &amp; aanbevelingen &rarr;</a></p>
+      <p class="hero-bedrijven"><a href="#adverteren">Voor bedrijven: adverteren, bereik en tarieven &rarr;</a></p>
+      <div class="hero-clip"><iframe src="https://player.mediadelivery.net/embed/858102/6b290855-5420-464e-ac28-48b5c75c53d9?autoplay=false&amp;loop=false&amp;muted=true&amp;preload=true&amp;responsive=true" loading="lazy" allow="accelerometer;gyroscope;autoplay;encrypted-media;picture-in-picture;fullscreen" allowfullscreen title="Cabrio in de wasstraat, dak open"></iframe><p><span>▶ Nu kijken:</span> Cabrio in de wasstraat, dak open</p></div>
     </div>
     <div class="marquee" aria-hidden="true">
       <div class="marquee-track" id="marqueeTrack">
@@ -541,7 +587,6 @@ footer .footer-links a,footer .footer-links button{color:var(--muted);background
         </div>
         <p class="stats-datum">Cijfers: december 2026 · publiek vooral 25-44 · Instagram en Facebook apart geteld, geen unieke personen opgeteld</p>
         <a class="sales-proof" href="#samenwerkingen"><strong>Aanbevolen in eigen woorden door</strong> <span class="namen">Christopher Blok · Bennie Wies · Witte Tjabo · Bibi van Bilthoven</span> — lees en bekijk de onderschrijvingen &rarr;</a>
-        <a class="ad-blok" data-ad-placeholder="eigen-sponsor" data-adsense-ready="home" href="#tarieven" aria-label="Bekijk de tarieven om sponsor te worden"><span class="ad-tekst"><span class="ad-tag">Advertentieruimte</span><span class="ad-titel">Jouw merk hier</span><span class="ad-cijfers">27,79 mln views · 48.000+ volgers · 25-44</span></span><span class="ad-knop">Word sponsor</span></a>
       </div>
     </div>
   </div>
@@ -590,7 +635,7 @@ footer .footer-links a,footer .footer-links button{color:var(--muted);background
         <div>
           <p class="kicker">Het videoplatform</p>
           <h2 class="title">Kijk de<br><span class="grad">filmpjes</span></h2>
-          <p class="lead">Alle <strong>28 filmpjes van 2026 met meer dan een miljoen views</strong> op Instagram, gesorteerd op views — plus de Facebook-topper en de crew. Tik op een filmpje en bekijk de hardlopers op Instagram. De crewfilmpjes spelen hier op de site.</p>
+          <p class="lead">Eerst de <strong>toppers: 28 filmpjes van 2026 met meer dan een miljoen views</strong> op Instagram, gesorteerd op views. Daarna de filmpjes die hier direct spelen. Hardlopers zonder eigen bestand openen op Instagram.</p>
         </div>
         <a class="btn ghost" href="#inzenden">Stuur je filmpje in</a>
       </div>
@@ -827,7 +872,6 @@ footer .footer-links a,footer .footer-links button{color:var(--muted);background
           <div id="pc-lijst"></div>
         </div>
       </div>
-      <a class="ad-blok" data-ad-placeholder="eigen-sponsor" data-adsense-ready="podcast" href="#tarieven" aria-label="Bekijk de tarieven om sponsor te worden"><span class="ad-tekst"><span class="ad-tag">Advertentieruimte</span><span class="ad-titel">Jouw merk hier</span><span class="ad-cijfers">27,79 mln views · 48.000+ volgers · 25-44</span></span><span class="ad-knop">Word sponsor</span></a>
       <script>
       (function(){
         /* ===== AANPASBAAR: afteldatum van de podcast =====
@@ -889,7 +933,7 @@ footer .footer-links a,footer .footer-links button{color:var(--muted);background
   </section>
 
   <!-- NIEUWS -->
-  <section id="nieuws">
+  <section id="nieuws" hidden aria-hidden="true">
     <div class="wrap">
       <div class="reveal">
         <p class="kicker">Nieuws</p>
@@ -1003,7 +1047,6 @@ footer .footer-links a,footer .footer-links button{color:var(--muted);background
           <a class="dsl-tv-knop ghost" href="#podcast">Podcast 25 januari 2027</a>
         </div>
       </div>
-      <a class="ad-blok" data-ad-placeholder="eigen-sponsor" data-adsense-ready="tv" href="#tarieven" aria-label="Bekijk de tarieven om sponsor te worden"><span class="ad-tekst"><span class="ad-tag">Advertentieruimte · TV</span><span class="ad-titel">Jouw merk hier op TV</span><span class="ad-cijfers">27,79 mln views · 48.000+ volgers · 25-44</span></span><span class="ad-knop">Word sponsor</span></a>
     </div>
     <script>
     (function(){
@@ -1016,7 +1059,7 @@ footer .footer-links a,footer .footer-links button{color:var(--muted);background
       window.DSL_BUNNY_CLIPS = [
 {slug:'cabrio-wasstraat',titel:'Cabrio in de wasstraat, dak open',categorie:'humor',beschrijving:'Cabrio rijdt de wasstraat in en het dak gaat open.',guid:'6b290855-5420-464e-ac28-48b5c75c53d9'},
 {slug:'alleen-even-naar-de-wc',titel:'Alleen even naar de wc',categorie:'straat',beschrijving:'Alleen even naar de wc, meer was het niet.',guid:'3f62c33c-fd5a-441c-9da9-44cc9fd39010'},
-{slug:'auto-op-auto-takel',titel:'Auto op auto takel',categorie:'straat',beschrijving:'Een auto op een auto op de takel.',guid:'cf76e319-e09a-4b7a-b501-b42f10b10958'},
+{slug:'auto-op-auto-takel',titel:'Auto op auto op de takelwagen',categorie:'straat',beschrijving:'Twee auto\'s, één takel. Dat past dus gewoon.',guid:'cf76e319-e09a-4b7a-b501-b42f10b10958'},
 {slug:'avontuur-auto-in-zee',titel:'Avontuur: auto in zee',categorie:'straat',beschrijving:'Avontuur met een auto in zee.',guid:'f5e02a2d-9427-4029-b981-2d254e82b70c'},
 {slug:'bij-de-buren-nog-zaterdag',titel:'Bij de buren is het nog zaterdag',categorie:'humor',beschrijving:'Bij de buren is het nog zaterdag.',guid:'d7836b0d-9a45-44c6-b059-9c37957fd2c0'},
 {slug:'boss-level-tattoo',titel:'Boss-level tattoo',categorie:'humor',beschrijving:'Boss-level tattoo in het wild.',guid:'07286ea0-8bd4-4612-9569-bbd0dc2040fd'},
@@ -1024,31 +1067,31 @@ footer .footer-links a,footer .footer-links button{color:var(--muted);background
 {slug:'fatbike-dief-part-1',titel:'Fatbike dief Part 1',categorie:'straat',beschrijving:'Fatbike dief wordt vastgehouden, deel 1.',guid:'ca447353-5f91-47a7-972b-217e2a21d671'},
 {slug:'fatbike-dief-part-2',titel:'Fatbike dief Part 2 politie',categorie:'straat',beschrijving:'Fatbike dief, deel 2 met de politie.',guid:'6c2f1b0d-35f4-471f-9dd8-3e92119a2509'},
 {slug:'fatbike-dief-vastgehouden',titel:'Fatbike dief vastgehouden',categorie:'straat',beschrijving:'Fatbike dief wordt vastgehouden.',guid:'b11d62fd-6df1-4512-bf0c-12914873945b'},
-{slug:'festival-toilet',titel:'Festival toilet',categorie:'humor',beschrijving:'Het festivaltoilet in volle glorie.',guid:'64614d1a-84e5-4f50-a992-a97920856a75'},
+{slug:'festival-toilet',titel:'Festivaltoilet: hier wil je niet in de rij staan',categorie:'humor',beschrijving:'Het festivaltoilet in volle glorie.',guid:'64614d1a-84e5-4f50-a992-a97920856a75'},
 {slug:'free-doping-hotel',titel:'Free doping hotel',categorie:'humor',beschrijving:'Free doping in het hotel.',guid:'13cfbbed-765b-467e-8976-f732bea0d23b'},
 {slug:'he-did-not-even-take-me-to-dinner',titel:'He did not even take me to dinner',categorie:'humor',beschrijving:'He did not even take me to dinner.',guid:'7f42bc89-63d9-49a8-a4c0-c7ec8f4d80d4'},
 {slug:'ik-heb-het-recht-om-te-filmen',titel:'Ik heb het recht om te filmen',categorie:'straat',beschrijving:'Ik heb het recht om te filmen.',guid:'a91066fd-bbb6-4c75-b796-9ed318f6a490'},
 {slug:'je-kunt-niet-alles-knuffelen-karin',titel:'Je kunt niet alles knuffelen Karin',categorie:'humor',beschrijving:'Je kunt niet alles knuffelen, Karin.',guid:'9d2113e1-baae-4b13-874c-b0e2c462cc4a'},
 {slug:'maat-naar-wc-fiets',titel:'Maat naar de wc op de fiets',categorie:'humor',beschrijving:'Maat moet naar de wc en pakt de fiets.',guid:'987010d9-6cd7-4d73-9b17-b8c9a2a05d72'},
 {slug:'man-zit-vast-in-veer',titel:'Man zit vast in veer',categorie:'humor',beschrijving:'Man zit vast in een veer.',guid:'994bade3-cee3-4443-93fb-520ac61ad450'},
-{slug:'mountainbike-bos-pad',titel:'Mountainbike bos pad',categorie:'sport',beschrijving:'Mountainbike over een bospad.',guid:'b8c10efb-7ee9-42ec-93a5-a4baa8f75078'},
+{slug:'mountainbike-bos-pad',titel:'Mountainbike over het bospad',categorie:'sport',beschrijving:'Vol gas tussen de bomen door.',guid:'b8c10efb-7ee9-42ec-93a5-a4baa8f75078'},
 {slug:'opnieuw-telefoon-maquette',titel:'Opnieuw telefoon maquette',categorie:'humor',beschrijving:'Opnieuw met de telefoon en de maquette.',guid:'ab59e9e4-405c-4987-a9ab-52380e09ac65'},
 {slug:'politie-achtervolging-auto',titel:'Politie achtervolging auto',categorie:'straat',beschrijving:'Politie achtervolgt een auto.',guid:'fd24a810-ec70-4a1d-8304-9a1f037f77cc'},
 {slug:'politie-balkon-slapen-ze',titel:'Politie balkon, slapen ze?',categorie:'straat',beschrijving:'Politie bij het balkon: slapen ze?',guid:'801aed9c-0a94-4d7f-8561-8dd41c72194f'},
 {slug:'politie-dikke-beentjes',titel:'Met je lekkere dikke beentjes',categorie:'humor',beschrijving:'Met je lekkere dikke beentjes.',guid:'cef17cdc-a18a-4b20-9b3a-72cb403900f6'},
 {slug:'politie-inval-trap',titel:'Politie-inval trap',categorie:'straat',beschrijving:'Politie-inval op de trap.',guid:'dd405ca7-7bb1-4747-9ef4-74dc87fe1c58'},
-{slug:'politieauto-nacht-straat',titel:'Politieauto nacht straat',categorie:'straat',beschrijving:'Politieauto in de straat bij nacht.',guid:'7eca206f-aba7-4017-b66e-2cafe7a0d2b6'},
+{slug:'politieauto-nacht-straat',titel:'Politieauto in de straat, midden in de nacht',categorie:'straat',beschrijving:'Blauw licht in een stille straat.',guid:'7eca206f-aba7-4017-b66e-2cafe7a0d2b6'},
 {slug:'snelweg-bocht-ongelukken',titel:'Snelweg bocht ongelukken',categorie:'straat',beschrijving:'Ongelukken in de snelwegbocht.',guid:'2a662581-19aa-482f-848b-0b51457e2b09'},
 {slug:'snelweg-vlucht',titel:'Snelweg vlucht',categorie:'straat',beschrijving:'Vlucht over de snelweg.',guid:'b051988d-eaaa-4a3c-a74b-62e1348c72a8'},
 {slug:'spaanse-douanehond',titel:'Spaanse douanehond ruikt iets lekkers',categorie:'humor',beschrijving:'Spaanse douanehond ruikt iets lekkers.',guid:'bf69769a-f8ca-4830-ad56-96fbac77c0d6'},
-{slug:'sparretje-gezet',titel:'Sparretje gezet',categorie:'sport',beschrijving:'Sparretje gezet.',guid:'59e356f4-fa8a-4d0f-99e8-914093cc2dfd'},
-{slug:'station-nacht',titel:'Station nacht',categorie:'straat',beschrijving:'Op het station in de nacht.',guid:'ac7348f9-8557-445b-a8dd-3d796e491734'},
-{slug:'straatcamera-wijk',titel:'Straatcamera wijk',categorie:'straat',beschrijving:'Straatcamera in de wijk.',guid:'6d120d70-30fd-4d72-99c0-30171e3b0b29'},
-{slug:'tankstation-kassa',titel:'Tankstation kassa',categorie:'straat',beschrijving:'Bij de kassa van het tankstation.',guid:'01448b16-81c5-4ce8-adb6-1050da14ad25'},
+{slug:'sparretje-gezet',titel:'Sparretje gezet',categorie:'sport',beschrijving:'Even sparren, geen genade.',guid:'59e356f4-fa8a-4d0f-99e8-914093cc2dfd'},
+{slug:'station-nacht',titel:'Nacht op het station: dit gebeurt er als niemand kijkt',categorie:'straat',beschrijving:'Rustig perron, rare nacht. Kijk zelf wat er gebeurt.',guid:'ac7348f9-8557-445b-a8dd-3d796e491734'},
+{slug:'straatcamera-wijk',titel:'Straatcamera filmt de wijk',categorie:'straat',beschrijving:'Alles vastgelegd, niks gemist.',guid:'6d120d70-30fd-4d72-99c0-30171e3b0b29'},
+{slug:'tankstation-kassa',titel:'Bij de kassa van het tankstation',categorie:'straat',beschrijving:'Afrekenen was nog nooit zo spannend.',guid:'01448b16-81c5-4ce8-adb6-1050da14ad25'},
 {slug:'tattoo-ideas-vliegtuig',titel:'Tattoo ideas in vliegtuig',categorie:'humor',beschrijving:'Tattoo ideas in het vliegtuig.',guid:'e1f8a68f-8596-4b3e-8391-480d8460d54b'},
-{slug:'verstoppertje-zwembad',titel:'Verstoppertje zwembad',categorie:'humor',beschrijving:'Verstoppertje bij het zwembad.',guid:'b6305aba-7886-4eac-85f9-9d63af997096'},
+{slug:'verstoppertje-zwembad',titel:'Verstoppertje bij het zwembad',categorie:'humor',beschrijving:'Wie zoekt, die vindt. Uiteindelijk.',guid:'b6305aba-7886-4eac-85f9-9d63af997096'},
 {slug:'vrouw-met-hond-schrikt',titel:'Vrouw met hond schrikt',categorie:'humor',beschrijving:'Vrouw met hond schrikt zich rot.',guid:'2571161a-a2b1-4137-b26b-04ca773277e2'},
-{slug:'wejow-wejow-nacht',titel:'Wejow wejow nacht',categorie:'straat',beschrijving:'Wejow wejow in de nacht.',guid:'ba3ef4bf-338c-496b-97e6-1918eb85d161'},
+{slug:'wejow-wejow-nacht',titel:'Wejow wejow in de nacht',categorie:'straat',beschrijving:'De straat slaapt nooit.',guid:'ba3ef4bf-338c-496b-97e6-1918eb85d161'},
 {slug:'wisent-bordjes-lezen',titel:'Wisent bordjes lezen',categorie:'humor',beschrijving:'Wisent, bordjes lezen.',guid:'7d4f0b8e-d581-4f7e-b431-18b0ab01ed3f'},
 {slug:'zoek-het-verkeersbord',titel:'Zoek het verkeersbord ME',categorie:'straat',beschrijving:'Zoek het verkeersbord.',guid:'ce5befa6-b710-4a37-b682-b2e72fdf7867'},
 {slug:'zwembad-tafereel',titel:'Zwembad tafereel',categorie:'humor',beschrijving:'Ongelofelijk tafereel op de rand van het zwembad.',guid:'f3b4a023-ad4f-4770-9ee2-1fcc6749d28b'}
@@ -1107,7 +1150,18 @@ footer .footer-links a,footer .footer-links button{color:var(--muted);background
         statusEl.textContent = x.status;
         if (x.kind === 'bunny') {
           playing = !!(autoplay && zichtbaar());
-          stage.innerHTML = '<iframe title="' + x.title.replace(/"/g,'') + '" src="' + bunnySrc(x.guid, playing) + '" loading="lazy" allow="accelerometer;gyroscope;autoplay;encrypted-media;picture-in-picture" allowfullscreen></iframe>';
+          if (playing) {
+            stage.innerHTML = '<iframe title="' + x.title.replace(/"/g,'') + '" src="' + bunnySrc(x.guid, true) + '" loading="eager" allow="accelerometer;gyroscope;autoplay;encrypted-media;picture-in-picture" allowfullscreen></iframe>';
+          } else {
+            /* Poster + grote play-knop: nooit een zwart scherm, ook als
+               autoplay wordt geblokkeerd. Tik = spelen met geluid. */
+            stage.innerHTML = '<button type="button" class="dsl-tv-poster" aria-label="Speel af: ' + x.title.replace(/"/g,'') + '" style="position:relative;width:100%;height:100%;border:0;padding:0;cursor:pointer;background:#000;display:block">' +
+              '<img src="https://vz-f3b1e7a1-0a2.b-cdn.net/' + x.guid + '/thumbnail.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block;opacity:.92">' +
+              '<span style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:84px;height:84px;border-radius:50%;background:#f5c518;display:flex;align-items:center;justify-content:center;box-shadow:0 16px 40px rgba(0,0,0,.55)"><span style="border-left:26px solid #141005;border-top:16px solid transparent;border-bottom:16px solid transparent;margin-left:7px"></span></span>' +
+              '<span style="position:absolute;left:0;right:0;bottom:0;padding:34px 18px 16px;background:linear-gradient(transparent,rgba(0,0,0,.85));color:#fff;font-weight:900;font-size:clamp(17px,3.4vw,24px);text-align:left">' + x.title + '</span></button>';
+            var posterKnop = stage.querySelector('.dsl-tv-poster');
+            if (posterKnop) posterKnop.addEventListener('click', function(){ load(i, true); });
+          }
         } else {
           playing = false;
           stage.innerHTML = '<div class="dsl-tv-placeholder"><div><div class="groot" aria-hidden="true">' + x.icon + '</div><h3>' + x.head + '</h3>' +
@@ -1115,14 +1169,14 @@ footer .footer-links a,footer .footer-links button{color:var(--muted);background
             '<a class="dsl-tv-knop" href="' + x.href + '"' + (x.extern ? ' target="_blank" rel="noopener"' : '') + '>' + x.cta + '</a></div></div>';
         }
         var playBtn = document.getElementById('dsl-tv-play');
-        playBtn.disabled = x.kind !== 'bunny';
+        playBtn.disabled = false;
         playBtn.textContent = playing ? '⏸ Pauze' : '▶ Play';
         renderList();
       }
       document.getElementById('dsl-tv-next').addEventListener('click', function(){ load(i+1, true); });
       document.getElementById('dsl-tv-prev').addEventListener('click', function(){ load(i-1, true); });
       document.getElementById('dsl-tv-play').addEventListener('click', function(){
-        if (items[i].kind !== 'bunny') { statusEl.textContent = items[i].status; return; }
+        if (items[i].kind !== 'bunny') { var link = stage.querySelector('a'); if (link) link.click(); return; }
         load(i, !playing);
       });
       document.querySelectorAll('.dsl-tv-ch').forEach(function(btn){
@@ -1175,15 +1229,14 @@ footer .footer-links a,footer .footer-links button{color:var(--muted);background
           <p style="margin-top:18px"><a class="btn" data-track="click_hoodie" data-track-plek="collab" href="https://fakesniff.com/products/fakesniff-x-de-straat-lacht-hoodie?utm_source=destraatlacht&utm_medium=website&utm_campaign=collab001&utm_content=collab-bestelknop" target="_blank" rel="noopener">Bestel de hoodie</a></p>
         </article>
       </div>
-      <a class="ad-blok" data-ad-placeholder="eigen-sponsor" data-adsense-ready="collab" href="#tarieven" aria-label="Bekijk de tarieven om sponsor te worden"><span class="ad-tekst"><span class="ad-tag">Advertentieruimte</span><span class="ad-titel">Jouw merk hier</span><span class="ad-cijfers">27,79 mln views · 48.000+ volgers · 25-44</span></span><span class="ad-knop">Word sponsor</span></a>
       <!-- AFFILIATE VOORBEREIDING: geen productlinks tot account/campagne is goedgekeurd.
            Toekomstige affiliate-links altijd: rel="sponsored nofollow noopener" target="_blank"
            en zichtbaar label Advertentie bij het product. -->
       <div class="crew-picks" id="crew-picks" aria-label="Crew picks">
         <p class="cp-kicker">Advertentie</p>
         <h3>Crew picks</h3>
-        <p class="cp-melding"><strong>Advertentie:</strong> staan hier productlinks, dan kan De Straat Lacht commissie krijgen als je via zo'n link koopt. Jij betaalt niets extra.</p>
-        <div class="cp-grid">
+        <p class="cp-melding">In de <a href="bol.html">Shop</a> stem je mee op wat we als eerste maken. Nog geen bestelling, alleen jouw stem.</p>
+        <div class="cp-grid" hidden aria-hidden="true">
           <article class="cp-kaart" data-affiliate-slot="streetwear-sneakers">
             <span class="cp-tag">Advertentie</span>
             <h4>Streetwear &amp; sneakers</h4>
@@ -1271,6 +1324,7 @@ footer .footer-links a,footer .footer-links button{color:var(--muted);background
     <div class="wrap">
       <p class="sw-kicker">Gastenboek</p>
       <h2>Samenwerkingen<br><span>&amp; onderschrijvingen</span></h2>
+      <p class="sw-lead">Eerlijk erbij: Raquelle, Flovoices en Bibi zijn crew en familie. Christopher, Bennie, Ries en Witte Tjabo werkten met Dennis samen. Iedereen in eigen woorden, niks verzonnen.</p>
 
       <div class="sw-lijst">
         <figure class="sw-quote">
@@ -1360,13 +1414,12 @@ footer .footer-links a,footer .footer-links button{color:var(--muted);background
 
       <div class="sales-cta">
         <h3>Wil je dit ook voor jouw merk?</h3>
-        <p>Vertel kort wat je merk nodig heeft. Je krijgt eerlijk antwoord: wat kan, wat het kost en wat het oplevert. Liever eerst kijken? De tarieven staan op de laatste tab, zonder kleine lettertjes vooraf.</p>
+        <p>Vertel kort wat je merk nodig heeft. Je krijgt eerlijk antwoord: wat kan, wat het kost en wat het oplevert. Liever eerst kijken? Bereik, voorbeelden en tarieven staan op de Adverteren-pagina, zonder kleine lettertjes vooraf.</p>
         <div class="acties">
           <a class="btn solid" href="mailto:info@destraatlacht.nl?subject=Samenwerking%20met%20De%20Straat%20Lacht&amp;body=Bedrijf%3A%0AWat%20we%20verkopen%20of%20doen%3A%0ADoel%20(bereik%2C%20verkoop%2C%20volgers%2C%20anders)%3A%0APeriode%3A%0A">Start aanvraag</a>
-          <a class="btn ghost" href="#tarieven">Bekijk tarieven</a>
+          <a class="btn ghost" href="#adverteren">Bekijk adverteren en tarieven</a>
         </div>
       </div>
-      <a class="ad-blok" data-ad-placeholder="eigen-sponsor" data-adsense-ready="samenwerkingen" href="#tarieven" aria-label="Bekijk de tarieven om sponsor te worden"><span class="ad-tekst"><span class="ad-tag">Advertentieruimte</span><span class="ad-titel">Jouw merk hier</span><span class="ad-cijfers">27,79 mln views · 48.000+ volgers · 25-44</span></span><span class="ad-knop">Word sponsor</span></a>
     </div>
   </section>
 
@@ -1393,8 +1446,56 @@ footer .footer-links a,footer .footer-links button{color:var(--muted);background
   <section class="tarieven" id="tarieven">
     <div class="wrap">
       <div class="reveal">
-        <p class="kicker">Tarieven</p>
-        <h2 class="title">Duidelijke prijzen,<br><span class="grad">geen gedoe</span></h2>
+        <p class="kicker">Adverteren</p>
+        <h2 class="title">Adverteren bij<br><span class="grad">De Straat Lacht</span></h2>
+        <p class="lead">Bereik dat je niet koopt met een folder. <strong>27,79 miljoen views in 28 dagen</strong> op Instagram en Facebook (apart geteld, december 2026), 48.000+ volgers op Instagram, 12.700+ op Facebook. Publiek vooral <strong>25-44 jaar</strong>: mensen die lachen, delen en kopen.</p>
+        <div class="adv-grid" aria-label="Bereik en doelgroep">
+          <div class="adv-kaart"><b>27,79 mln</b><span>views in 28 dagen, Instagram + Facebook apart geteld</span></div>
+          <div class="adv-kaart"><b>25-44</b><span>leeftijd van het grootste deel van het publiek</span></div>
+          <div class="adv-kaart"><b>8,4 mln</b><span>views op de grootste hardloper van 2026 alleen</span></div>
+          <div class="adv-kaart"><b>28</b><span>filmpjes boven 1 miljoen views in 2026</span></div>
+        </div>
+        <h3 style="color:#fff;font-size:clamp(1.5rem,4vw,2.1rem);margin:8px 0 4px">Echte samenwerkingen</h3>
+        <p class="lead" style="margin-top:6px">Geen verzonnen kliks. Dit is wat er echt staat en draait; verkoopcijfers van partners delen we alleen als zij dat zelf doen.</p>
+        <div class="adv-grid" aria-label="Voorbeelden van samenwerkingen">
+          <div class="adv-kaart resultaat-kaart"><span class="merk">fakesniff</span><b style="font-size:1.15rem;color:#fff">Collab-hoodie</b><p>Eigen hoodie met fakesniff, live te bestellen voor €65 (XS t/m 2XL), met eigen Collab-pagina en video op deze site.</p></div>
+          <div class="adv-kaart resultaat-kaart"><span class="merk">Flovoices × fakesniff</span><b style="font-size:1.15rem;color:#fff">CERTIFIED KROKETJE T-shirt</b><p>Deal tussen creator en merk, geregeld via De Straat Lacht. Het shirt sloeg aan bij het publiek.</p></div>
+          <div class="adv-kaart resultaat-kaart"><span class="merk">Bad Slippers</span><b style="font-size:1.15rem;color:#fff">Filmpromotie</b><p>Bennie Wies en Ruben van der Meer vroegen Dennis om de film te promoten, inclusief première in Amsterdam.</p></div>
+          <div class="adv-kaart resultaat-kaart"><span class="merk">Seaneman × Ries</span><b style="font-size:1.15rem;color:#fff">Van challenge naar nummer</b><p>Dennis koppelde artiesten aan elkaar; Ries won de challenge en bracht daarna een nummer uit met Seaneman.</p></div>
+        </div>
+        <form class="adv-form" id="adv-form" aria-label="Aanvraag adverteren">
+          <h3>Start je aanvraag</h3>
+          <p>Vul dit in, dan staat je mail klaar om te versturen. Je krijgt <strong>binnen 2 werkdagen</strong> eerlijk antwoord: wat kan, wat het kost en wat het oplevert. Liever eerst lezen? <a href="media/mediakit-destraatlacht-2027.pdf" download>Mediakit (PDF)</a> — de tarieven op deze pagina zijn altijd leidend. Of bekijk de <a href="#samenwerkingen">aanbevelingen</a>.</p>
+          <div class="adv-rij">
+            <label>Merk / bedrijf<input type="text" id="adv-merk" required autocomplete="organization" placeholder="Naam van je merk"></label>
+            <label>Je naam<input type="text" id="adv-naam" required autocomplete="name" placeholder="Voor- en achternaam"></label>
+          </div>
+          <div class="adv-rij">
+            <label>Doel<select id="adv-doel"><option>Bereik en naamsbekendheid</option><option>Verkoop</option><option>Volgers en community</option><option>Podcast-sponsoring</option><option>Coaching door Dennis Riko</option><option>Anders / weet ik nog niet</option></select></label>
+            <label>Budget<select id="adv-budget"><option>Nog geen idee, adviseer mij</option><option>Tot €500</option><option>€500 - €1.500</option><option>€1.500 - €3.500</option><option>€3.500+</option><option>Maandelijks / doorlopend</option></select></label>
+          </div>
+          <div class="adv-rij">
+            <label>Gewenste datum / periode<input type="text" id="adv-datum" placeholder="Bijv. februari 2027"></label>
+            <label>Wat verkoop of doe je?<input type="text" id="adv-wat" placeholder="Kort: product of dienst"></label>
+          </div>
+          <label>Bericht<textarea id="adv-bericht" placeholder="Vertel kort wat je zoekt."></textarea></label>
+          <button class="btn solid" type="submit">Verstuur aanvraag</button>
+          <p id="adv-melding" role="status" style="min-height:1.4em;color:#f5c518"></p>
+        </form>
+        <script>
+        (function(){
+          var f=document.getElementById('adv-form'); if(!f) return;
+          f.addEventListener('submit',function(ev){
+            ev.preventDefault();
+            function v(id){return document.getElementById(id).value.trim();}
+            var onderwerp='Aanvraag adverteren: '+(v('adv-merk')||'merk');
+            var body='Merk / bedrijf: '+v('adv-merk')+'\nNaam: '+v('adv-naam')+'\nDoel: '+v('adv-doel')+'\nBudget: '+v('adv-budget')+'\nGewenste datum / periode: '+v('adv-datum')+'\nWat we verkopen of doen: '+v('adv-wat')+'\n\n'+v('adv-bericht');
+            document.getElementById('adv-melding').textContent='Je mailprogramma opent met de aanvraag klaar. Verstuur hem en je hoort binnen 2 werkdagen van ons.';
+            window.location.href='mailto:info@destraatlacht.nl?subject='+encodeURIComponent(onderwerp)+'&body='+encodeURIComponent(body);
+          });
+        })();
+        </script>
+        <h3 style="color:#fff;font-size:clamp(1.5rem,4vw,2.1rem);margin:34px 0 4px">Duidelijke prijzen, geen gedoe</h3>
         <div class="stappen" aria-label="Zo werkt aanvragen">
         <div class="stap"><b>Stap 1</b><span>Kies hieronder en klik op Start aanvraag. De mail staat al klaar, je vult alleen je bedrijf en doel in.</span></div>
         <div class="stap"><b>Stap 2</b><span>We spreken af wat we maken en wanneer het live gaat. Eén correctieronde is altijd inbegrepen.</span></div>
@@ -1516,11 +1617,20 @@ footer .footer-links a,footer .footer-links button{color:var(--muted);background
   <p><span class="crown" aria-hidden="true">♛</span> De Straat Lacht · KvK 42163825 · <a href="mailto:info@destraatlacht.nl">info@destraatlacht.nl</a></p>
   <p>Humor, actualiteit en social media. Op mijn manier.</p>
   <nav class="footer-links" aria-label="Informatie">
-    <a href="bol.html">Crew picks</a>
+    <a href="#filmpjes">Filmpjes</a>
+    <a href="#podcast">Podcast</a>
+    <a href="#tv">TV</a>
+    <a href="#jukebox">Jukebox</a>
+    <a href="#crew">Crew</a>
+    <a href="#collab">Collab</a>
+    <a href="#samenwerkingen">Samenwerkingen</a>
+    <a href="bol.html">Shop</a>
+    <a href="#visie-missie">Visie &amp; Missie</a>
+    <a href="adverteren.html">Adverteren</a>
     <a href="over-ons.html">Over ons</a>
     <a href="contact.html">Contact</a>
+    <a href="voorwaarden.html">Voorwaarden</a>
     <a href="privacy.html">Privacy &amp; cookies</a>
-    <a href="#tarieven">Tarieven</a>
     <button type="button" id="cookie-instellingen">Cookie-instellingen</button>
     <button type="button" id="app-knop" hidden>Zet app op beginscherm</button>
   </nav>
@@ -2066,16 +2176,31 @@ footer .footer-links a,footer .footer-links button{color:var(--muted);background
       bron: { type: 'link', url: '#podcast', label: 'Over de podcast', extern: false }
     }
   ];
-  /* Bunny-telefoonoriginelen (zelfde lijst als TV kanaal 01) vooraan in Filmpjes */
-  (window.DSL_BUNNY_CLIPS || []).filter(function(c){return c && c.guid;}).slice().reverse().forEach(function(c){
+  /* Toppers eerst (gesorteerd op views), daarna Bunny-clips die hier direct
+     spelen, met echte Bunny-poster. Boss-level tattoo en Zwembad tafereel
+     staan al als hardloper in de lijst: die krijgen het Bunny-bestand erbij
+     in plaats van een tweede kaart. */
+  var BUNNY_CDN = 'https://vz-f3b1e7a1-0a2.b-cdn.net/';
+  var HARDLOPER_BUNNY = { 'boss-level-tattoo': 'boss-level-tattoo-in-het-wild-engels',
+                          'zwembad-tafereel': 'ongelofelijk-tafereel-op-de-rand-van-het' };
+  var bunnyNieuw = [];
+  (window.DSL_BUNNY_CLIPS || []).filter(function(c){return c && c.guid;}).forEach(function(c){
+    var poster = BUNNY_CDN + c.guid + '/thumbnail.jpg';
+    var doelSlug = HARDLOPER_BUNNY[c.slug];
+    var doel = doelSlug && VIDEOS.filter(function(v){return v.slug === doelSlug;})[0];
+    if (doel) { doel.bron = { type: 'bunny', guid: c.guid }; doel.thumb = poster; doel.thumbAlt = doel.titel; return; }
     if (VIDEOS.some(function(v){return v.slug === c.slug;})) return;
-    VIDEOS.unshift({
+    bunnyNieuw.push({
       slug: c.slug, titel: c.titel, categorie: c.categorie || 'humor', datum: null,
       views: null, tileWord: c.tileWord || c.titel, tileSub: 'Nu te kijken',
+      thumb: poster, thumbAlt: c.titel,
       beschrijving: c.beschrijving || c.titel,
       bron: { type: 'bunny', guid: c.guid }
     });
   });
+  var laatsteHardloper = 0;
+  VIDEOS.forEach(function(v, i){ if (v.rang) laatsteHardloper = i + 1; });
+  VIDEOS.splice.apply(VIDEOS, [laatsteHardloper, 0].concat(bunnyNieuw));
   /* dubbele media staan één keer in de pagina; vul de lijst vanuit de kaarten */
   (function(){
     var byLabel={};
@@ -2111,7 +2236,7 @@ footer .footer-links a,footer .footer-links button{color:var(--muted);background
   /* raster opbouwen uit de videolijst */
   var clipGrid = document.getElementById('clipGrid');
   var clipEmpty = document.getElementById('clipEmpty');
-  var AD_BLOK_FILMPJES = '<a class="ad-blok ad-in-grid" data-ad-placeholder="eigen-sponsor" data-adsense-ready="filmpjes" href="#tarieven" aria-label="Bekijk de tarieven om sponsor te worden"><span class="ad-tekst"><span class="ad-tag">Advertentieruimte</span><span class="ad-titel">Jouw merk hier</span><span class="ad-cijfers">27,79 mln views · 48.000+ volgers · 25-44</span></span><span class="ad-knop">Word sponsor</span></a>';
+  var AD_BLOK_FILMPJES = '';
   if (clipGrid) {
     clipGrid.innerHTML = VIDEOS.map(function(video, idx){
       return '<a class="clip-card" href="#/video/' + video.slug + '" data-categorie="' + video.categorie + '">' +
@@ -2320,7 +2445,6 @@ footer .footer-links a,footer .footer-links button{color:var(--muted);background
 <p id="jb-stem-melding" style="font-size:15px;margin-top:12px;color:#f5c518;min-height:20px"></p>
 </div>
 </div>
-<a class="ad-blok" data-ad-placeholder="eigen-sponsor" data-adsense-ready="jukebox" href="#tarieven" aria-label="Bekijk de tarieven om sponsor te worden"><span class="ad-tekst"><span class="ad-tag">Advertentieruimte</span><span class="ad-titel">Jouw merk hier</span><span class="ad-cijfers">27,79 mln views · 48.000+ volgers · 25-44</span></span><span class="ad-knop">Word sponsor</span></a>
 <h3 style="font-size:24px;font-weight:900;margin:34px 0 8px">Stuur je track in</h3>
 
 <form id="jukebox-form" style="display:flex;flex-direction:column;gap:10px;margin-top:16px;text-align:left">
@@ -2412,6 +2536,17 @@ var JUKEBOX_TRACKS = [];
     })
     .catch(function(){ melding.textContent='Dat ging niet goed, probeer het nog een keer.'; });
   }
+  if (!JUKEBOX_TRACKS.length) {
+    if (player && player.parentNode) player.parentNode.style.display = 'none';
+    var hitBox = document.getElementById('jukebox-hitlist');
+    if (hitBox && hitBox.parentNode) hitBox.parentNode.style.display = 'none';
+    var leeg = document.createElement('p');
+    leeg.style.cssText = 'color:#ddd;line-height:1.6;margin:18px 0 0';
+    leeg.textContent = 'De eerste tracks worden nu verzameld. Stuur jouw track in, dan draait hij hier en kan heel Nederland stemmen.';
+    var jbBlok = document.getElementById('jukebox-blok');
+    var jbKop = jbBlok && jbBlok.querySelector('h3');
+    if (jbKop && jbKop.parentNode) jbKop.parentNode.insertBefore(leeg, jbKop);
+  }
   render();
   fetch(API+'/votes').then(function(r){ return r.json(); }).then(function(d){
     if(d && d.ok && d.votes){ stemmen=d.votes; render(); }
@@ -2437,7 +2572,6 @@ var JUKEBOX_TRACKS = [];
 <p id="crew-melding" style="font-size:15px;margin-top:14px;color:#f5c518;min-height:20px"></p>
 <p style="font-size:12px;color:#888;margin-top:6px">Je ontvangt een bevestiging. Uitschrijven kan altijd. Je adres wordt nooit verkocht of gedeeld.</p>
 </div>
-<a class="ad-blok" data-ad-placeholder="eigen-sponsor" data-adsense-ready="crew" href="#tarieven" aria-label="Bekijk de tarieven om sponsor te worden"><span class="ad-tekst"><span class="ad-tag">Advertentieruimte</span><span class="ad-titel">Jouw merk hier</span><span class="ad-cijfers">27,79 mln views · 48.000+ volgers · 25-44</span></span><span class="ad-knop">Word sponsor</span></a>
 </div>
 <script>
 document.getElementById('crew-form').addEventListener('submit',async function(e){e.preventDefault();var m=document.getElementById('crew-melding');var email=document.getElementById('crew-email').value.trim();var name=document.getElementById('crew-naam').value.trim();m.textContent='Bezig...';try{var r=await fetch('https://destraatlacht-crew.holy-leaf-a1b9.workers.dev/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:email,name:name})});var d=await r.json();if(d.ok){m.textContent='Top, je bent aangemeld voor de Crew. Welkom bij de familie!';document.getElementById('crew-form').reset();}else{m.textContent='Dat ging niet goed, controleer je e-mailadres.';}}catch(err){m.textContent='Dat ging niet goed, probeer het nog een keer.';}});
@@ -2879,7 +3013,7 @@ document.getElementById('crew-form').addEventListener('submit',async function(e)
 <script id="tab-navigatie">
 (function(){
   var GROEPEN = {
-    home: ['.hero', '.stats', '#verhaal', '#doen', '#nieuws', '#contact'],
+    home: ['.hero', '.stats', '#verhaal', '#doen', '#contact'],
     filmpjes: ['#videos', '#inzenden'],
     tv: ['#tv-blok'],
     jukebox: ['#jukebox-blok'],
@@ -2899,6 +3033,7 @@ document.getElementById('crew-form').addEventListener('submit',async function(e)
     'ontwerp': ['crew', 'ontwerp-blok'], 'ontwerp-blok': ['crew', 'ontwerp-blok'],
     'influencers': ['samenwerkingen', 'crew'],
     'crew-videos': ['samenwerkingen', 'crew-videos'],
+    'adverteren': ['tarieven', null], 'tarieven': ['tarieven', null],
     'tv-blok': ['tv', null], 'crew-blok': ['crew', null], 'collab-blok': ['collab', null], 'samenwerkingen-blok': ['samenwerkingen', null], 'jukebox-blok': ['jukebox', null]
   };
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
@@ -2924,8 +3059,16 @@ document.getElementById('crew-form').addEventListener('submit',async function(e)
   });
   var links = document.querySelectorAll('nav.tab-nav a.tab-link');
   var huidigeTab = null;
+  var TITELS = { home: 'De Straat Lacht — Video\'s kijken, humor en actualiteit. Op mijn manier.',
+    filmpjes: 'Filmpjes kijken — De Straat Lacht', podcast: 'Podcast — De Straat Lacht',
+    tv: 'De Straat Lacht TV', jukebox: 'Jukebox en Hitlist 2027 — De Straat Lacht',
+    crew: 'Crew — De Straat Lacht', collab: 'Collab fakesniff hoodie — De Straat Lacht',
+    samenwerkingen: 'Samenwerkingen en aanbevelingen — De Straat Lacht',
+    'visie-missie': 'Visie en missie — De Straat Lacht',
+    tarieven: 'Adverteren en tarieven — De Straat Lacht' };
   function toon(tab, doelId, scroll){
     if (!GROEPEN[tab]) tab = 'home';
+    if (!/^#\/video\//.test(window.location.hash)) document.title = TITELS[tab] || TITELS.home;
     if (tab !== huidigeTab) {
       document.querySelectorAll('video, audio').forEach(function(m){
         try { m.pause(); } catch(e) {}
@@ -3107,8 +3250,8 @@ document.getElementById('crew-form').addEventListener('submit',async function(e)
 <!-- Advertentie-onderbalk mobiel: placeholder/eigen sponsorverkoop.
      Geen AdSense-code tot accountgoedkeuring + gecertificeerde toestemmingsbalk.
      Verschijnt pas na scrollen, sluitbaar per sessie, nooit over de cookiebalk. -->
-<div class="ad-onderbalk" id="ad-onderbalk" data-ad-placeholder="eigen-sponsor" data-adsense-ready="mobiel-onderbalk" role="complementary" aria-label="Advertentie">
-  <a href="#tarieven" data-track="click_sponsor" data-track-plek="mobiel-onderbalk"><span class="ob-tag">Advertentie</span><span class="ob-titel">Jouw merk hier</span></a>
+<div class="ad-onderbalk" id="ad-onderbalk" hidden aria-hidden="true" style="display:none!important" data-ad-placeholder="eigen-sponsor" data-adsense-ready="mobiel-onderbalk" role="complementary" aria-label="Advertentie">
+  <a href="#tarieven" data-track="click_sponsor" data-track-plek="mobiel-onderbalk"><span class="ob-tag">Advertentie</span><span class="ob-titel">Adverteren</span></a>
   <a class="ob-knop" href="mailto:info@destraatlacht.nl?subject=Sponsor%20De%20Straat%20Lacht" data-track="click_sponsor" data-track-plek="mobiel-onderbalk">Sponsor</a>
   <button type="button" id="ad-onderbalk-sluit" aria-label="Advertentie sluiten">&times;</button>
 </div>
@@ -3135,6 +3278,9 @@ document.getElementById('crew-form').addEventListener('submit',async function(e)
   setInterval(update,1000);
   update();
 })();
+</script>
+<script>
+(function(){var m=document.querySelector('.meer-menu');if(!m)return;m.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){m.removeAttribute('open');});});document.addEventListener('click',function(e){if(m.open&&!m.contains(e.target))m.removeAttribute('open');});})();
 </script>
 </body>
 </html>
