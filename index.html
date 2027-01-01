@@ -1471,7 +1471,7 @@ nav.links.tab-nav{overflow:visible;flex-wrap:wrap;justify-content:flex-end}
             <label>Je naam<input type="text" id="adv-naam" required autocomplete="name" placeholder="Voor- en achternaam"></label>
           </div>
           <div class="adv-rij">
-            <label>Doel<select id="adv-doel"><option>Bereik en naamsbekendheid</option><option>Verkoop</option><option>Volgers en community</option><option>Podcast-sponsoring</option><option>Coaching door Dennis Riko</option><option>Anders / weet ik nog niet</option></select></label>
+            <label>Doel<select id="adv-doel"><option>Bereik en naamsbekendheid</option><option>Verkoop</option><option>Volgers en community</option><option>Advertentieblok huren op een pagina</option><option>Podcast-sponsoring</option><option>Coaching door Dennis Riko</option><option>Anders / weet ik nog niet</option></select></label>
             <label>Budget<select id="adv-budget"><option>Nog geen idee, adviseer mij</option><option>Tot €500</option><option>€500 - €1.500</option><option>€1.500 - €3.500</option><option>€3.500+</option><option>Maandelijks / doorlopend</option></select></label>
           </div>
           <div class="adv-rij">
@@ -1488,7 +1488,7 @@ nav.links.tab-nav{overflow:visible;flex-wrap:wrap;justify-content:flex-end}
           f.addEventListener('submit',function(ev){
             ev.preventDefault();
             function v(id){return document.getElementById(id).value.trim();}
-            var onderwerp='Aanvraag adverteren: '+(v('adv-merk')||'merk');
+            var onderwerp=(v('adv-doel').indexOf('Advertentieblok')===0?'Aanvraag advertentieblok huren: ':'Aanvraag adverteren: ')+(v('adv-merk')||'merk');
             var body='Merk / bedrijf: '+v('adv-merk')+'\nNaam: '+v('adv-naam')+'\nDoel: '+v('adv-doel')+'\nBudget: '+v('adv-budget')+'\nGewenste datum / periode: '+v('adv-datum')+'\nWat we verkopen of doen: '+v('adv-wat')+'\n\n'+v('adv-bericht');
             document.getElementById('adv-melding').textContent='Je mailprogramma opent met de aanvraag klaar. Verstuur hem en je hoort binnen 2 werkdagen van ons.';
             window.location.href='mailto:info@destraatlacht.nl?subject='+encodeURIComponent(onderwerp)+'&body='+encodeURIComponent(body);
@@ -1518,8 +1518,7 @@ nav.links.tab-nav{overflow:visible;flex-wrap:wrap;justify-content:flex-end}
           <div class="price-row"><div><h3>Creator uit het netwerk</h3><p>Een creator in de video, per creator</p></div><div class="amount">+€695<small>ex btw</small></div></div>
           <div class="price-row"><div><h3>Sponsor van een podcastclip</h3><p>Per clip uit de De Straat Lacht Podcast</p></div><div class="amount">€935<small>ex btw</small></div></div>
           <div class="price-row"><div><h3>Clip voor je eigen kanalen (UGC)</h3><p>Zonder gebruiksrechten op De Straat Lacht</p></div><div class="amount">€1.085<small>ex btw</small></div></div>
-          <div class="price-row"><div><h3>Website &amp; TV sponsor</h3><p>Logo en link op de website en bij De Straat Lacht TV, maandelijks opzegbaar</p></div><div class="amount">€145<small>per maand, ex btw</small></div></div>
-          <div class="price-row"><div><h3>Website &amp; TV sponsor, introductie</h3><p>Eerste maand voor de eerste lokale sponsors</p></div><div class="amount">€110<small>eerste maand, ex btw</small></div></div>
+          <div class="price-row"><div><h3>Advertentieblok huren</h3><p>Logo en link in één advertentieblok op één pagina naar keuze. Minimale looptijd 12 maanden, betaling maandelijks. Totaal €6.000 ex btw per blok, per pagina, per jaar.</p></div><div class="amount">€500<small>per blok, per pagina, per maand, ex btw</small></div></div>
         </div>
       </div>
 
