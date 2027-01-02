@@ -2600,6 +2600,142 @@ var JUKEBOX_TRACKS = [];
   });
 })();
 </script>
+<style id="dj-contest-stijl">
+#dj-blok{scroll-margin-top:84px}
+#dj-blok .dj-wrap{max-width:760px;margin:0 auto}
+#dj-blok .dj-card{background:#161616;border:2px solid #333;border-radius:16px;padding:20px;margin-top:22px;text-align:left}
+#dj-blok label{display:block;font-size:13px;letter-spacing:2px;color:#f5c518;font-weight:800;margin:16px 0 8px}
+#dj-blok label:first-child{margin-top:0}
+#dj-blok input[type=text],#dj-blok input[type=email],#dj-blok input[type=url],#dj-blok textarea{width:100%;box-sizing:border-box;padding:14px;border-radius:12px;border:2px solid #333;background:#0f0f0f;color:#fff;font-size:16px;outline:none;font-family:inherit}
+#dj-blok .dj-check{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.45;color:#eee;margin-top:14px;cursor:pointer;letter-spacing:0;text-transform:none}
+#dj-blok .dj-check input{width:22px;height:22px;flex:none;accent-color:#f5c518;margin-top:1px}
+#dj-blok .dj-submit{width:100%;padding:16px;border:none;border-radius:12px;background:#f5c518;color:#000;font-size:17px;font-weight:900;margin-top:20px;cursor:pointer}
+#dj-blok .dj-submit:disabled{background:#444;color:#ccc}
+#dj-blok .dj-gallery{display:grid;grid-template-columns:1fr;gap:16px;margin-top:16px}
+@media(min-width:620px){#dj-blok .dj-gallery{grid-template-columns:1fr 1fr}}
+#dj-blok .dj-mix{background:#0f0f0f;border:2px solid #333;border-radius:16px;padding:14px;text-align:left}
+#dj-blok .dj-embed{aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden;margin-top:10px}
+#dj-blok .dj-embed iframe{width:100%;height:100%;border:0;display:block}
+#dj-blok .dj-play,#dj-blok .dj-vote{width:100%;min-height:48px;margin-top:10px;border:none;border-radius:12px;background:#f5c518;color:#000;font-size:16px;font-weight:900;cursor:pointer}
+#dj-blok .dj-play{background:#222;color:#f5c518;border:2px solid #f5c518}
+#dj-blok .dj-vote:disabled{background:#444;color:#ccc}
+@media(max-width:760px){#dj-blok{scroll-margin-top:124px}}
+</style>
+<div id="dj-blok" style="background:#0a0a0a;color:#fff;padding:56px 20px;text-align:center;font-family:system-ui,-apple-system,sans-serif;border-top:4px solid #f5c518">
+<div class="dj-wrap">
+<figure style="margin:0 0 26px">
+<img src="media/dj-mengpaneel.jpg" alt="DJ mixing desk with headphones in front of a dancing crowd" width="1600" height="900" loading="lazy" style="width:100%;height:auto;display:block;border-radius:18px;border:2px solid #333">
+<figcaption style="font-size:15px;line-height:1.5;color:#ddd;margin-top:12px">The decks are ready. Your mix belongs here.</figcaption>
+</figure>
+<div style="font-size:13px;letter-spacing:3px;color:#f5c518;font-weight:700">DJ CONTEST</div>
+<h2 style="font-size:36px;line-height:1.1;margin:14px 0 12px;font-weight:900">Drop your DJ mix</h2>
+<p style="font-size:16px;line-height:1.55;color:#ddd;margin:0">DJs, this is your stage. Drop your track or mix, from hardcore to house to hip-hop. We pick the strongest sets, put them on this page, and let the street vote, react and share. The loudest mix wins the crowd.</p>
+<div class="dj-card">
+<form id="dj-form">
+<label for="dj-name">DJ NAME</label>
+<input id="dj-name" type="text" required maxlength="80" autocomplete="name" placeholder="Your DJ name">
+<label for="dj-email">EMAIL</label>
+<input id="dj-email" type="email" required maxlength="160" autocomplete="email" placeholder="you@example.com">
+<label for="dj-title">MIX TITLE</label>
+<input id="dj-title" type="text" required maxlength="120" placeholder="Title of your track or mix">
+<label for="dj-genre">GENRE</label>
+<input id="dj-genre" type="text" required maxlength="60" placeholder="Hardcore, house, techno, hip-hop...">
+<label for="dj-link">LINK TO YOUR MIX</label>
+<input id="dj-link" type="url" required maxlength="500" placeholder="YouTube, SoundCloud or Mixcloud link">
+<label for="dj-story">TELL US ABOUT IT</label>
+<textarea id="dj-story" rows="4" maxlength="1000" placeholder="What should the crowd know about this set?"></textarea>
+<input id="dj-website" type="text" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+<label class="dj-check"><input id="dj-rights" type="checkbox" required><span>This is my own mix or track. I have the rights or permission for everything in it, and I am responsible for any claims from others.</span></label>
+<label class="dj-check"><input id="dj-terms" type="checkbox" required><span>I agree that De Straat Lacht may review my entry, publish selected mixes on this page and social media for voting, and contact me about the contest. My music stays mine.</span></label>
+<button type="submit" class="dj-submit" id="dj-submit">DROP MY MIX</button>
+<p id="dj-message" style="font-size:15px;margin-top:14px;color:#f5c518;min-height:20px"></p>
+</form>
+</div>
+<div class="dj-card">
+<div style="font-size:13px;letter-spacing:2px;color:#f5c518;font-weight:800">SELECTED MIXES</div>
+<p style="font-size:15px;line-height:1.5;color:#ddd">Press play, feel the set, vote for your favourite. Voting opens here once we have published the selected mixes.</p>
+<div id="dj-gallery" class="dj-gallery"><p style="color:#bbb">Loading mixes...</p></div>
+<p id="dj-vote-message" style="font-size:15px;margin-top:14px;color:#f5c518;min-height:20px"></p>
+</div>
+</div>
+</div>
+<script id="dj-contest">
+(function(){
+  var API='https://destraatlacht-crew.holy-leaf-a1b9.workers.dev';
+  var form=document.getElementById('dj-form');
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var m=document.getElementById('dj-message'), btn=document.getElementById('dj-submit');
+    btn.disabled=true; m.textContent='Dropping your mix...';
+    fetch(API+'/dj-contest',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+      name:document.getElementById('dj-name').value.trim(),
+      email:document.getElementById('dj-email').value.trim(),
+      title:document.getElementById('dj-title').value.trim(),
+      genre:document.getElementById('dj-genre').value.trim(),
+      url:document.getElementById('dj-link').value.trim(),
+      story:document.getElementById('dj-story').value.trim(),
+      rights:document.getElementById('dj-rights').checked,
+      terms:document.getElementById('dj-terms').checked,
+      website:document.getElementById('dj-website').value
+    })}).then(function(r){return r.json();}).then(function(d){
+      if(d.ok){ m.textContent='Top! Your mix is in. We review every entry and publish the selected mixes here for voting.'; form.reset(); }
+      else m.textContent=d.error||'Something went wrong, please try again.';
+    }).catch(function(){ m.textContent='Something went wrong, please try again.'; })
+    .finally(function(){ btn.disabled=false; });
+  });
+  function voted(){ try{return JSON.parse(localStorage.getItem('dsl-dj-voted')||'[]');}catch(e){return[];} }
+  function embedSrc(o){
+    if(o.type==='youtube'&&o.embed_id) return 'https://www.youtube-nocookie.com/embed/'+o.embed_id+'?autoplay=1&rel=0';
+    if(o.type==='soundcloud') return 'https://w.soundcloud.com/player/?url='+encodeURIComponent(o.url)+'&auto_play=true&color=%23f5c518';
+    if(o.type==='mixcloud'&&o.embed_id) return 'https://www.mixcloud.com/widget/iframe/?hide_cover=1&autoplay=1&feed='+encodeURIComponent(o.embed_id);
+    return '';
+  }
+  function loadGallery(){
+    var bak=document.getElementById('dj-gallery');
+    fetch(API+'/dj-mixes').then(function(r){return r.json();}).then(function(d){
+      var list=(d&&d.mixes)||[];
+      if(!list.length){ bak.innerHTML='<p style="color:#bbb">No selected mixes yet. Drop yours and be the first on stage.</p>'; return; }
+      bak.innerHTML='';
+      list.forEach(function(o){
+        var card=document.createElement('div'); card.className='dj-mix';
+        var name=document.createElement('div'); name.style.cssText='font-weight:900;font-size:18px'; name.textContent=o.name||'DJ'; card.appendChild(name);
+        var title=document.createElement('div'); title.style.cssText='color:#f5c518;font-weight:700;margin-top:2px'; title.textContent=o.title||''; card.appendChild(title);
+        if(o.genre){ var genre=document.createElement('div'); genre.style.cssText='color:#aaa;font-size:13px;letter-spacing:1px;margin-top:4px'; genre.textContent=String(o.genre).toUpperCase(); card.appendChild(genre); }
+        if(o.story){ var story=document.createElement('p'); story.style.cssText='color:#ccc;font-size:14px;line-height:1.45'; story.textContent=o.story; card.appendChild(story); }
+        var embedBox=document.createElement('div'); embedBox.className='dj-embed'; embedBox.style.display='none'; card.appendChild(embedBox);
+        var play=document.createElement('button'); play.className='dj-play'; play.textContent='\u25B6 PLAY THIS MIX';
+        play.addEventListener('click',function(){
+          var src=embedSrc(o); if(!src) return;
+          embedBox.innerHTML=''; var f=document.createElement('iframe');
+          f.src=src; f.allow='autoplay; encrypted-media; picture-in-picture'; f.allowFullscreen=true;
+          f.title=(o.name||'DJ')+' - '+(o.title||'mix'); f.loading='lazy';
+          embedBox.appendChild(f); embedBox.style.display='block'; play.style.display='none';
+        });
+        card.appendChild(play);
+        var votes=document.createElement('div'); votes.style.cssText='color:#f5c518;font-weight:700;margin-top:10px'; votes.textContent=(o.votes||0)+' votes'; card.appendChild(votes);
+        var btn=document.createElement('button'); btn.className='dj-vote'; btn.textContent='VOTE FOR THIS MIX';
+        if(voted().indexOf(o.id)>-1){ btn.disabled=true; btn.textContent='YOU VOTED'; }
+        btn.addEventListener('click',function(){
+          btn.disabled=true;
+          fetch(API+'/dj-vote',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mix_id:o.id})})
+          .then(function(r){return r.json();}).then(function(d){
+            var m=document.getElementById('dj-vote-message');
+            if(d.ok||d.error==='already-voted'){
+              var al=voted(); if(al.indexOf(o.id)===-1)al.push(o.id);
+              try{localStorage.setItem('dsl-dj-voted',JSON.stringify(al));}catch(e){}
+              m.textContent=d.ok?'Vote counted. Top!':'You already voted for this mix.';
+              loadGallery();
+            }else{ btn.disabled=false; m.textContent='Voting failed, please try again.'; }
+          }).catch(function(){ btn.disabled=false; });
+        });
+        card.appendChild(btn); bak.appendChild(card);
+      });
+    }).catch(function(){ bak.innerHTML='<p style="color:#bbb">No selected mixes yet. Drop yours and be the first on stage.</p>'; });
+  }
+  loadGallery();
+})();
+</script>
+
 <div id="crew-blok" style="background:#0a0a0a;color:#fff;padding:56px 20px;text-align:center;font-family:system-ui,-apple-system,sans-serif;border-top:4px solid #f5c518">
 <div style="max-width:560px;margin:0 auto">
 <div style="font-size:13px;letter-spacing:3px;color:#f5c518;font-weight:700">DE STRAAT LACHT CREW</div>
@@ -2618,436 +2754,139 @@ var JUKEBOX_TRACKS = [];
 document.getElementById('crew-form').addEventListener('submit',async function(e){e.preventDefault();var m=document.getElementById('crew-melding');var email=document.getElementById('crew-email').value.trim();var name=document.getElementById('crew-naam').value.trim();m.textContent='Bezig...';try{var r=await fetch('https://destraatlacht-crew.holy-leaf-a1b9.workers.dev/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:email,name:name})});var d=await r.json();if(d.ok){m.textContent='Top, je bent aangemeld voor de Crew. Welkom bij de familie!';document.getElementById('crew-form').reset();}else{m.textContent='Dat ging niet goed, controleer je e-mailadres.';}}catch(err){m.textContent='Dat ging niet goed, probeer het nog een keer.';}});
 </script>
 
-<style id="ontwerp-stijl">
+<style id="sweater-contest-stijl">
 #ontwerp-blok{scroll-margin-top:84px}
-#ontwerp-blok .od-wrap{max-width:760px;margin:0 auto}
-#ontwerp-blok .od-kaart{background:#161616;border:2px solid #333;border-radius:16px;padding:18px;margin-top:20px;text-align:left}
-#ontwerp-blok .od-label{font-size:13px;letter-spacing:2px;color:#f5c518;font-weight:800;margin:16px 0 8px}
-#ontwerp-blok .od-label:first-child{margin-top:0}
-#ontwerp-blok .od-rij{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-#ontwerp-blok button{font-family:inherit;cursor:pointer}
-#ontwerp-blok .od-knop{min-height:44px;padding:10px 14px;border-radius:999px;border:2px solid #444;background:#222;color:#fff;font-size:15px;font-weight:700}
-#ontwerp-blok .od-knop.actief{border-color:#f5c518;background:#f5c518;color:#000}
-#ontwerp-blok .od-kleur{width:46px;height:46px;border-radius:50%;border:3px solid #444;padding:0}
-#ontwerp-blok .od-kleur.actief{border-color:#f5c518;box-shadow:0 0 0 3px #000,0 0 0 5px #f5c518}
-#ontwerp-blok input[type=text],#ontwerp-blok input[type=email],#ontwerp-blok select{width:100%;box-sizing:border-box;padding:14px;border-radius:12px;border:2px solid #333;background:#0f0f0f;color:#fff;font-size:16px;outline:none}
-#ontwerp-blok input[type=range]{width:100%;accent-color:#f5c518;min-height:44px}
-#ontwerp-blok input[type=color]{width:56px;height:46px;border:2px solid #444;border-radius:12px;background:#222;padding:4px}
-#ontwerp-blok .od-check{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.45;color:#eee;margin-top:12px;cursor:pointer}
-#ontwerp-blok .od-check input{width:22px;height:22px;flex:none;accent-color:#f5c518;margin-top:1px}
-#ontwerp-canvas{width:100%;height:auto;display:block;border-radius:16px;border:2px solid #333;background:#111;touch-action:none}
-#ontwerp-blok .od-groot{width:100%;padding:16px;border:none;border-radius:12px;background:#f5c518;color:#000;font-size:17px;font-weight:900;margin-top:18px}
-#ontwerp-blok .od-galerij{display:grid;grid-template-columns:1fr;gap:16px;margin-top:16px}
-@media(min-width:620px){#ontwerp-blok .od-galerij{grid-template-columns:1fr 1fr}}
-#ontwerp-blok .od-ontwerp{background:#0f0f0f;border:2px solid #333;border-radius:16px;padding:12px;text-align:center}
-#ontwerp-blok .od-ontwerp.eerste{border-color:#f5c518}
-#ontwerp-blok .od-ontwerp img{width:100%;height:auto;border-radius:12px;display:block}
-#ontwerp-blok .od-stem{width:100%;min-height:48px;margin-top:10px;border:none;border-radius:12px;background:#f5c518;color:#000;font-size:16px;font-weight:900}
-#ontwerp-blok .od-stem:disabled{background:#444;color:#ccc}
+#ontwerp-blok .sc-wrap{max-width:760px;margin:0 auto}
+#ontwerp-blok .sc-card{background:#161616;border:2px solid #333;border-radius:16px;padding:20px;margin-top:22px;text-align:left}
+#ontwerp-blok label{display:block;font-size:13px;letter-spacing:2px;color:#f5c518;font-weight:800;margin:16px 0 8px}
+#ontwerp-blok label:first-child{margin-top:0}
+#ontwerp-blok input[type=text],#ontwerp-blok input[type=email],#ontwerp-blok input[type=url],#ontwerp-blok textarea{width:100%;box-sizing:border-box;padding:14px;border-radius:12px;border:2px solid #333;background:#0f0f0f;color:#fff;font-size:16px;outline:none;font-family:inherit}
+#ontwerp-blok input[type=file]{width:100%;box-sizing:border-box;padding:14px;border-radius:12px;border:2px dashed #444;background:#0f0f0f;color:#fff;font-size:15px}
+#ontwerp-blok .sc-check{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.45;color:#eee;margin-top:14px;cursor:pointer;letter-spacing:0;text-transform:none}
+#ontwerp-blok .sc-check input{width:22px;height:22px;flex:none;accent-color:#f5c518;margin-top:1px}
+#ontwerp-blok .sc-submit{width:100%;padding:16px;border:none;border-radius:12px;background:#f5c518;color:#000;font-size:17px;font-weight:900;margin-top:20px;cursor:pointer}
+#ontwerp-blok .sc-submit:disabled{background:#444;color:#ccc}
+#ontwerp-blok .sc-gallery{display:grid;grid-template-columns:1fr;gap:16px;margin-top:16px}
+@media(min-width:620px){#ontwerp-blok .sc-gallery{grid-template-columns:1fr 1fr}}
+#ontwerp-blok .sc-design{background:#0f0f0f;border:2px solid #333;border-radius:16px;padding:12px;text-align:center}
+#ontwerp-blok .sc-design img{width:100%;height:auto;border-radius:12px;display:block;background:#222}
+#ontwerp-blok .sc-vote{width:100%;min-height:48px;margin-top:10px;border:none;border-radius:12px;background:#f5c518;color:#000;font-size:16px;font-weight:900;cursor:pointer}
+#ontwerp-blok .sc-vote:disabled{background:#444;color:#ccc}
 @media(max-width:760px){#ontwerp-blok{scroll-margin-top:124px}}
 </style>
 <div id="ontwerp-blok" style="background:#0a0a0a;color:#fff;padding:56px 20px;text-align:center;font-family:system-ui,-apple-system,sans-serif;border-top:4px solid #f5c518">
-<div class="od-wrap">
-<div style="font-size:13px;letter-spacing:3px;color:#f5c518;font-weight:700">ONTWERP JE TRUI</div>
-<h2 style="font-size:34px;line-height:1.1;margin:14px 0 12px;font-weight:900">De dikste trui<br>wint elke maand.</h2>
-<p style="font-size:16px;line-height:1.55;color:#ddd;margin:0">Ontwerp de achterkant. Stem mee.</p>
-
-<div class="od-kaart">
-<canvas id="ontwerp-canvas" width="720" height="820" aria-label="Ontwerp de achterkant van de hoodie"></canvas>
-
-
-<div class="od-label">KLEUR HOODIE</div>
-<div class="od-rij" id="od-hoodie-kleuren">
-<button type="button" class="od-kleur actief" data-hoodie="#171717" style="background:#171717" aria-label="Zwart"></button>
-<button type="button" class="od-kleur" data-hoodie="#3a3a3d" style="background:#3a3a3d" aria-label="Donkergrijs"></button>
-<button type="button" class="od-kleur" data-hoodie="#d8c3a5" style="background:#d8c3a5" aria-label="Beige"></button>
-<button type="button" class="od-kleur" data-hoodie="#f2f2f2" style="background:#f2f2f2" aria-label="Wit"></button>
-</div>
-
-<div class="od-label">TEKST OP DE RUG</div>
-<input id="od-tekst" type="text" maxlength="28" placeholder="Bijvoorbeeld: STRAAT KONING">
-<div class="od-rij" style="margin-top:10px">
-<select id="od-font" style="flex:1 1 180px;width:auto" aria-label="Lettertype">
-<option value="Impact, 'Arial Black', sans-serif">Dik en stoer</option>
-<option value="'Arial Black', Arial, sans-serif">Blokletters</option>
-<option value="'Segoe Print', 'Comic Sans MS', cursive">Brush</option>
-<option value="Georgia, serif">Klassiek</option>
-<option value="Verdana, sans-serif">Strak</option>
-</select>
-<input id="od-tekstkleur" type="color" value="#e11d2e" aria-label="Tekstkleur">
-</div>
-<div class="od-rij" id="od-tekst-kleuren" style="margin-top:10px">
-<button type="button" class="od-kleur" data-kleur="#e11d2e" style="background:#e11d2e" aria-label="Rood"></button>
-<button type="button" class="od-kleur" data-kleur="#39ff6a" style="background:#39ff6a" aria-label="Neon groen"></button>
-<button type="button" class="od-kleur" data-kleur="#f5c518" style="background:#f5c518" aria-label="Geel"></button>
-<button type="button" class="od-kleur" data-kleur="#ffffff" style="background:#ffffff" aria-label="Wit"></button>
-<button type="button" class="od-kleur" data-kleur="#111111" style="background:#111111" aria-label="Zwart"></button>
-<button type="button" class="od-kleur" data-kleur="#ff7a00" style="background:#ff7a00" aria-label="Oranje"></button>
-</div>
-<label class="od-check"><input id="od-puff" type="checkbox" checked><span>Puff-effect: dikke fluffy 3D-letters zoals puff print</span></label>
-<label style="display:block;font-size:14px;color:#ccc;margin-top:8px">Grootte tekst<input id="od-tekstgrootte" type="range" min="28" max="110" value="64"></label>
-<button type="button" class="od-knop" id="od-tekst-toevoegen" style="width:100%;background:#f5c518;color:#000;border-color:#f5c518">ZET TEKST OP DE RUG</button>
-
-<div class="od-label">STICKERS PLAKKEN</div>
-<div class="od-rij" id="od-stickers">
-<button type="button" class="od-knop" data-sticker="kroon">Kroon</button>
-<button type="button" class="od-knop" data-sticker="ster">Ster</button>
-<button type="button" class="od-knop" data-sticker="bliksem">Bliksem</button>
-<button type="button" class="od-knop" data-sticker="vuur">Vuur</button>
-<button type="button" class="od-knop" data-sticker="smiley">Smiley</button>
-<button type="button" class="od-knop" data-sticker="hart">Hart</button>
-</div>
-
-
-<div class="od-label">GESELECTEERD ELEMENT</div>
-<div class="od-rij">
-<button type="button" class="od-knop" id="od-kleiner">Kleiner</button>
-<button type="button" class="od-knop" id="od-groter">Groter</button>
-<button type="button" class="od-knop" id="od-verwijder">Verwijder</button>
-<button type="button" class="od-knop" id="od-ongedaan">Ongedaan maken</button>
-</div>
-<p id="od-editor-melding" style="font-size:15px;color:#f5c518;min-height:20px;margin:12px 0 0"></p>
-</div>
-
-<form id="od-form" class="od-kaart">
-<div class="od-label">STUUR JE ONTWERP IN</div>
-<input id="od-naam" type="text" required placeholder="Je naam of artiestennaam" autocomplete="name" style="margin-bottom:10px">
-<input id="od-email" type="email" required placeholder="Je e-mailadres" autocomplete="email">
-<label class="od-check"><input id="od-eigen" type="checkbox" required><span>Dit is mijn eigen ontwerp. Ik gebruik geen merken, logo's of teksten van anderen, behalve het vaste De Straat Lacht logo op de borst.</span></label>
-<label class="od-check"><input id="od-akkoord" type="checkbox" required><span>Ik ga akkoord met de voorwaarden hieronder.</span></label>
-<details style="margin-top:14px;background:#0f0f0f;border:2px solid #333;border-radius:12px;padding:14px">
-<summary style="cursor:pointer;font-size:15px;font-weight:700;color:#f5c518">Voorwaarden Ontwerp je trui (lees dit even)</summary>
-<ol style="font-size:14px;line-height:1.55;color:#ddd;padding-left:20px;margin:12px 0 0">
-<li>Je ontwerp blijft altijd van jou. Je geeft De Straat Lacht alleen toestemming om je ontwerp te tonen in de galerij en op social media, en om het winnende ontwerp te laten maken en verkopen via print on demand.</li>
-<li>De maandwinnaar krijgt de trui gratis en erkenning als ontwerper. De Crew kan het winnende ontwerp als eerste bestellen.</li>
-<li>Je verklaart dat het ontwerp van jou is en dat je geen merken, logo's, foto's of teksten van anderen gebruikt. Als dat toch zo is, ben jij verantwoordelijk voor claims van derden en vrijwaar je De Straat Lacht.</li>
-<li>Je bent 16 jaar of ouder, of je hebt toestemming van je ouders of verzorger.</li>
-<li>Verwijderen kan altijd: mail naar info@destraatlacht.nl en we halen je ontwerp zo snel mogelijk offline. Stemmen erop vervallen dan.</li>
-<li>De Straat Lacht mag een ontwerp weigeren of verwijderen, bijvoorbeeld bij twijfel over rechten of ongepaste inhoud, zonder opgaaf van reden.</li>
-<li>Stemmen: een stem per e-mailadres per ontwerp. Fraude of bots leidt tot verwijdering van stemmen of het ontwerp. De maandwinnaar wordt bepaald op geldige stemmen; De Straat Lacht beslist bij geschillen.</li>
-<li>Je e-mailadres gebruiken we alleen voor Ontwerp je trui en de Crew zoals beloofd: geen spam, nooit verkoop aan derden, uitschrijven kan altijd.</li>
-</ol>
-</details>
-<button type="submit" class="od-groot" id="od-verstuur">STUUR MIJN ONTWERP IN</button>
-<p id="od-melding" style="font-size:15px;color:#f5c518;min-height:20px;margin:12px 0 0"></p>
+<div class="sc-wrap">
+<figure style="margin:0 0 26px">
+<img src="media/sweater-etalage.jpg" alt="Well-lit shop window with three empty mannequins waiting for a clothing design" width="1600" height="900" loading="lazy" style="width:100%;height:auto;display:block;border-radius:18px;border:2px solid #333">
+<figcaption style="font-size:15px;line-height:1.5;color:#ddd;margin-top:12px">The empty mannequins are waiting for your design.</figcaption>
+</figure>
+<div style="font-size:13px;letter-spacing:3px;color:#f5c518;font-weight:700">DESIGN CONTEST</div>
+<h2 style="font-size:36px;line-height:1.1;margin:14px 0 12px;font-weight:900">Design our next sweater</h2>
+<p style="font-size:16px;line-height:1.55;color:#ddd;margin:0">Designers, send in a clothing piece you designed. We pick the strongest entries, put them on this page, and let everyone vote, react and share. More interaction, more eyes on your design.</p>
+<div class="sc-card">
+<form id="sc-form">
+<label for="sc-name">YOUR NAME</label>
+<input id="sc-name" type="text" required maxlength="80" autocomplete="name" placeholder="Designer name">
+<label for="sc-email">EMAIL</label>
+<input id="sc-email" type="email" required maxlength="160" autocomplete="email" placeholder="you@example.com">
+<label for="sc-file">UPLOAD YOUR DESIGN</label>
+<input id="sc-file" type="file" accept="image/png,image/jpeg,image/webp">
+<label for="sc-link">OR LINK TO YOUR DESIGN</label>
+<input id="sc-link" type="url" maxlength="500" placeholder="https://...">
+<label for="sc-story">TELL US ABOUT IT</label>
+<textarea id="sc-story" rows="4" maxlength="1000" placeholder="What is the idea behind your design?"></textarea>
+<input id="sc-website" type="text" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+<label class="sc-check"><input id="sc-rights" type="checkbox" required><span>This is my own original design. I own the rights and I do not use brands, logos, photos or text from others.</span></label>
+<label class="sc-check"><input id="sc-terms" type="checkbox" required><span>I agree that De Straat Lacht may review my entry, publish selected designs on this page and social media for voting, and contact me about producing the winning sweater. My design stays mine.</span></label>
+<button type="submit" class="sc-submit" id="sc-submit">SEND IN MY DESIGN</button>
+<p id="sc-message" style="font-size:15px;margin-top:14px;color:#f5c518;min-height:20px"></p>
 </form>
-
-<div class="od-kaart">
-<div class="od-label">STEM OP DE DIKSTE TRUI</div>
-
-<input id="od-stem-email" type="email" placeholder="Je e-mailadres om te stemmen" autocomplete="email" style="margin-top:14px">
-<label class="od-check"><input id="od-stem-crew" type="checkbox"><span>Ik word ook Crew: geen spam, alleen als er echt iets gebeurt.</span></label>
-<p id="od-stem-melding" style="font-size:15px;color:#f5c518;min-height:20px;margin:12px 0 0"></p>
-<div id="od-galerij" class="od-galerij"><p style="color:#bbb">Ontwerpen laden...</p></div>
+</div>
+<div class="sc-card">
+<div style="font-size:13px;letter-spacing:2px;color:#f5c518;font-weight:800">SELECTED DESIGNS</div>
+<p style="font-size:15px;line-height:1.5;color:#ddd">Voting opens here once we have published the selected designs.</p>
+<div id="sc-gallery" class="sc-gallery"><p style="color:#bbb">Loading designs...</p></div>
+<p id="sc-vote-message" style="font-size:15px;margin-top:14px;color:#f5c518;min-height:20px"></p>
 </div>
 </div>
 </div>
-<script id="ontwerp-editor">
+<script id="sweater-contest">
 (function(){
   var API='https://destraatlacht-crew.holy-leaf-a1b9.workers.dev';
-  var canvas=document.getElementById('ontwerp-canvas');
-  if(!canvas) return;
-  var ctx=canvas.getContext('2d');
-  var hoodieKleur='#171717';
-  var elementen=[];
-  var geselecteerd=-1;
-  var geschiedenis=[];
-  var melding=document.getElementById('od-editor-melding');
-
-  function zeg(t){ melding.textContent=t||''; }
-  function bewaar(){ geschiedenis.push(JSON.stringify(elementen)); if(geschiedenis.length>40) geschiedenis.shift(); }
-  function donker(hex,f){
-    var n=parseInt(hex.slice(1),16),r=(n>>16)&255,g=(n>>8)&255,b=n&255;
-    r=Math.max(0,Math.min(255,Math.round(r*f))); g=Math.max(0,Math.min(255,Math.round(g*f))); b=Math.max(0,Math.min(255,Math.round(b*f)));
-    return 'rgb('+r+','+g+','+b+')';
-  }
-  function hoodie(x,y,s,achterkant){
-    ctx.save(); ctx.translate(x,y); ctx.scale(s,s);
-    ctx.fillStyle=hoodieKleur; ctx.strokeStyle='rgba(0,0,0,.55)'; ctx.lineWidth=4;
-    /* mouwen */
-    ctx.beginPath(); ctx.moveTo(-118,-150); ctx.lineTo(-205,-55); ctx.lineTo(-165,150); ctx.lineTo(-112,135); ctx.closePath(); ctx.fill(); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(118,-150); ctx.lineTo(205,-55); ctx.lineTo(165,150); ctx.lineTo(112,135); ctx.closePath(); ctx.fill(); ctx.stroke();
-    /* lijf */
-    ctx.beginPath();
-    ctx.moveTo(-125,-165); ctx.quadraticCurveTo(0,-195,125,-165);
-    ctx.lineTo(138,205); ctx.quadraticCurveTo(0,225,-138,205); ctx.closePath();
-    ctx.fill(); ctx.stroke();
-    /* capuchon */
-    ctx.fillStyle=donker(hoodieKleur,.78);
-    ctx.beginPath(); ctx.ellipse(0,-172,82,48,0,Math.PI,0); ctx.quadraticCurveTo(55,-128,0,-122); ctx.quadraticCurveTo(-55,-128,-82,-172); ctx.closePath(); ctx.fill(); ctx.stroke();
-    /* boord en naden */
-    ctx.strokeStyle='rgba(0,0,0,.35)'; ctx.lineWidth=3;
-    ctx.beginPath(); ctx.moveTo(-136,178); ctx.quadraticCurveTo(0,196,136,178); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(-112,-140); ctx.lineTo(-126,190); ctx.moveTo(112,-140); ctx.lineTo(126,190); ctx.stroke();
-    if(!achterkant){
-      /* vast logo op de borst */
-      ctx.textAlign='center'; ctx.textBaseline='middle';
-      ctx.fillStyle='#f5c518'; ctx.font='34px Georgia, serif'; ctx.fillText('♛',0,-92);
-      ctx.fillStyle=(hoodieKleur==='#f2f2f2'||hoodieKleur==='#d8c3a5')?'#111':'#fff';
-      ctx.font='900 27px Impact, "Arial Black", sans-serif';
-      ctx.fillText('DE STRAAT',0,-58);
-      ctx.fillText('LACHT',0,-28);
-      /* buidelzak */
-      ctx.strokeStyle='rgba(0,0,0,.4)'; ctx.lineWidth=3;
-      ctx.beginPath(); ctx.moveTo(-72,92); ctx.lineTo(72,92); ctx.lineTo(58,168); ctx.lineTo(-58,168); ctx.closePath(); ctx.stroke();
-    }
-    ctx.restore();
-  }
-  function stickerPad(soort,s){
-    ctx.beginPath();
-    if(soort==='kroon'){
-      ctx.moveTo(-s,s*.65); ctx.lineTo(-s,-s*.35); ctx.lineTo(-s*.38,s*.05); ctx.lineTo(0,-s*.8); ctx.lineTo(s*.38,s*.05); ctx.lineTo(s,-s*.35); ctx.lineTo(s,s*.65); ctx.closePath();
-    }else if(soort==='ster'){
-      for(var i=0;i<10;i++){ var a=-Math.PI/2+i*Math.PI/5, r=i%2?s*.45:s; var px=Math.cos(a)*r, py=Math.sin(a)*r; if(i===0)ctx.moveTo(px,py); else ctx.lineTo(px,py); }
-      ctx.closePath();
-    }else if(soort==='bliksem'){
-      ctx.moveTo(s*.25,-s); ctx.lineTo(-s*.55,s*.15); ctx.lineTo(-s*.05,s*.15); ctx.lineTo(-s*.3,s); ctx.lineTo(s*.65,-s*.2); ctx.lineTo(s*.1,-s*.2); ctx.closePath();
-    }else if(soort==='hart'){
-      ctx.moveTo(0,s*.85); ctx.bezierCurveTo(-s*1.25,s*.05,-s*.75,-s*.95,0,-s*.35); ctx.bezierCurveTo(s*.75,-s*.95,s*1.25,s*.05,0,s*.85); ctx.closePath();
-    }else if(soort==='vuur'){
-      ctx.moveTo(0,-s); ctx.bezierCurveTo(s*.25,-s*.35,s*.85,-s*.15,s*.8,s*.35); ctx.bezierCurveTo(s*.75,s*.9,s*.35,s,0,s); ctx.bezierCurveTo(-s*.55,s,-s*.85,s*.55,-s*.65,s*.05); ctx.bezierCurveTo(-s*.5,-s*.3,-s*.15,-s*.45,0,-s); ctx.closePath();
-    }else{ /* smiley */
-      ctx.arc(0,0,s,0,Math.PI*2);
-    }
-  }
-  function tekenElement(el){
-    ctx.save(); ctx.translate(el.x,el.y);
-    if(el.type==='tekst'){
-      ctx.font='900 '+el.size+'px '+el.font;
-      ctx.textAlign='center'; ctx.textBaseline='middle';
-      if(el.puff){
-        ctx.lineJoin='round';
-        ctx.shadowColor='rgba(0,0,0,.55)'; ctx.shadowBlur=0; ctx.shadowOffsetX=5; ctx.shadowOffsetY=7;
-        ctx.strokeStyle=donker(el.color,.55); ctx.lineWidth=Math.max(8,el.size*.28);
-        ctx.strokeText(el.text,0,0);
-        ctx.shadowColor='transparent'; ctx.shadowOffsetX=0; ctx.shadowOffsetY=0;
-        ctx.strokeStyle=el.color; ctx.lineWidth=Math.max(5,el.size*.17);
-        ctx.strokeText(el.text,0,0);
-        ctx.fillStyle=el.color; ctx.fillText(el.text,0,0);
-        ctx.globalAlpha=.38; ctx.fillStyle='#fff';
-        ctx.fillText(el.text,0,-el.size*.09);
-        ctx.globalAlpha=1;
-      }else{
-        ctx.lineJoin='round'; ctx.strokeStyle='rgba(0,0,0,.65)'; ctx.lineWidth=Math.max(3,el.size*.09);
-        ctx.strokeText(el.text,0,0);
-        ctx.fillStyle=el.color; ctx.fillText(el.text,0,0);
-      }
-    }else{
-      ctx.shadowColor='rgba(0,0,0,.5)'; ctx.shadowOffsetX=4; ctx.shadowOffsetY=6;
-      stickerPad(el.soort,el.size);
-      ctx.fillStyle=el.color; ctx.fill();
-      ctx.shadowColor='transparent'; ctx.shadowOffsetX=0; ctx.shadowOffsetY=0;
-      ctx.lineWidth=Math.max(3,el.size*.08); ctx.strokeStyle='rgba(0,0,0,.55)'; ctx.stroke();
-      if(el.soort==='smiley'){
-        ctx.fillStyle='#111';
-        ctx.beginPath(); ctx.arc(-el.size*.35,-el.size*.2,el.size*.11,0,Math.PI*2); ctx.fill();
-        ctx.beginPath(); ctx.arc(el.size*.35,-el.size*.2,el.size*.11,0,Math.PI*2); ctx.fill();
-        ctx.lineWidth=Math.max(3,el.size*.09); ctx.strokeStyle='#111';
-        ctx.beginPath(); ctx.arc(0,el.size*.08,el.size*.52,Math.PI*.15,Math.PI*.85); ctx.stroke();
-      }
-      if(el.soort==='vuur'){
-        ctx.globalAlpha=.75; stickerPad('vuur',el.size*.55); ctx.fillStyle='#f5c518'; ctx.fill(); ctx.globalAlpha=1;
-      }
-    }
-    ctx.restore();
-  }
-  function teken(){
-    ctx.clearRect(0,0,canvas.width,canvas.height);
-    var g=ctx.createLinearGradient(0,0,0,canvas.height);
-    g.addColorStop(0,'#1b1b1b'); g.addColorStop(1,'#080808');
-    ctx.fillStyle=g; ctx.fillRect(0,0,canvas.width,canvas.height);
-    ctx.fillStyle='#f5c518'; ctx.font='800 22px system-ui, sans-serif'; ctx.textAlign='left'; ctx.textBaseline='middle';
-    ctx.fillText('VOORKANT',28,34);
-    ctx.textAlign='right'; ctx.fillText('ACHTERKANT: JOUW ONTWERP',canvas.width-28,34);
-    hoodie(118,205,.52,false);
-    hoodie(430,455,1.28,true);
-    elementen.forEach(tekenElement);
-    if(geselecteerd>=0 && elementen[geselecteerd]){
-      var el=elementen[geselecteerd];
-      ctx.save(); ctx.strokeStyle='#f5c518'; ctx.lineWidth=3; ctx.setLineDash([8,6]);
-      var r=el.type==='tekst'?Math.max(55,el.size*1.15):el.size*1.25;
-      ctx.strokeRect(el.x-r,el.y-r*.72,r*2,r*1.44);
-      ctx.restore();
-    }
-  }
-  function voegToe(el){
-    bewaar(); elementen.push(el); geselecteerd=elementen.length-1; teken();
-    zeg('Staat erop. Sleep het naar de goede plek.');
-  }
-  document.getElementById('od-hoodie-kleuren').addEventListener('click',function(e){
-    var b=e.target.closest('[data-hoodie]'); if(!b) return;
-    hoodieKleur=b.getAttribute('data-hoodie');
-    this.querySelectorAll('.od-kleur').forEach(function(x){x.classList.toggle('actief',x===b);});
-    teken();
-  });
-  document.getElementById('od-tekst-kleuren').addEventListener('click',function(e){
-    var b=e.target.closest('[data-kleur]'); if(!b) return;
-    document.getElementById('od-tekstkleur').value=b.getAttribute('data-kleur');
-    this.querySelectorAll('.od-kleur').forEach(function(x){x.classList.toggle('actief',x===b);});
-    if(geselecteerd>=0 && elementen[geselecteerd]){ bewaar(); elementen[geselecteerd].color=b.getAttribute('data-kleur'); teken(); }
-  });
-  document.getElementById('od-tekst-toevoegen').addEventListener('click',function(){
-    var tekst=document.getElementById('od-tekst').value.trim().toUpperCase();
-    if(!tekst){ zeg('Typ eerst je tekst.'); return; }
-    voegToe({type:'tekst',text:tekst,x:430,y:390,size:parseInt(document.getElementById('od-tekstgrootte').value,10),
-      color:document.getElementById('od-tekstkleur').value,font:document.getElementById('od-font').value,
-      puff:document.getElementById('od-puff').checked});
-  });
-  document.getElementById('od-stickers').addEventListener('click',function(e){
-    var b=e.target.closest('[data-sticker]'); if(!b) return;
-    voegToe({type:'sticker',soort:b.getAttribute('data-sticker'),x:430,y:520,size:58,
-      color:document.getElementById('od-tekstkleur').value});
-  });
-  function schaal(f){
-    if(geselecteerd<0||!elementen[geselecteerd]){ zeg('Tik eerst een element aan.'); return; }
-    bewaar();
-    var el=elementen[geselecteerd];
-    el.size=Math.max(18,Math.min(170,Math.round(el.size*f)));
-    teken();
-  }
-  document.getElementById('od-groter').addEventListener('click',function(){schaal(1.18);});
-  document.getElementById('od-kleiner').addEventListener('click',function(){schaal(.85);});
-  document.getElementById('od-verwijder').addEventListener('click',function(){
-    if(geselecteerd<0){ zeg('Tik eerst een element aan.'); return; }
-    bewaar(); elementen.splice(geselecteerd,1); geselecteerd=-1; teken(); zeg('Verwijderd.');
-  });
-  document.getElementById('od-ongedaan').addEventListener('click',function(){
-    if(!geschiedenis.length){ zeg('Niks om ongedaan te maken.'); return; }
-    elementen=JSON.parse(geschiedenis.pop()); geselecteerd=-1; teken(); zeg('Ongedaan gemaakt.');
-  });
-
-  var pointers={}, sleep=null, knijp=null;
-  function positie(e){
-    var r=canvas.getBoundingClientRect();
-    return {x:(e.clientX-r.left)*canvas.width/r.width,y:(e.clientY-r.top)*canvas.height/r.height};
-  }
-  function raak(p){
-    for(var i=elementen.length-1;i>=0;i--){
-      var el=elementen[i], r=el.type==='tekst'?Math.max(70,el.size*1.5):el.size*1.35;
-      if(Math.abs(p.x-el.x)<=r && Math.abs(p.y-el.y)<=r*.8) return i;
-    }
-    return -1;
-  }
-  canvas.addEventListener('pointerdown',function(e){
-    e.preventDefault(); canvas.setPointerCapture(e.pointerId);
-    var p=positie(e); pointers[e.pointerId]=p;
-    var ids=Object.keys(pointers);
-    if(ids.length===2 && geselecteerd>=0 && elementen[geselecteerd]){
-      var a=pointers[ids[0]],b=pointers[ids[1]];
-      knijp={afstand:Math.hypot(a.x-b.x,a.y-b.y),size:elementen[geselecteerd].size}; bewaar(); sleep=null; return;
-    }
-    var i=raak(p); geselecteerd=i;
-    if(i>=0){ bewaar(); sleep={dx:elementen[i].x-p.x,dy:elementen[i].y-p.y}; }
-    teken();
-  });
-  canvas.addEventListener('pointermove',function(e){
-    if(!pointers[e.pointerId]) return;
-    pointers[e.pointerId]=positie(e);
-    var ids=Object.keys(pointers);
-    if(knijp && ids.length===2 && elementen[geselecteerd]){
-      var a=pointers[ids[0]],b=pointers[ids[1]];
-      var d=Math.hypot(a.x-b.x,a.y-b.y);
-      if(knijp.afstand>0) elementen[geselecteerd].size=Math.max(18,Math.min(170,Math.round(knijp.size*d/knijp.afstand)));
-      teken(); return;
-    }
-    if(sleep && elementen[geselecteerd]){
-      var p=positie(e), el=elementen[geselecteerd];
-      el.x=Math.max(190,Math.min(670,p.x+sleep.dx));
-      el.y=Math.max(190,Math.min(735,p.y+sleep.dy));
-      teken();
-    }
-  });
-  function los(e){ delete pointers[e.pointerId]; if(Object.keys(pointers).length<2) knijp=null; sleep=null; }
-  canvas.addEventListener('pointerup',los);
-  canvas.addEventListener('pointercancel',los);
-
-  function exporteer(){
-    var oud=geselecteerd; geselecteerd=-1; teken();
-    var breedtes=[540,460,380], uit=null;
-    for(var i=0;i<breedtes.length;i++){
-      var c=document.createElement('canvas');
-      c.width=breedtes[i]; c.height=Math.round(canvas.height*breedtes[i]/canvas.width);
-      c.getContext('2d').drawImage(canvas,0,0,c.width,c.height);
-      uit=c.toDataURL('image/png');
-      if(uit.length*3/4<700000) break;
-    }
-    geselecteerd=oud; teken();
-    return uit;
-  }
-  document.getElementById('od-form').addEventListener('submit',function(e){
-    e.preventDefault();
-    var m=document.getElementById('od-melding');
-    if(!elementen.length){ m.textContent='Maak eerst je ontwerp op de achterkant.'; return; }
-    var naam=document.getElementById('od-naam').value.trim();
-    var email=document.getElementById('od-email').value.trim();
-    var knop=document.getElementById('od-verstuur');
-    knop.disabled=true; m.textContent='Bezig met insturen...';
-    fetch(API+'/design',{method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({naam:naam,email:email,afbeelding:exporteer()})})
-    .then(function(r){return r.json();})
-    .then(function(d){
-      knop.disabled=false;
-      if(d.ok){ m.textContent='Top, je ontwerp staat in de galerij. Deel hem en laat iedereen stemmen!'; laadGalerij(); }
-      else m.textContent='Dat ging niet goed, controleer je gegevens en probeer opnieuw.';
-    })
-    .catch(function(){ knop.disabled=false; m.textContent='Dat ging niet goed, probeer het nog een keer.'; });
-  });
-
-  var stemEmail=document.getElementById('od-stem-email');
-  try{ stemEmail.value=localStorage.getItem('dsl-stem-email')||''; }catch(e){}
-  function gestemd(){
-    try{ return JSON.parse(localStorage.getItem('dsl-ontwerp-gestemd')||'[]'); }catch(e){ return []; }
-  }
-  function laadGalerij(){
-    var bak=document.getElementById('od-galerij');
-    fetch(API+'/designs').then(function(r){return r.json();}).then(function(d){
-      var lijst=(d&&d.designs)||[];
-      lijst.sort(function(a,b){return (b.stemmen||0)-(a.stemmen||0);});
-      if(!lijst.length){ bak.innerHTML='<p style="color:#bbb">Nog geen ontwerpen. Wees de eerste die dropt!</p>'; return; }
-      bak.innerHTML='';
-      var al=gestemd();
-      lijst.forEach(function(o,i){
-        var kaart=document.createElement('div');
-        kaart.className='od-ontwerp'+(i===0?' eerste':'');
-        var kop=document.createElement('div');
-        kop.style.cssText='font-weight:900;font-size:17px;margin-bottom:10px;color:'+(i===0?'#f5c518':'#fff');
-        kop.textContent=(i===0?'👑 ':'')+(i+1)+'. '+(o.naam||'Onbekend');
-        var img=document.createElement('img');
-        img.src=o.afbeelding; img.alt='Trui-ontwerp van '+(o.naam||'een deelnemer'); img.loading='lazy';
-        var knop=document.createElement('button');
-        knop.type='button'; knop.className='od-stem';
-        var heeft=al.indexOf(o.id)!==-1;
-        knop.textContent=heeft?('GESTEMD · '+(o.stemmen||0)):('STEM · '+(o.stemmen||0));
-        knop.disabled=heeft;
-        knop.addEventListener('click',function(){ stem(o,knop); });
-        kaart.appendChild(kop); kaart.appendChild(img); kaart.appendChild(knop);
-        bak.appendChild(kaart);
-      });
-    }).catch(function(){
-      bak.innerHTML='<p style="color:#bbb">Galerij laden lukt even niet. Probeer het zo opnieuw.</p>';
+  var form=document.getElementById('sc-form');
+  function readImage(file){
+    return new Promise(function(resolve,reject){
+      if(!file) return resolve('');
+      if(file.size>8*1024*1024) return reject(new Error('Image is too large, max 8 MB.'));
+      var img=new Image(), url=URL.createObjectURL(file);
+      img.onload=function(){
+        var scale=Math.min(1,1200/Math.max(img.width,img.height));
+        var c=document.createElement('canvas');
+        c.width=Math.round(img.width*scale); c.height=Math.round(img.height*scale);
+        c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+        URL.revokeObjectURL(url);
+        resolve(c.toDataURL('image/jpeg',0.85));
+      };
+      img.onerror=function(){URL.revokeObjectURL(url);reject(new Error('Could not read that image.'));};
+      img.src=url;
     });
   }
-  function stem(o,knop){
-    var m=document.getElementById('od-stem-melding');
-    var email=stemEmail.value.trim();
-    if(!email||email.indexOf('@')===-1){ m.textContent='Vul eerst je e-mailadres in om te stemmen.'; stemEmail.focus(); return; }
-    knop.disabled=true; m.textContent='Stem wordt geteld...';
-    fetch(API+'/design-vote',{method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({design_id:o.id,email:email,crew:document.getElementById('od-stem-crew').checked})})
-    .then(function(r){return r.json();})
-    .then(function(d){
-      try{ localStorage.setItem('dsl-stem-email',email); }catch(e){}
-      if(d.ok||d.reden==='al-gestemd'){
-        var al=gestemd(); if(al.indexOf(o.id)===-1) al.push(o.id);
-        try{ localStorage.setItem('dsl-ontwerp-gestemd',JSON.stringify(al)); }catch(e){}
-        m.textContent=d.ok?'Stem geteld. Top!':'Je hebt al op dit ontwerp gestemd.';
-        laadGalerij();
-      }else{ knop.disabled=false; m.textContent='Stemmen ging niet goed, probeer opnieuw.'; }
-    })
-    .catch(function(){ knop.disabled=false; m.textContent='Stemmen ging niet goed, probeer opnieuw.'; });
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var m=document.getElementById('sc-message'), btn=document.getElementById('sc-submit');
+    var file=document.getElementById('sc-file').files[0];
+    var link=document.getElementById('sc-link').value.trim();
+    if(!file && !link){ m.textContent='Upload your design or add a link to it.'; return; }
+    btn.disabled=true; m.textContent='Sending...';
+    readImage(file).then(function(image){
+      return fetch(API+'/sweater-contest',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+        name:document.getElementById('sc-name').value.trim(),
+        email:document.getElementById('sc-email').value.trim(),
+        image:image, link:link,
+        story:document.getElementById('sc-story').value.trim(),
+        rights:document.getElementById('sc-rights').checked,
+        terms:document.getElementById('sc-terms').checked,
+        website:document.getElementById('sc-website').value
+      })});
+    }).then(function(r){return r.json();}).then(function(d){
+      if(d.ok){ m.textContent='Top! Your design is in. We review every entry and publish the selected designs here for voting.'; form.reset(); }
+      else m.textContent=d.error||'Something went wrong, please try again.';
+    }).catch(function(err){ m.textContent=err.message||'Something went wrong, please try again.'; })
+    .finally(function(){ btn.disabled=false; });
+  });
+  function voted(){ try{return JSON.parse(localStorage.getItem('dsl-sweater-voted')||'[]');}catch(e){return[];} }
+  function loadGallery(){
+    var bak=document.getElementById('sc-gallery');
+    fetch(API+'/sweater-designs').then(function(r){return r.json();}).then(function(d){
+      var list=(d&&d.designs)||[];
+      if(!list.length){ bak.innerHTML='<p style="color:#bbb">No selected designs yet. Send yours in and be the first.</p>'; return; }
+      bak.innerHTML='';
+      list.forEach(function(o){
+        var card=document.createElement('div'); card.className='sc-design';
+        if(o.image){ var img=document.createElement('img'); img.src=o.image; img.alt='Sweater design by '+(o.name||'a designer'); img.loading='lazy'; card.appendChild(img); }
+        var name=document.createElement('div'); name.style.cssText='font-weight:800;margin-top:10px'; name.textContent=o.name||'Designer'; card.appendChild(name);
+        if(o.story){ var story=document.createElement('p'); story.style.cssText='color:#ccc;font-size:14px;line-height:1.45'; story.textContent=o.story; card.appendChild(story); }
+        var votes=document.createElement('div'); votes.style.cssText='color:#f5c518;font-weight:700'; votes.textContent=(o.votes||0)+' votes'; card.appendChild(votes);
+        var btn=document.createElement('button'); btn.className='sc-vote'; btn.textContent='VOTE FOR THIS DESIGN';
+        if(voted().indexOf(o.id)>-1){ btn.disabled=true; btn.textContent='YOU VOTED'; }
+        btn.addEventListener('click',function(){
+          btn.disabled=true;
+          fetch(API+'/sweater-vote',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({design_id:o.id})})
+          .then(function(r){return r.json();}).then(function(d){
+            var m=document.getElementById('sc-vote-message');
+            if(d.ok||d.error==='already-voted'){
+              var al=voted(); if(al.indexOf(o.id)===-1)al.push(o.id);
+              try{localStorage.setItem('dsl-sweater-voted',JSON.stringify(al));}catch(e){}
+              m.textContent=d.ok?'Vote counted. Top!':'You already voted for this design.';
+              loadGallery();
+            }else{ btn.disabled=false; m.textContent='Voting failed, please try again.'; }
+          }).catch(function(){ btn.disabled=false; });
+        });
+        card.appendChild(btn); bak.appendChild(card);
+      });
+    }).catch(function(){ bak.innerHTML='<p style="color:#bbb">No selected designs yet. Send yours in and be the first.</p>'; });
   }
-  teken();
-  laadGalerij();
+  loadGallery();
 })();
 </script>
 
@@ -3057,7 +2896,7 @@ document.getElementById('crew-form').addEventListener('submit',async function(e)
     home: ['.hero', '.stats', '#verhaal', '#doen', '#contact'],
     filmpjes: ['#videos', '#inzenden'],
     tv: ['#tv-blok'],
-    jukebox: ['#jukebox-blok'],
+    jukebox: ['#jukebox-blok', '#dj-blok'],
     podcast: ['#podcast'],
     crew: ['#crew-blok', '#ontwerp-blok'],
     collab: ['#collab-blok'],
@@ -3075,13 +2914,13 @@ document.getElementById('crew-form').addEventListener('submit',async function(e)
     'influencers': ['samenwerkingen', 'crew'],
     'crew-videos': ['samenwerkingen', 'crew-videos'],
     'adverteren': ['tarieven', null], 'tarieven': ['tarieven', null],
-    'tv-blok': ['tv', null], 'crew-blok': ['crew', null], 'collab-blok': ['collab', null], 'samenwerkingen-blok': ['samenwerkingen', null], 'jukebox-blok': ['jukebox', null]
+    'tv-blok': ['tv', null], 'crew-blok': ['crew', null], 'collab-blok': ['collab', null], 'samenwerkingen-blok': ['samenwerkingen', null], 'jukebox-blok': ['jukebox', null], 'dj': ['jukebox', 'dj-blok'], 'dj-blok': ['jukebox', 'dj-blok'], 'dj-contest': ['jukebox', 'dj-blok']
   };
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   var main = document.querySelector('main');
   /* Jukebox en Crew staan als losse blokken na de footer; zet ze in de
      hoofdinhoud zodat ze netjes onder het menu staan, niet onder de footer. */
-  ['jukebox-blok', 'crew-blok', 'ontwerp-blok'].forEach(function(id){
+  ['jukebox-blok', 'dj-blok', 'crew-blok', 'ontwerp-blok'].forEach(function(id){
     var el = document.getElementById(id);
     if (el && main && el.parentNode !== main) main.appendChild(el);
   });
