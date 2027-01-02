@@ -2429,6 +2429,7 @@ nav.links.tab-nav{overflow:visible;flex-wrap:wrap;justify-content:flex-end}
 <div style="background:#161616;border:2px solid #333;border-radius:16px;padding:20px;margin-top:22px;text-align:left">
 <div id="jukebox-nu" style="font-size:18px;font-weight:900;color:#f5c518;margin-bottom:12px">Kies een track</div>
 <audio id="jukebox-player" controls style="width:100%"></audio>
+<div id="jukebox-embed" style="display:none;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden"></div>
 <div id="jukebox-lijst" style="display:flex;flex-direction:column;gap:8px;margin-top:14px"></div>
 </div>
 
@@ -2450,7 +2451,7 @@ nav.links.tab-nav{overflow:visible;flex-wrap:wrap;justify-content:flex-end}
 <input id="jb-artiest" type="text" required placeholder="Artiestennaam" style="padding:15px 16px;border-radius:12px;border:2px solid #333;background:#161616;color:#fff;font-size:16px;outline:none">
 <input id="jb-titel" type="text" required placeholder="Titel van je track" style="padding:15px 16px;border-radius:12px;border:2px solid #333;background:#161616;color:#fff;font-size:16px;outline:none">
 <input id="jb-email" type="email" required placeholder="Je e-mailadres" autocomplete="email" style="padding:15px 16px;border-radius:12px;border:2px solid #333;background:#161616;color:#fff;font-size:16px;outline:none">
-<input id="jb-link" type="url" required placeholder="Link naar je track (SoundCloud, YouTube of WeTransfer)" style="padding:15px 16px;border-radius:12px;border:2px solid #333;background:#161616;color:#fff;font-size:16px;outline:none">
+<input id="jb-link" type="url" required placeholder="Link naar je track (YouTube, SoundCloud of MP3)" style="padding:15px 16px;border-radius:12px;border:2px solid #333;background:#161616;color:#fff;font-size:16px;outline:none">
 <label style="display:flex;gap:10px;align-items:flex-start;font-size:15px;color:#ddd;line-height:1.4"><input id="jb-eigen" type="checkbox" required style="width:20px;height:20px;margin-top:1px;accent-color:#f5c518"> Dit is mijn eigen muziek</label>
 <label style="display:flex;gap:10px;align-items:flex-start;font-size:15px;color:#ddd;line-height:1.4"><input id="jb-toestemming" type="checkbox" required style="width:20px;height:20px;margin-top:1px;accent-color:#f5c518"> De Straat Lacht mag mijn track draaien op de website en social media</label>
 <details style="background:#111;border:2px solid #333;border-radius:12px;padding:14px 16px;text-align:left">
@@ -2467,7 +2468,9 @@ nav.links.tab-nav{overflow:visible;flex-wrap:wrap;justify-content:flex-end}
 </div>
 </details>
 <label style="display:flex;gap:10px;align-items:flex-start;font-size:15px;color:#ddd;line-height:1.4"><input id="jb-voorwaarden" type="checkbox" required style="width:20px;height:20px;margin-top:1px;accent-color:#f5c518"> Ik ga akkoord met de voorwaarden</label>
+<input id="jb-website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
 <button type="submit" style="padding:16px;border-radius:12px;border:none;background:#f5c518;color:#000;font-size:17px;font-weight:900;cursor:pointer">STUUR MIJN TRACK IN</button>
+<p id="jb-melding" style="font-size:15px;margin:4px 0 0;color:#f5c518;min-height:20px"></p>
 </form>
 </div>
 </div>
@@ -2481,7 +2484,22 @@ var JUKEBOX_TRACKS = [];
   var stemmen={}, gestemd={};
   try{ stemEmail.value=localStorage.getItem('dsl-stem-email')||''; gestemd=JSON.parse(localStorage.getItem('dsl-gestemd')||'{}'); }catch(e){}
   function aantal(t){ return stemmen[t.id]||0; }
-  function speel(t){ player.src=t.audio; nu.textContent='Nu draait: '+t.artiest+' - '+t.titel; player.play(); }
+  function speel(t){
+    nu.textContent='Nu draait: '+t.artiest+' - '+t.titel;
+    var embed=document.getElementById('jukebox-embed');
+    var yt=t.embed_id||((t.url||'').match(/[?&]v=([A-Za-z0-9_-]{11})/)||[])[1];
+    if(t.type==='youtube'||yt){ player.pause(); player.style.display='none'; embed.style.display='block';
+      embed.innerHTML=''; var f=document.createElement('iframe');
+      f.src='https://www.youtube-nocookie.com/embed/'+yt+'?autoplay=1&rel=0';
+      f.style.cssText='width:100%;height:100%;border:0'; f.allow='autoplay; encrypted-media; picture-in-picture'; f.allowFullscreen=true; f.title=t.artiest+' - '+t.titel;
+      embed.appendChild(f);
+    } else if(t.type==='soundcloud'){ player.pause(); player.style.display='none'; embed.style.display='block';
+      embed.innerHTML=''; var f2=document.createElement('iframe');
+      f2.src='https://w.soundcloud.com/player/?url='+encodeURIComponent(t.url)+'&auto_play=true&color=%23f5c518';
+      f2.style.cssText='width:100%;height:100%;border:0'; f2.allow='autoplay'; f2.title=t.artiest+' - '+t.titel;
+      embed.appendChild(f2);
+    } else { embed.style.display='none'; embed.innerHTML=''; player.style.display='block'; player.src=t.audio||t.url; player.play(); }
+  }
   function render(){
     lijst.innerHTML=''; hitlist.innerHTML='';
     JUKEBOX_TRACKS.forEach(function(t){
@@ -2535,7 +2553,8 @@ var JUKEBOX_TRACKS = [];
     })
     .catch(function(){ melding.textContent='Dat ging niet goed, probeer het nog een keer.'; });
   }
-  if (!JUKEBOX_TRACKS.length) {
+  function leegCheck(){
+    if (JUKEBOX_TRACKS.length) return;
     if (player && player.parentNode) player.parentNode.style.display = 'none';
     var hitBox = document.getElementById('jukebox-hitlist');
     if (hitBox && hitBox.parentNode) hitBox.parentNode.style.display = 'none';
@@ -2547,14 +2566,37 @@ var JUKEBOX_TRACKS = [];
     if (jbKop && jbKop.parentNode) jbKop.parentNode.insertBefore(leeg, jbKop);
   }
   render();
+  fetch(API+'/jukebox-tracks').then(function(r){return r.json();}).then(function(d){
+    if(d&&d.ok&&d.tracks&&d.tracks.length){
+      d.tracks.forEach(function(t){ if(!JUKEBOX_TRACKS.some(function(x){return x.id===t.id;})) JUKEBOX_TRACKS.push(t); });
+      if(player&&player.parentNode)player.parentNode.style.display='';
+      var hb=document.getElementById('jukebox-hitlist'); if(hb&&hb.parentNode)hb.parentNode.style.display='';
+      render();
+    } else leegCheck();
+  }).catch(function(){ leegCheck(); });
   fetch(API+'/votes').then(function(r){ return r.json(); }).then(function(d){
     if(d && d.ok && d.votes){ stemmen=d.votes; render(); }
   }).catch(function(){});
   player.addEventListener('ended',function(){nu.textContent='Kies een track';});
   document.getElementById('jukebox-form').addEventListener('submit',function(e){
     e.preventDefault();
-    var body='Artiestennaam: '+document.getElementById('jb-artiest').value+'\nTracktitel: '+document.getElementById('jb-titel').value+'\nE-mail: '+document.getElementById('jb-email').value+'\nLink naar track: '+document.getElementById('jb-link').value+'\n\nIk verklaar: dit is mijn eigen muziek (inclusief beat en tekst, of ik heb toestemming van alle rechthebbenden) en De Straat Lacht mag mijn track draaien op de website en social media. Ik ga akkoord met de voorwaarden Jukebox & Hitlist 2027 zoals op destraatlacht.nl: mijn muziek blijft van mij, De Straat Lacht krijgt alleen een licentie om te draaien en te promoten, ik ben 16+ of heb toestemming van ouders/verzorger, en ik mag deze toestemming geven ook als ik bij Buma/Stemra, een label of uitgever zit.';
-    window.location.href='mailto:info@destraatlacht.nl?subject='+encodeURIComponent('Jukebox inzending: '+document.getElementById('jb-artiest').value+' - '+document.getElementById('jb-titel').value)+'&body='+encodeURIComponent(body);
+    var melding2=document.getElementById('jb-melding');
+    var knop=e.target.querySelector('button[type=submit]');
+    melding2.textContent='Bezig met insturen...'; if(knop)knop.disabled=true;
+    fetch(API+'/jukebox-submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+      artist:document.getElementById('jb-artiest').value.trim(),
+      title:document.getElementById('jb-titel').value.trim(),
+      email:document.getElementById('jb-email').value.trim(),
+      url:document.getElementById('jb-link').value.trim(),
+      rights:document.getElementById('jb-eigen').checked&&document.getElementById('jb-toestemming').checked,
+      terms:document.getElementById('jb-voorwaarden').checked,
+      website:document.getElementById('jb-website').value
+    })}).then(function(r){return r.json().then(function(d){return{status:r.status,d:d};});})
+    .then(function(x){
+      if(x.d&&x.d.ok){ melding2.textContent='Top! Je track is binnen en staat klaar om te worden goedgekeurd. Daarna draait hij hier in de Jukebox.'; e.target.reset(); }
+      else melding2.textContent=(x.d&&x.d.error)||'Dat ging niet goed, controleer je gegevens en probeer het nog een keer.';
+    }).catch(function(){ melding2.textContent='Insturen lukt nu niet, probeer het zo nog een keer.'; })
+    .finally(function(){ if(knop)knop.disabled=false; });
   });
 })();
 </script>
