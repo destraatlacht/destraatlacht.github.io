@@ -2488,6 +2488,16 @@ nav.links.tab-nav{overflow:visible;flex-wrap:wrap;justify-content:flex-end}
 <div style="font-size:13px;letter-spacing:3px;color:#f5c518;font-weight:700">DE STRAAT LACHT JUKEBOX</div>
 <h2 style="font-size:34px;line-height:1.1;margin:14px 0 12px;font-weight:900">Nieuw talent.<br>Hier draait het.</h2>
 <p style="font-size:16px;line-height:1.55;color:#ddd;margin:0 0 8px">Drop je track. Stem mee.</p>
+<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:22px">
+<button type="button" class="jb-filter" data-genre="alles" style="padding:13px 18px;border-radius:999px;border:2px solid #f5c518;background:#f5c518;color:#000;font-weight:900;cursor:pointer">Alles</button>
+<button type="button" class="jb-filter" data-genre="urban" style="padding:13px 18px;border-radius:999px;border:2px solid #333;background:#161616;color:#fff;font-weight:900;cursor:pointer">Urban</button>
+<button type="button" class="jb-filter" data-genre="bruin-cafe" style="padding:13px 18px;border-radius:999px;border:2px solid #8a5a2b;background:#2a1a0e;color:#f2c078;font-weight:900;cursor:pointer">🍺 Bruin Café</button>
+</div>
+<div id="bruin-cafe" style="display:none;background:linear-gradient(160deg,#2a1a0e,#17100a);border:2px solid #8a5a2b;border-radius:16px;padding:22px;margin-top:16px;text-align:center">
+<div style="font-size:13px;letter-spacing:3px;color:#f2c078;font-weight:800">HET BRUINE CAFÉ</div>
+<h3 style="font-size:30px;margin:10px 0 8px;font-weight:900;color:#fff">Nederlandstalig.<br>Van de straat, voor aan de bar.</h3>
+<p style="color:#e8d5bd;line-height:1.55;margin:0">Levenslied, volkse muziek en Nederlandse teksten die iedereen meezingt. Stuur je nummer in, kies bij insturen Bruin Café en laat heel Nederland stemmen.</p>
+</div>
 <div style="background:#161616;border:2px solid #333;border-radius:16px;padding:20px;margin-top:22px;text-align:left">
 <div id="jukebox-nu" style="font-size:18px;font-weight:900;color:#f5c518;margin-bottom:12px">Kies een track</div>
 <audio id="jukebox-player" controls style="width:100%"></audio>
@@ -2501,7 +2511,7 @@ nav.links.tab-nav{overflow:visible;flex-wrap:wrap;justify-content:flex-end}
 <p style="font-size:15px;line-height:1.55;color:#ddd;margin:0 0 14px;text-align:center">Elke maand wint de track met de meeste stemmen. In december 2027 strijden alle maandwinnaars om de De Straat Lacht Award.</p>
 <div id="jukebox-hitlist" style="display:flex;flex-direction:column;gap:8px"></div>
 <div style="margin-top:18px;border-top:1px solid #333;padding-top:16px">
-<label style="display:block;font-size:14px;font-weight:700;color:#f5c518;margin-bottom:8px">Stemmen doe je met je e-mailadres, een stem per track</label>
+<label style="display:block;font-size:14px;font-weight:700;color:#f5c518;margin-bottom:8px">1. Vul je e-mailadres in &nbsp; 2. Druk op STEM bij je track</label>
 <input id="jb-stem-email" type="email" placeholder="Je e-mailadres" autocomplete="email" style="width:100%;box-sizing:border-box;padding:15px 16px;border-radius:12px;border:2px solid #333;background:#0a0a0a;color:#fff;font-size:16px;outline:none">
 <label style="display:flex;gap:10px;align-items:flex-start;font-size:15px;color:#ddd;line-height:1.4;margin-top:12px"><input id="jb-stem-crew" type="checkbox" style="width:20px;height:20px;margin-top:1px;accent-color:#f5c518"> Ik word ook Crew: geen spam, alleen exclusieve kleding, uitnodigingen en als eerste de nieuwe filmpjes</label>
 <p id="jb-stem-melding" style="font-size:15px;margin-top:12px;color:#f5c518;min-height:20px"></p>
@@ -2513,6 +2523,7 @@ nav.links.tab-nav{overflow:visible;flex-wrap:wrap;justify-content:flex-end}
 <input id="jb-artiest" type="text" required placeholder="Artiestennaam" style="padding:15px 16px;border-radius:12px;border:2px solid #333;background:#161616;color:#fff;font-size:16px;outline:none">
 <input id="jb-titel" type="text" required placeholder="Titel van je track" style="padding:15px 16px;border-radius:12px;border:2px solid #333;background:#161616;color:#fff;font-size:16px;outline:none">
 <input id="jb-email" type="email" required placeholder="Je e-mailadres" autocomplete="email" style="padding:15px 16px;border-radius:12px;border:2px solid #333;background:#161616;color:#fff;font-size:16px;outline:none">
+<select id="jb-genre" required style="padding:15px 16px;border-radius:12px;border:2px solid #333;background:#161616;color:#fff;font-size:16px;outline:none"><option value="urban">Urban / hiphop</option><option value="bruin-cafe">Nederlandstalig / Bruin Café</option><option value="anders">Anders</option></select>
 <input id="jb-link" type="url" required placeholder="Link naar je track (YouTube, SoundCloud of MP3)" style="padding:15px 16px;border-radius:12px;border:2px solid #333;background:#161616;color:#fff;font-size:16px;outline:none">
 <label style="display:flex;gap:10px;align-items:flex-start;font-size:15px;color:#ddd;line-height:1.4"><input id="jb-eigen" type="checkbox" required style="width:20px;height:20px;margin-top:1px;accent-color:#f5c518"> Dit is mijn eigen muziek</label>
 <label style="display:flex;gap:10px;align-items:flex-start;font-size:15px;color:#ddd;line-height:1.4"><input id="jb-toestemming" type="checkbox" required style="width:20px;height:20px;margin-top:1px;accent-color:#f5c518"> De Straat Lacht mag mijn track draaien op de website en social media</label>
@@ -2543,7 +2554,7 @@ var JUKEBOX_TRACKS = [];
   var API='https://destraatlacht-crew.holy-leaf-a1b9.workers.dev';
   var player=document.getElementById('jukebox-player'), lijst=document.getElementById('jukebox-lijst'), nu=document.getElementById('jukebox-nu');
   var hitlist=document.getElementById('jukebox-hitlist'), stemEmail=document.getElementById('jb-stem-email'), stemCrew=document.getElementById('jb-stem-crew'), melding=document.getElementById('jb-stem-melding');
-  var stemmen={}, gestemd={};
+  var stemmen={}, gestemd={}, actiefGenre='alles';
   try{ stemEmail.value=localStorage.getItem('dsl-stem-email')||''; gestemd=JSON.parse(localStorage.getItem('dsl-gestemd')||'{}'); }catch(e){}
   function aantal(t){ return stemmen[t.id]||0; }
   function speel(t){
@@ -2564,7 +2575,7 @@ var JUKEBOX_TRACKS = [];
   }
   function render(){
     lijst.innerHTML=''; hitlist.innerHTML='';
-    JUKEBOX_TRACKS.forEach(function(t){
+    JUKEBOX_TRACKS.filter(function(t){return actiefGenre==='alles'||(t.genre||'urban')===actiefGenre;}).forEach(function(t){
       var rij=document.createElement('div');
       rij.style.cssText='display:flex;gap:8px;align-items:stretch';
       var knop=document.createElement('button');
@@ -2577,7 +2588,7 @@ var JUKEBOX_TRACKS = [];
       stem.onclick=function(){ stemOp(t); };
       rij.appendChild(knop); rij.appendChild(stem); lijst.appendChild(rij);
     });
-    var gesorteerd=JUKEBOX_TRACKS.slice().sort(function(a,b){ return aantal(b)-aantal(a); });
+    var gesorteerd=JUKEBOX_TRACKS.filter(function(t){return actiefGenre==='alles'||(t.genre||'urban')===actiefGenre;}).slice().sort(function(a,b){ return aantal(b)-aantal(a); });
     gesorteerd.forEach(function(t,i){
       var rij=document.createElement('div');
       var eerste=(i===0);
@@ -2585,14 +2596,15 @@ var JUKEBOX_TRACKS = [];
       rij.innerHTML='<div style="font-size:'+(eerste?'26px':'18px')+';font-weight:900;color:#f5c518;min-width:44px">'+(eerste?'\uD83D\uDC51 1':(i+1))+'</div><div style="flex:1"><div style="font-size:'+(eerste?'19px':'16px')+';font-weight:900;color:#fff"></div><div style="font-size:14px;color:#aaa"></div></div><div style="font-size:15px;font-weight:900;color:#f5c518;white-space:nowrap"></div>';
       rij.children[1].children[0].textContent=t.artiest;
       rij.children[1].children[1].textContent=t.titel;
-      rij.children[2].textContent=aantal(t)+(aantal(t)===1?' stem':' stemmen');
+      rij.children[2].innerHTML=''; var sb=document.createElement('button'); sb.textContent=gestemd[t.id]?'GESTEMD':'STEM'; sb.style.cssText='padding:14px 18px;border-radius:12px;border:none;background:'+(gestemd[t.id]?'#333':'#f5c518')+';color:'+(gestemd[t.id]?'#f5c518':'#000')+';font-size:16px;font-weight:900;cursor:pointer'; sb.onclick=function(e){e.stopPropagation();stemOp(t);}; rij.children[2].appendChild(sb); var vt=document.createElement('div'); vt.textContent=aantal(t)+(aantal(t)===1?' stem':' stemmen'); vt.style.cssText='font-size:13px;margin-top:6px;text-align:center'; rij.children[2].appendChild(vt);
       rij.onclick=function(){ speel(t); };
       hitlist.appendChild(rij);
     });
   }
+  document.querySelectorAll('.jb-filter').forEach(function(b){ b.onclick=function(){ actiefGenre=b.dataset.genre; document.getElementById('bruin-cafe').style.display=actiefGenre==='bruin-cafe'?'block':'none'; document.querySelectorAll('.jb-filter').forEach(function(x){x.style.opacity=x===b?'1':'.65';}); render(); }; });
   function stemOp(t){
     var email=stemEmail.value.trim();
-    if(!email || email.indexOf('@')<1){ melding.textContent='Vul eerst je e-mailadres in om te stemmen.'; stemEmail.focus(); return; }
+    if(!email || email.indexOf('@')<1){ melding.textContent='Vul eerst je e-mailadres in hieronder, druk daarna opnieuw op STEM.'; stemEmail.scrollIntoView({behavior:'smooth',block:'center'}); setTimeout(function(){stemEmail.focus();},400); return; }
     try{ localStorage.setItem('dsl-stem-email',email); }catch(e){}
     melding.textContent='Bezig met stemmen...';
     fetch(API+'/vote',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({track_id:t.id,email:email,crew:stemCrew.checked})})
@@ -2649,7 +2661,7 @@ var JUKEBOX_TRACKS = [];
       artist:document.getElementById('jb-artiest').value.trim(),
       title:document.getElementById('jb-titel').value.trim(),
       email:document.getElementById('jb-email').value.trim(),
-      url:document.getElementById('jb-link').value.trim(),
+      url:document.getElementById('jb-link').value.trim(),genre:document.getElementById('jb-genre').value,
       rights:document.getElementById('jb-eigen').checked&&document.getElementById('jb-toestemming').checked,
       terms:document.getElementById('jb-voorwaarden').checked,
       website:document.getElementById('jb-website').value
